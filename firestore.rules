@@ -73,6 +73,13 @@ service cloud.firestore {
     // Escribir: solo admin
     // Fusión: solo admins, máximo 4+ comensales, con PIN de 4 dígitos
     // ════════════════════════════════════════════════════════════════════
+    match /appSettings/{settingId} {
+      allow read: if isLoggedIn();
+      allow create,
+            update,
+            delete: if isAdmin();
+    }
+
     match /tables/{tableId} {
       allow read:   if true;
       
@@ -111,6 +118,42 @@ service cloud.firestore {
 
       allow delete: if isLoggedIn() &&
                        (resource.data.userId == request.auth.uid || isAdmin());
+    }
+
+    // ════════════════════════════════════════════════════════════════════
+    // ALLERGENS
+    // Leer: publico
+    // Escribir: solo admin
+    // ════════════════════════════════════════════════════════════════════
+    match /allergen/{allergenId} {
+      allow read:   if true;
+      allow create,
+            update,
+            delete: if isAdmin();
+    }
+
+    // ════════════════════════════════════════════════════════════════════
+    // CATEGORIES
+    // Leer: publico
+    // Escribir: solo admin
+    // ════════════════════════════════════════════════════════════
+    match /category/{categoryId} {
+      allow read:   if true;
+      allow create,
+            update,
+            delete: if isAdmin();
+    }
+
+    // ════════════════════════════════════════════════════════════════════
+    // PLATES
+    // Leer: publico
+    // Escribir: solo admin
+    // ════════════════════════════════════════════════════════════
+    match /plate/{plateId} {
+      allow read:   if true;
+      allow create,
+            update,
+            delete: if isAdmin();
     }
 
     // ════════════════════════════════════════════════════════════════════
