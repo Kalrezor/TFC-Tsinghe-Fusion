@@ -40,12 +40,17 @@ Trabajo de Fin de Ciclo (TFC) del ciclo de **Desarrollo de Aplicaciones Multipla
 
 ```
 ├── src/
-│   ├── components/    # Componentes reutilizables
-│   ├── pages/         # Vistas (públicas, comensal y administración)
-│   ├── services/      # Acceso a Firestore y lógica de negocio
-│   ├── hooks/         # Hooks personalizados (sesión, reservas, mesas…)
-│   ├── styles/        # Estilos globales, temas, vistas y módulos CSS
-│   └── firebase/      # Inicialización de Firebase
+│   ├── pages/
+│   │   ├── public/       # Inicio, carta, login, registro, recuperar contraseña
+│   │   ├── legal/        # Aviso legal, privacidad y cookies
+│   │   ├── comensal/     # Reservas del comensal
+│   │   ├── admin/        # Carta, ofertas, mesas y reservas (administración)
+│   │   └── dashboard/    # Panel común con menú lateral según el rol
+│   ├── components/       # Componentes compartidos (navegación, chatbot, footer…)
+│   ├── services/         # Acceso a Firestore y lógica de negocio
+│   ├── hooks/            # Hooks personalizados (sesión, reservas, mesas…)
+│   ├── styles/           # Estilos globales; cada componente lleva su .module.css al lado
+│   └── firebase/         # Inicialización de Firebase
 ├── functions/         # Cloud Functions (correos, reservas, usuarios…)
 ├── public/            # Recursos estáticos (iconos de alérgenos, favicon)
 ├── docs/              # Manual de usuario
