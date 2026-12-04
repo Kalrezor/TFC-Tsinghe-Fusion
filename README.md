@@ -49,13 +49,13 @@ Trabajo de Fin de Ciclo (TFC) del ciclo de **Desarrollo de Aplicaciones Multipla
 ├── functions/         # Cloud Functions (correos, reservas, usuarios…)
 ├── public/            # Recursos estáticos (iconos de alérgenos, favicon)
 ├── docs/              # Manual de usuario
-├── firestore.rules    # Reglas de seguridad de Firestore
+├── firestore/         # Reglas de seguridad e índices de Firestore
 └── firebase.json      # Configuración de Firebase
 ```
 
 ## Puesta en marcha
 
-Requisitos: Node.js 20 o superior y [Firebase CLI](https://firebase.google.com/docs/cli).
+Requisitos: Node.js 22 LTS y [Firebase CLI](https://firebase.google.com/docs/cli).
 
 ```bash
 git clone <url-del-repositorio>
@@ -90,7 +90,7 @@ Las Cloud Functions usan `GMAIL_USER` y `GMAIL_PASS` para enviar correos.
 ## Despliegue
 
 Cada push a `main` compila y despliega la web en Firebase Hosting con GitHub Actions. Hay que configurar estos *secrets* en el repositorio:
-`FIREBASE_SERVICE_ACCOUNT_DIGITALIZACION_TSINGE_FUSION`, `VITE_FIREBASE_API_KEY`, `VITE_GEMINI_API_KEY` y `VITE_GOOGLE_CLIENT_ID`.
+`FIREBASE_SERVICE_ACCOUNT`, `VITE_FIREBASE_API_KEY`, `VITE_GEMINI_API_KEY` y `VITE_GOOGLE_CLIENT_ID`.
 
 Las Cloud Functions se despliegan aparte:
 

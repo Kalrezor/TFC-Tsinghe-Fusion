@@ -47,5 +47,12 @@
     "postcss": "^8.5.14",
     "prettier": "^3.4.2",
     "vite": "^6.0.0"
+  },
+  "prettier": {
+    "tabWidth": 2,
+    "semi": true,
+    "singleQuote": false,
+    "trailingComma": "all",
+    "printWidth": 80
   }
 }
