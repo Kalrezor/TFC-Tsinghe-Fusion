@@ -104,6 +104,28 @@ cd functions && npm install && firebase deploy --only functions
 
 ## Autores
 
-- Alejandro Caloto · [@Kalrezor](https://github.com/Kalrezor)
-- Angel Castillo · [@AngelCastillo27](https://github.com/AngelCastillo27)
-- Juan Carlos Martínez Zevallos · [@juanCarlosMartinezZevallos](https://github.com/juanCarlosMartinezZevallos)
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/Kalrezor">
+        <img src="https://github.com/Kalrezor.png?size=100" width="100" alt="Kalrezor" /><br />
+        <b>Kalrezor</b>
+      </a><br />
+      Alejandro Caloto
+    </td>
+    <td align="center">
+      <a href="https://github.com/AngelCastillo27">
+        <img src="https://github.com/AngelCastillo27.png?size=100" width="100" alt="AngelCastillo27" /><br />
+        <b>AngelCastillo27</b>
+      </a><br />
+      Angel Castillo
+    </td>
+    <td align="center">
+      <a href="https://github.com/juanCarlosMartinezZevallos">
+        <img src="https://github.com/juanCarlosMartinezZevallos.png?size=100" width="100" alt="juanCarlosMartinezZevallos" /><br />
+        <b>juanCarlosMartinezZevallos</b>
+      </a><br />
+      Juan Carlos Martínez Zevallos
+    </td>
+  </tr>
+</table>
