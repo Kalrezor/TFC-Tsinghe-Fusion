@@ -1,9 +1,27 @@
+# Dependencias
 node_modules/
 functions/node_modules/
+
+# Builds
 build/
 dist/
+
+# Variables de entorno (solo se sube .env.example)
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+!.env.example
+
+# Firebase
+.firebase/
+*-debug.log
+dataconnect/.dataconnect/
+
+# Logs y sistema
+*.log
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+*.code-workspace
