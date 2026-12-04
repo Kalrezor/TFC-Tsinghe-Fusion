@@ -102,30 +102,8 @@ cd functions && npm install && firebase deploy --only functions
 
 - [Manual de usuario](docs/MANUAL_USUARIO.md)
 
-## Autores
+## Equipo
 
-<table>
-  <tr>
-    <td align="center">
-      <a href="https://github.com/Kalrezor">
-        <img src="https://github.com/Kalrezor.png?size=100" width="100" alt="Kalrezor" /><br />
-        <b>Kalrezor</b>
-      </a><br />
-      Alejandro Caloto
-    </td>
-    <td align="center">
-      <a href="https://github.com/AngelCastillo27">
-        <img src="https://github.com/AngelCastillo27.png?size=100" width="100" alt="AngelCastillo27" /><br />
-        <b>AngelCastillo27</b>
-      </a><br />
-      Angel Castillo
-    </td>
-    <td align="center">
-      <a href="https://github.com/juanCarlosMartinezZevallos">
-        <img src="https://github.com/juanCarlosMartinezZevallos.png?size=100" width="100" alt="juanCarlosMartinezZevallos" /><br />
-        <b>juanCarlosMartinezZevallos</b>
-      </a><br />
-      Juan Carlos Martínez Zevallos
-    </td>
-  </tr>
-</table>
+[![Angel](https://img.shields.io/badge/Angel-161b22?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AngelCastillo27) [![Juan Carlos](https://img.shields.io/badge/Juan_Carlos-161b22?style=for-the-badge&logo=github&logoColor=white)](https://github.com/juanCarlosMartinezZevallos) [![Alejandro](https://img.shields.io/badge/Alejandro-161b22?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Kalrezor)
+
+La aplicación se desarrolló en equipo entre abril y junio de 2026 como Trabajo de Fin de Ciclo; las contribuciones de cada miembro están en el historial de commits. Actualmente se están corrigiendo errores de seguridad y de funcionamiento.
