@@ -77,7 +77,6 @@ npm run dev
 | `VITE_FIREBASE_API_KEY` | API key de la app web de Firebase |
 | `VITE_GEMINI_API_KEY` | API key de Google AI Studio para el chatbot |
 | `VITE_GEMINI_MODEL` | Modelo de Gemini que usa el chatbot |
-| `VITE_GOOGLE_CLIENT_ID` | Client ID de OAuth para el inicio de sesión con Google |
 | `VITE_RESTAURANT_SUPPORT_PHONE` | Teléfono de contacto que muestra el chatbot |
 
 Las Cloud Functions envían los correos con una cuenta de Gmail:
@@ -98,7 +97,7 @@ Las Cloud Functions envían los correos con una cuenta de Gmail:
 ## Despliegue
 
 Cada push a `main` compila y despliega la web en Firebase Hosting con GitHub Actions. Hay que configurar estos *secrets* en el repositorio:
-`FIREBASE_SERVICE_ACCOUNT`, `VITE_FIREBASE_API_KEY`, `VITE_GEMINI_API_KEY` y `VITE_GOOGLE_CLIENT_ID`.
+`FIREBASE_SERVICE_ACCOUNT`, `VITE_FIREBASE_API_KEY` y `VITE_GEMINI_API_KEY`.
 
 Las Cloud Functions se despliegan aparte. Las que se llaman desde la web solo aceptan peticiones de la propia web, comprueban la sesión del usuario y leen los datos de Firestore en vez de fiarse de lo que envía el navegador:
 
