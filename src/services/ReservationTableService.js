@@ -10,6 +10,7 @@ import {
   serverTimestamp,
 } from "firebase/firestore";
 import { db } from "../firebase";
+import { callFunction } from "./cloudFunctions";
 import TableService from "./TableService";
 import {
   RESERVATION_SHIFTS,
@@ -31,60 +32,22 @@ export {
   hasTimeConflict,
 } from "./reservationConstants";
 
-const RESERVATION_STATUS_NOTIFICATION_URL =
-  "https://us-central1-digitalizacion-tsinge-fusion.cloudfunctions.net/sendReservationStatusNotification";
-
-const sendReservationStatusNotification = async (reservation, newStatus) => {
-  const recipientEmail = reservation?.userEmail || reservation?.email;
-
-  if (!recipientEmail) {
-    console.warn(
-      "⚠️ No hay email de cliente para notificar el cambio de estado.",
-      {
-        reservationId: reservation?.id,
-        newStatus,
-      },
-    );
-    return;
-  }
-
+// Pide a la Cloud Function que avise al cliente del nuevo estado. La función
+// lee la reserva de Firestore, así que basta con mandar su id.
+const sendReservationStatusNotification = async (reservationId, newStatus) => {
   if (!["confirmada", "cancelada"].includes(newStatus)) {
     return;
   }
 
   try {
-    const response = await fetch(RESERVATION_STATUS_NOTIFICATION_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        email: recipientEmail,
-        newStatus,
-        reservationDetails: {
-          userName:
-            reservation.userName ||
-            reservation.name ||
-            recipientEmail.split("@")[0],
-          date: reservation.reservationDate || reservation.date || "",
-          time: reservation.reservationTime || reservation.time || "",
-          numberOfPeople:
-            reservation.numberOfPeople ?? reservation.peopleCount ?? "",
-          tableNumber: Array.isArray(reservation.tableIds)
-            ? reservation.tableIds.join(", ")
-            : reservation.tableId || "Por asignar",
-          tableIds: Array.isArray(reservation.tableIds)
-            ? reservation.tableIds
-            : [],
-          specialRequests: reservation.specialRequests || "",
-        },
-      }),
-    });
-
-    if (!response.ok) {
+    const { ok, data } = await callFunction(
+      "sendReservationStatusNotification",
+      { body: { reservationId } },
+    );
+    if (!ok) {
       console.error(
         "⚠️ Error enviando email de estado de reserva:",
-        response.statusText,
+        data?.error,
       );
     }
   } catch (error) {
@@ -453,13 +416,7 @@ class ReservationTableService {
           payload.status,
         )
       ) {
-        await sendReservationStatusNotification(
-          {
-            ...currentReservation,
-            ...payload,
-          },
-          payload.status,
-        );
+        await sendReservationStatusNotification(reservationId, payload.status);
       }
 
       return { success: true };

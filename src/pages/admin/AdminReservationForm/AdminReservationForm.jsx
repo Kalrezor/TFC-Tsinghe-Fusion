@@ -4,8 +4,13 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import ReservationService from "../../../services/ReservationService";
+import { callFunction } from "../../../services/cloudFunctions";
 import UserService from "../../../services/UserService";
-import { toastError, toastInfo, toastSuccess } from "../../../services/ToastService/ToastService";
+import {
+  toastError,
+  toastInfo,
+  toastSuccess,
+} from "../../../services/ToastService/ToastService";
 import styles from "./AdminReservationForm.module.css";
 
 const AdminReservationForm = ({ onReservationCreated }) => {
@@ -174,25 +179,15 @@ const AdminReservationForm = ({ onReservationCreated }) => {
     setLoading(true);
 
     try {
-      // Llamar a la función para crear usuario en Auth y enviar email
-      const response = await fetch(
-        "https://us-central1-digitalizacion-tsinge-fusion.cloudfunctions.net/sendVerificationEmail",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            email: newUserData.email.trim(),
-            name: newUserData.name.trim(),
-          }),
+      // La Cloud Function crea la cuenta y envía el correo para elegir contraseña
+      const { data: result } = await callFunction("sendVerificationEmail", {
+        body: {
+          email: newUserData.email.trim(),
+          name: newUserData.name.trim(),
         },
-      );
+      });
 
-      const result = await response.json();
-
-      if (result.success) {
-        // Esperar un poco para que el trigger cree el documento en Firestore
-        await new Promise((resolve) => setTimeout(resolve, 2000));
-
+      if (result?.success) {
         // Buscar el usuario creado
         const updatedUsers = await UserService.getAllUsers();
         if (updatedUsers.success) {
@@ -212,9 +207,11 @@ const AdminReservationForm = ({ onReservationCreated }) => {
         setNewUserData({ name: "", email: "", phone: "" });
         setShowNewUserForm(false);
         setSearchTerm("");
-        setError("Usuario creado. Se envió email de verificación.");
+        setError(
+          "Usuario creado. Se le ha enviado un correo para elegir su contraseña.",
+        );
       } else {
-        setError(result.error || "Error al crear usuario");
+        setError(result?.error || "Error al crear usuario");
       }
     } catch (err) {
       setError(err.message || "Error inesperado");

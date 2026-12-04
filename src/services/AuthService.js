@@ -138,9 +138,6 @@ class AuthService {
         await setDoc(userDocRef, userData);
       }
 
-      // Enviar email de bienvenida
-      await this.sendWelcomeEmail(user.email, user.displayName || name);
-
       return { success: true, user };
     } catch (error) {
       console.error("❌ Error en registro:", error.code, error.message);
@@ -279,9 +276,6 @@ class AuthService {
           photoURL: user.photoURL,
           createdAt: serverTimestamp(),
         });
-
-        // Enviar email de bienvenida
-        await this.sendWelcomeEmail(user.email, user.displayName);
       }
 
       // Verificar si el usuario ya configuró su contraseña
@@ -334,30 +328,6 @@ class AuthService {
     }
   }
 
-  // Método para enviar email de bienvenida
-  async sendWelcomeEmail(email, displayName) {
-    try {
-      const response = await fetch(
-        "https://us-central1-digitalizacion-tsinge-fusion.cloudfunctions.net/sendWelcomeEmail",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            email: email,
-            displayName: displayName,
-          }),
-        },
-      );
-
-      if (!response.ok) {
-        console.error("Error enviando email:", response.statusText);
-      }
-    } catch (error) {
-      console.error("Error enviando email:", error);
-      // No fallar el registro si el email no se envía
-    }
-  }
-
   // Solicita un código de recuperación. El código lo genera y guarda la
   // Cloud Function; el navegador solo envía el email.
   async requestPasswordReset(email) {
@@ -381,7 +351,10 @@ class AuthService {
 
       return { success: true, message: data?.message };
     } catch (error) {
-      console.error("Error solicitando la recuperación de contraseña:", error.message);
+      console.error(
+        "Error solicitando la recuperación de contraseña:",
+        error.message,
+      );
       return { success: false, error: error.message };
     }
   }

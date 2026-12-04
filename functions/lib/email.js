@@ -10,6 +10,11 @@ const { GMAIL_USER, GMAIL_APP_PASSWORD } = require("./params");
 let gmailTransport = null;
 
 function getGmailTransport() {
+  if (!gmailTransport && process.env.FUNCTIONS_EMULATOR === "true") {
+    // En el emulador no se envía nada: el correo se devuelve como JSON y se
+    // puede ver en los logs.
+    gmailTransport = nodemailer.createTransport({ jsonTransport: true });
+  }
   if (!gmailTransport) {
     gmailTransport = nodemailer.createTransport({
       service: "gmail",
@@ -30,6 +35,19 @@ const transporter = {
       from: `"Tsinghe Cocina Fusión" <${GMAIL_USER.value()}>`,
     }),
 };
+
+const HTML_ESCAPES = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;",
+};
+
+// Escapa el texto que escriben los usuarios (nombres, peticiones especiales…)
+// antes de meterlo en el HTML de un correo.
+const escapeHtml = (value) =>
+  String(value ?? "").replace(/[&<>"']/g, (ch) => HTML_ESCAPES[ch]);
 
 const EMAIL_STYLES = `
   body {
@@ -186,7 +204,7 @@ const buildWelcomeEmailHtml = (name) => `
               <h1 style="${EMAIL_INLINE.title}">Tsinghe Cocina Fusion</h1>
             </div>
             <div class="content" style="${EMAIL_INLINE.content}">
-              <h2 style="${EMAIL_INLINE.subtitle}">Hola ${name}</h2>
+              <h2 style="${EMAIL_INLINE.subtitle}">Hola ${escapeHtml(name)}</h2>
               <p style="${EMAIL_INLINE.paragraph}">Gracias por registrarte en <strong style="color: #050505;">Tsinghe Cocina Fusion</strong>.</p>
               <p style="${EMAIL_INLINE.paragraph}">Estamos muy felices de tenerte con nosotros. Ahora puedes:</p>
               <ul style="${EMAIL_INLINE.paragraph} padding-left: 22px;">
@@ -220,10 +238,6 @@ const buildReservationStatusEmailHtml = ({
       ? "Tu reserva en Tsinghe Cocina Fusión ha sido confirmada."
       : "Tu reserva en Tsinghe Cocina Fusión ha sido cancelada.";
 
-  const tableInfo = Array.isArray(reservationDetails.tableIds)
-    ? reservationDetails.tableIds.join(", ")
-    : reservationDetails.tableNumber || "Por asignar";
-
   return `
         <!DOCTYPE html>
         <html>
@@ -240,16 +254,16 @@ const buildReservationStatusEmailHtml = ({
               <h1 style="${EMAIL_INLINE.title}">${title}</h1>
             </div>
             <div class="content" style="${EMAIL_INLINE.content}">
-              <h2 style="${EMAIL_INLINE.subtitle}">Hola ${name}</h2>
+              <h2 style="${EMAIL_INLINE.subtitle}">Hola ${escapeHtml(name)}</h2>
               <p style="${EMAIL_INLINE.paragraph}">${statusCopy}</p>
 
               <div class="reservation-details" style="${EMAIL_INLINE.panel}">
                 <h3 style="margin: 0 0 12px; color: #050505; font-size: 17px;">Detalles de la reserva</h3>
-                <p style="${EMAIL_INLINE.paragraph}"><strong>Fecha:</strong> ${reservationDetails.date || reservationDetails.reservationDate || "Sin fecha"}</p>
-                <p style="${EMAIL_INLINE.paragraph}"><strong>Hora:</strong> ${reservationDetails.time || reservationDetails.reservationTime || "Sin hora"}</p>
-                <p style="${EMAIL_INLINE.paragraph}"><strong>Personas:</strong> ${reservationDetails.numberOfPeople ?? reservationDetails.peopleCount ?? "Por confirmar"}</p>
-                <p style="${EMAIL_INLINE.paragraph}"><strong>Mesa:</strong> ${tableInfo}</p>
-                ${reservationDetails.specialRequests ? `<p style="${EMAIL_INLINE.paragraph}"><strong>Solicitudes especiales:</strong> ${reservationDetails.specialRequests}</p>` : ""}
+                <p style="${EMAIL_INLINE.paragraph}"><strong>Fecha:</strong> ${escapeHtml(reservationDetails.date || "Sin fecha")}</p>
+                <p style="${EMAIL_INLINE.paragraph}"><strong>Hora:</strong> ${escapeHtml(reservationDetails.time || "Sin hora")}</p>
+                <p style="${EMAIL_INLINE.paragraph}"><strong>Personas:</strong> ${escapeHtml(reservationDetails.numberOfPeople ?? "Por confirmar")}</p>
+                <p style="${EMAIL_INLINE.paragraph}"><strong>Mesa:</strong> ${escapeHtml(reservationDetails.table)}</p>
+                ${reservationDetails.specialRequests ? `<p style="${EMAIL_INLINE.paragraph}"><strong>Solicitudes especiales:</strong> ${escapeHtml(reservationDetails.specialRequests)}</p>` : ""}
               </div>
 
               <p style="${EMAIL_INLINE.paragraph}">Si tienes alguna duda, escríbenos y te ayudaremos.</p>
@@ -270,4 +284,5 @@ module.exports = {
   EMAIL_INLINE,
   buildWelcomeEmailHtml,
   buildReservationStatusEmailHtml,
+  escapeHtml,
 };

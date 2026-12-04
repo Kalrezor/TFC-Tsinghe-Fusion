@@ -12,9 +12,7 @@ import {
   deleteDoc,
 } from "firebase/firestore";
 import { auth, db } from "../firebase";
-
-const LIST_USERS_URL =
-  "https://us-central1-digitalizacion-tsinge-fusion.cloudfunctions.net/listUsersAdmin";
+import { callFunction } from "./cloudFunctions";
 
 class UserService {
   // Obtener todos los usuarios
@@ -44,19 +42,13 @@ class UserService {
         return { success: false, error: "Usuario no autenticado" };
       }
 
-      const token = await currentUser.getIdToken();
-      const response = await fetch(LIST_USERS_URL, {
+      const { ok, data } = await callFunction("listUsersAdmin", {
         method: "GET",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
       });
-
-      const data = await response.json();
-      if (!response.ok) {
+      if (!ok) {
         return {
           success: false,
-          error: data.error || "Error obteniendo usuarios de Firebase Auth",
+          error: data?.error || "Error obteniendo usuarios de Firebase Auth",
         };
       }
 

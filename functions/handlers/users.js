@@ -1,7 +1,8 @@
 // handlers/users.js
-// Funciones relacionadas con usuarios: bienvenida, verificación y listado admin.
+// Funciones relacionadas con usuarios: bienvenida, alta por el administrador
+// y listado de usuarios.
 
-const { onRequest } = require("firebase-functions/https");
+const { onRequest, HttpsError } = require("firebase-functions/https");
 const { onDocumentCreated } = require("firebase-functions/firestore");
 const { admin, db, logger } = require("../lib/firebase");
 const {
@@ -9,7 +10,16 @@ const {
   EMAIL_STYLES,
   EMAIL_INLINE,
   buildWelcomeEmailHtml,
+  escapeHtml,
 } = require("../lib/email");
+const {
+  APP_URL,
+  HTTP_OPTIONS,
+  getRequestUser,
+  isAdmin,
+  sendError,
+  requireMethod,
+} = require("../lib/http");
 
 // Trigger: enviar email de bienvenida cuando se crea un documento en 'users/{uid}'
 const onUserCreated = onDocumentCreated(
@@ -28,6 +38,9 @@ const onUserCreated = onDocumentCreated(
         );
         return null;
       }
+
+      // Las cuentas que crea el administrador ya reciben su propio correo
+      if (data.createdByAdmin) return null;
 
       const name = data.name || String(email).split("@")[0];
 
@@ -53,185 +66,107 @@ const onUserCreated = onDocumentCreated(
   },
 );
 
-const sendWelcomeEmail = onRequest(
-  {
-    region: "us-central1",
-    cors: "*",
-    invoker: "public",
-  },
-  async (req, res) => {
-    // Habilitar CORS para llamadas desde el navegador
-    res.set("Access-Control-Allow-Origin", "*");
-    res.set("Access-Control-Allow-Methods", "POST, OPTIONS");
-    res.set("Access-Control-Allow-Headers", "Content-Type");
-
-    if (req.method === "OPTIONS") {
-      res.status(204).send("");
-      return;
-    }
-
-    if (req.method !== "POST") {
-      res.status(405).json({ error: "Metodo no permitido" });
-      return;
-    }
-
-    try {
-      const { email, displayName } = req.body;
-
-      if (!email) {
-        res.status(400).json({ error: "Email es obligatorio" });
-        return;
-      }
-
-      const name = displayName || email.split("@")[0];
-
-      const info = await transporter.sendMail({
-        to: email,
-        subject: "Bienvenido a Tsinghe Cocina Fusion",
-        html: buildWelcomeEmailHtml(name),
-      });
-
-      logger.info("EMAIL DE BIENVENIDA (real) enviado:", {
-        to: email,
-        name: name,
-        messageId: info.messageId,
-      });
-
-      res.status(200).json({
-        success: true,
-        message: "Email enviado a " + email,
-        messageId: info.messageId,
-      });
-    } catch (error) {
-      logger.error("Error enviando email:", error);
-      res
-        .status(500)
-        .json({ error: "Error interno al enviar el email: " + error.message });
-    }
-  },
-);
-
 // Listar usuarios de Firebase Auth para administradores.
-const listUsersAdmin = onRequest(
-  {
-    region: "us-central1",
-    cors: "*",
-    invoker: "public",
-  },
-  async (req, res) => {
-    res.set("Access-Control-Allow-Origin", "*");
-    res.set("Access-Control-Allow-Headers", "Authorization, Content-Type");
+const listUsersAdmin = onRequest(HTTP_OPTIONS, async (req, res) => {
+  if (!requireMethod(req, res, "GET")) return;
 
-    if (req.method === "OPTIONS") {
-      res.status(204).send("");
-      return;
+  try {
+    const caller = await getRequestUser(req);
+    if (!(await isAdmin(caller.uid))) {
+      throw new HttpsError("permission-denied", "Solo administradores");
     }
 
-    if (req.method !== "GET") {
-      res.status(405).json({ error: "Solo GET" });
-      return;
+    const [authUsers, firestoreUsers] = await Promise.all([
+      admin.auth().listUsers(1000),
+      db.collection("users").get(),
+    ]);
+
+    const firestoreById = new Map();
+    const firestoreByEmail = new Map();
+    firestoreUsers.forEach((doc) => {
+      const data = doc.data();
+      firestoreById.set(doc.id, { id: doc.id, ...data });
+      if (data.email) {
+        firestoreByEmail.set(String(data.email).toLowerCase(), {
+          id: doc.id,
+          ...data,
+        });
+      }
+    });
+
+    const users = authUsers.users
+      .filter((userRecord) => userRecord.email)
+      .map((userRecord) => {
+        const firestoreUser =
+          firestoreById.get(userRecord.uid) ||
+          firestoreByEmail.get(String(userRecord.email).toLowerCase()) ||
+          {};
+        return {
+          id: userRecord.uid,
+          email: userRecord.email,
+          name:
+            firestoreUser.name ||
+            userRecord.displayName ||
+            userRecord.email.split("@")[0],
+          displayName:
+            userRecord.displayName || firestoreUser.displayName || "",
+          role: firestoreUser.role || "comensal",
+          emailVerified:
+            firestoreUser.emailVerified ?? userRecord.emailVerified ?? false,
+        };
+      })
+      .sort((a, b) => a.email.localeCompare(b.email));
+
+    res.status(200).json({ success: true, users });
+  } catch (error) {
+    sendError(res, logger, error, "No se pudieron listar los usuarios");
+  }
+});
+
+// El administrador da de alta a un cliente (por ejemplo, al reservar por
+// teléfono). Se crea la cuenta sin contraseña y se le envía un correo para
+// que la elija con el código de recuperación.
+const sendVerificationEmail = onRequest(HTTP_OPTIONS, async (req, res) => {
+  if (!requireMethod(req, res, "POST")) return;
+
+  try {
+    const caller = await getRequestUser(req);
+    if (!(await isAdmin(caller.uid))) {
+      throw new HttpsError("permission-denied", "Solo administradores");
     }
 
+    const email = String(req.body?.email || "")
+      .trim()
+      .toLowerCase();
+    const name = String(req.body?.name || "").trim() || email.split("@")[0];
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      throw new HttpsError("invalid-argument", "Email no válido");
+    }
+
+    let userRecord;
     try {
-      const authHeader = req.get("Authorization") || "";
-      const match = authHeader.match(/^Bearer (.+)$/);
-      if (!match) {
-        res.status(401).json({ error: "Token requerido" });
-        return;
-      }
-
-      const decodedToken = await admin.auth().verifyIdToken(match[1]);
-      const adminDoc = await db.collection("users").doc(decodedToken.uid).get();
-      if (!adminDoc.exists || adminDoc.data().role !== "admin") {
-        res.status(403).json({ error: "Solo administradores" });
-        return;
-      }
-
-      const [authUsers, firestoreUsers] = await Promise.all([
-        admin.auth().listUsers(1000),
-        db.collection("users").get(),
-      ]);
-
-      const firestoreById = new Map();
-      const firestoreByEmail = new Map();
-      firestoreUsers.forEach((doc) => {
-        const data = doc.data();
-        firestoreById.set(doc.id, { id: doc.id, ...data });
-        if (data.email) {
-          firestoreByEmail.set(String(data.email).toLowerCase(), {
-            id: doc.id,
-            ...data,
-          });
-        }
-      });
-
-      const users = authUsers.users
-        .filter((userRecord) => userRecord.email)
-        .map((userRecord) => {
-          const firestoreUser =
-            firestoreById.get(userRecord.uid) ||
-            firestoreByEmail.get(String(userRecord.email).toLowerCase()) ||
-            {};
-          return {
-            id: userRecord.uid,
-            email: userRecord.email,
-            name:
-              firestoreUser.name ||
-              userRecord.displayName ||
-              userRecord.email.split("@")[0],
-            displayName:
-              userRecord.displayName || firestoreUser.displayName || "",
-            role: firestoreUser.role || "comensal",
-            emailVerified:
-              firestoreUser.emailVerified ?? userRecord.emailVerified ?? false,
-          };
-        })
-        .sort((a, b) => a.email.localeCompare(b.email));
-
-      res.status(200).json({ success: true, users });
+      userRecord = await admin.auth().createUser({ email, displayName: name });
     } catch (error) {
-      logger.error("Error listando usuarios:", error);
-      res.status(500).json({ error: error.message });
-    }
-  },
-);
-
-const sendVerificationEmail = onRequest(
-  {
-    region: "us-central1",
-    cors: "*",
-    invoker: "public",
-  },
-  async (req, res) => {
-    res.set("Access-Control-Allow-Origin", "*");
-    res.set("Access-Control-Allow-Methods", "POST, OPTIONS");
-    res.set("Access-Control-Allow-Headers", "Content-Type");
-
-    if (req.method === "OPTIONS") {
-      res.status(204).send("");
-      return;
-    }
-
-    if (req.method !== "POST") {
-      res.status(405).json({ error: "Metodo no permitido" });
-      return;
-    }
-
-    try {
-      const { email, name } = req.body;
-
-      if (!email) {
-        res.status(400).json({ error: "Email es obligatorio" });
-        return;
+      if (error.code === "auth/email-already-exists") {
+        throw new HttpsError("already-exists", "Este email ya está registrado");
       }
+      throw error;
+    }
 
-      const displayName = name || email.split("@")[0];
+    await db.collection("users").doc(userRecord.uid).set({
+      email,
+      name,
+      role: "comensal",
+      status: "active",
+      createdByAdmin: true,
+      createdAt: admin.firestore.Timestamp.now(),
+    });
 
-      // Enviar email de verificación
-      const info = await transporter.sendMail({
-        to: email,
-        subject: "Verificar tu cuenta - Tsinghe Cocina Fusión 🔐",
-        html: `
+    const setupLink = `${APP_URL}/forgot-password?email=${encodeURIComponent(email)}`;
+    await transporter.sendMail({
+      to: email,
+      subject: "Activa tu cuenta - Tsinghe Cocina Fusión",
+      html: `
         <!DOCTYPE html>
         <html>
         <head>
@@ -246,24 +181,22 @@ const sendVerificationEmail = onRequest(
               <h1 style="${EMAIL_INLINE.title}">🍜 Tsinghe Cocina Fusión</h1>
             </div>
             <div class="content" style="${EMAIL_INLINE.content}">
-              <h2 style="${EMAIL_INLINE.subtitle}">¡Hola ${displayName}!</h2>
-              <p>Tu cuenta ha sido creada por el administrador de <strong>Tsinghe Cocina Fusión</strong>.</p>
+              <h2 style="${EMAIL_INLINE.subtitle}">¡Hola ${escapeHtml(name)}!</h2>
+              <p>El restaurante <strong>Tsinghe Cocina Fusión</strong> te ha creado una cuenta para gestionar tus reservas.</p>
 
               <div class="info-box" style="${EMAIL_INLINE.panel}">
-                <strong>📋 Tu reserva está pendiente de confirmación</strong>
-                <p>Se ha creado una reserva a tu nombre. Para que sea válida, necesitas:</p>
+                <strong>Para activarla, elige tu contraseña:</strong>
                 <ul>
-                  <li>Verificar este correo (haciendo clic en el botón de abajo)</li>
-                  <li>Crear una contraseña segura en tu cuenta</li>
+                  <li>Abre el enlace de abajo.</li>
+                  <li>Pide el código de recuperación y te llegará por correo.</li>
+                  <li>Introdúcelo junto con tu nueva contraseña.</li>
                 </ul>
               </div>
 
-              <p>Una vez completes estos pasos, tu reserva será confirmada automáticamente.</p>
-
-              <a href="https://digitalizacion-tsinge-fusion.web.app/login" class="button" style="${EMAIL_INLINE.button}">Confirmar mi cuenta</a>
+              <a href="${setupLink}" class="button" style="${EMAIL_INLINE.button}">Elegir mi contraseña</a>
 
               <p class="muted" style="${EMAIL_INLINE.muted} margin-top: 30px;">
-                Si no fuiste tú quien creó esta cuenta, puedes ignorar este mensaje.
+                Si no conoces el restaurante, puedes ignorar este mensaje.
               </p>
             </div>
             <div class="footer" style="${EMAIL_INLINE.footer}">
@@ -273,31 +206,17 @@ const sendVerificationEmail = onRequest(
         </body>
         </html>
       `,
-      });
+    });
 
-      logger.info("EMAIL DE VERIFICACIÓN enviado:", {
-        to: email,
-        name: displayName,
-        messageId: info.messageId,
-      });
-
-      res.status(200).json({
-        success: true,
-        message: "Email de verificación enviado a " + email,
-        messageId: info.messageId,
-      });
-    } catch (error) {
-      logger.error("Error enviando email de verificación:", error);
-      res.status(500).json({
-        error: "Error al enviar el email: " + error.message,
-      });
-    }
-  },
-);
+    logger.info("Cuenta creada por el administrador", { uid: userRecord.uid });
+    res.status(200).json({ success: true, uid: userRecord.uid });
+  } catch (error) {
+    sendError(res, logger, error, "No se pudo crear la cuenta");
+  }
+});
 
 module.exports = {
   onUserCreated,
-  sendWelcomeEmail,
   listUsersAdmin,
   sendVerificationEmail,
 };

@@ -134,10 +134,11 @@ service cloud.firestore {
 
     // ════════════════════════════════════════════════════════════════
     // TOKENS DE CONFIRMACIÓN DE RESERVA
-    // Los crea el admin; la Cloud Function los valida y marca como usados.
+    // Solo los usan las Cloud Functions (Admin SDK): nadie los lee ni los
+    // escribe desde el navegador.
     // ════════════════════════════════════════════════════════════════
     match /reservationConfirmations/{id} {
-      allow read, write: if isAdmin();
+      allow read, write: if false;
     }
 
     // ════════════════════════════════════════════════════════════════

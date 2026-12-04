@@ -14,72 +14,24 @@ import {
   onSnapshot,
 } from "firebase/firestore";
 import { db } from "../firebase";
+import { callFunction } from "./cloudFunctions";
 
-// Generar token aleatorio de 20 caracteres para confirmación
-const generateConfirmationToken = () => {
-  const chars =
-    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-  let token = "";
-  for (let i = 0; i < 20; i++) {
-    token += chars.charAt(Math.floor(Math.random() * chars.length));
-  }
-  return token;
-};
-
-const RESERVATION_STATUS_NOTIFICATION_URL =
-  "https://us-central1-digitalizacion-tsinge-fusion.cloudfunctions.net/sendReservationStatusNotification";
-
-const sendReservationStatusNotification = async (reservation, newStatus) => {
-  const recipientEmail = reservation?.userEmail || reservation?.email;
-
-  if (!recipientEmail) {
-    console.warn(
-      "⚠️ No hay email de cliente para notificar el cambio de estado.",
-      {
-        reservationId: reservation?.id,
-        newStatus,
-      },
-    );
-    return;
-  }
-
+// Pide a la Cloud Function que avise al cliente del nuevo estado. La función
+// lee la reserva de Firestore, así que basta con mandar su id.
+const sendReservationStatusNotification = async (reservationId, newStatus) => {
   if (!["confirmada", "cancelada"].includes(newStatus)) {
     return;
   }
 
   try {
-    const response = await fetch(RESERVATION_STATUS_NOTIFICATION_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        email: recipientEmail,
-        newStatus,
-        reservationDetails: {
-          userName:
-            reservation.userName ||
-            reservation.name ||
-            recipientEmail.split("@")[0],
-          date: reservation.reservationDate || reservation.date || "",
-          time: reservation.reservationTime || reservation.time || "",
-          numberOfPeople:
-            reservation.numberOfPeople ?? reservation.peopleCount ?? "",
-          tableNumber: Array.isArray(reservation.tableIds)
-            ? reservation.tableIds.join(", ")
-            : reservation.tableId || reservation.tableNumber || "Por asignar",
-          tableIds: Array.isArray(reservation.tableIds)
-            ? reservation.tableIds
-            : [],
-          specialRequests: reservation.specialRequests || "",
-        },
-      }),
-    });
-
-    if (!response.ok) {
+    const { ok, data } = await callFunction(
+      "sendReservationStatusNotification",
+      { body: { reservationId } },
+    );
+    if (!ok) {
       console.error(
         "⚠️ Error enviando email de estado de reserva:",
-        response.statusText,
+        data?.error,
       );
     }
   } catch (error) {
@@ -112,37 +64,17 @@ class ReservationService {
         updatedAt: serverTimestamp(),
       });
 
-      // Generar token de confirmación
-      const confirmationToken = generateConfirmationToken();
-      await addDoc(collection(db, "reservationConfirmations"), {
-        reservationId: docRef.id,
-        email: reservationData.userEmail,
-        token: confirmationToken,
-        used: false,
-        createdAt: serverTimestamp(),
-      });
-
-      // Enviar email de confirmación (llamar Cloud Function)
+      // La Cloud Function genera el token y envía el enlace de confirmación.
       try {
-        await fetch(
-          "https://us-central1-digitalizacion-tsinge-fusion.cloudfunctions.net/sendReservationConfirmation",
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              email: reservationData.userEmail,
-              reservationDetails: {
-                userName: reservationData.userName,
-                date: reservationData.reservationDate,
-                time: reservationData.reservationTime,
-                numberOfPeople: reservationData.numberOfPeople,
-                tableNumber: reservationData.tableId,
-                specialRequests: reservationData.specialRequests,
-              },
-              confirmationToken,
-            }),
-          },
-        );
+        const { ok, data } = await callFunction("sendReservationConfirmation", {
+          body: { reservationId: docRef.id },
+        });
+        if (!ok) {
+          console.error(
+            "⚠️ Error enviando email de confirmación:",
+            data?.error,
+          );
+        }
       } catch (emailError) {
         console.error("⚠️ Error enviando email de confirmación:", emailError);
         // No fallar la creación de reserva si el email falla
@@ -306,13 +238,7 @@ class ReservationService {
         currentReservation.status !== updates.status &&
         ["confirmada", "cancelada"].includes(updates.status)
       ) {
-        await sendReservationStatusNotification(
-          {
-            ...currentReservation,
-            ...updates,
-          },
-          updates.status,
-        );
+        await sendReservationStatusNotification(reservationId, updates.status);
       }
 
       return { success: true };
@@ -334,13 +260,7 @@ class ReservationService {
       });
 
       if (currentReservation && currentReservation.status !== "cancelada") {
-        await sendReservationStatusNotification(
-          {
-            ...currentReservation,
-            status: "cancelada",
-          },
-          "cancelada",
-        );
+        await sendReservationStatusNotification(reservationId, "cancelada");
       }
 
       return { success: true };
@@ -362,13 +282,7 @@ class ReservationService {
       });
 
       if (currentReservation && currentReservation.status !== "confirmada") {
-        await sendReservationStatusNotification(
-          {
-            ...currentReservation,
-            status: "confirmada",
-          },
-          "confirmada",
-        );
+        await sendReservationStatusNotification(reservationId, "confirmada");
       }
 
       return { success: true };

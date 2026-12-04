@@ -1,8 +1,12 @@
 // handlers/reservations.js
 // Funciones relacionadas con reservas: notificaciones, triggers, confirmación
 // por token y verificación de No-Shows.
+//
+// Las funciones de correo reciben solo el id de la reserva y leen el resto de
+// Firestore, para que nadie pueda usarlas para mandar correos inventados.
 
-const { onRequest } = require("firebase-functions/https");
+const crypto = require("crypto");
+const { onRequest, HttpsError } = require("firebase-functions/https");
 const { onDocumentWritten } = require("firebase-functions/firestore");
 const { onSchedule } = require("firebase-functions/scheduler");
 const { admin, db, logger } = require("../lib/firebase");
@@ -11,76 +15,157 @@ const {
   EMAIL_STYLES,
   EMAIL_INLINE,
   buildReservationStatusEmailHtml,
+  escapeHtml,
 } = require("../lib/email");
+const {
+  APP_URL,
+  HTTP_OPTIONS,
+  getRequestUser,
+  isAdmin,
+  sendError,
+  requireMethod,
+} = require("../lib/http");
 
+const CONFIRMATION_TTL_HOURS = 24;
+
+// Lee la reserva y comprueba que quien llama es su dueño o un administrador.
+async function loadReservationForCaller(req) {
+  const caller = await getRequestUser(req);
+  const reservationId = String(req.body?.reservationId || "").trim();
+  if (!reservationId) {
+    throw new HttpsError("invalid-argument", "Falta el id de la reserva");
+  }
+
+  const ref = db.collection("reservations").doc(reservationId);
+  const snap = await ref.get();
+  if (!snap.exists) {
+    throw new HttpsError("not-found", "La reserva no existe");
+  }
+
+  const reservation = snap.data();
+  const callerIsAdmin = await isAdmin(caller.uid);
+  if (!callerIsAdmin && reservation.userId !== caller.uid) {
+    throw new HttpsError(
+      "permission-denied",
+      "No puedes gestionar esta reserva",
+    );
+  }
+
+  return { ref, reservation, callerIsAdmin };
+}
+
+// El correo va siempre a la cuenta dueña de la reserva, no a una dirección
+// que mande el navegador.
+async function getRecipientEmail(reservation) {
+  if (reservation.userId) {
+    try {
+      const user = await admin.auth().getUser(reservation.userId);
+      if (user.email) return user.email;
+    } catch {
+      logger.warn("No se encontró el usuario de la reserva", {
+        userId: reservation.userId,
+      });
+    }
+  }
+  return reservation.userEmail || reservation.email || null;
+}
+
+const formatDate = (value) => {
+  if (!value) return "";
+  if (typeof value.toDate === "function") {
+    return value.toDate().toLocaleDateString("es-ES", {
+      timeZone: "Europe/Madrid",
+    });
+  }
+  return String(value);
+};
+
+async function getTableLabel(reservation) {
+  const ids =
+    Array.isArray(reservation.tableIds) && reservation.tableIds.length
+      ? reservation.tableIds
+      : reservation.tableId
+        ? [reservation.tableId]
+        : [];
+  if (!ids.length) return "Por asignar";
+
+  const snaps = await Promise.all(
+    ids.map((id) => db.collection("tables").doc(String(id)).get()),
+  );
+  return snaps
+    .map((snap, i) => (snap.exists && snap.data().tableNumber) || ids[i])
+    .join(", ");
+}
+
+async function buildReservationDetails(reservation, recipientEmail) {
+  return {
+    userName:
+      reservation.userName || reservation.name || recipientEmail.split("@")[0],
+    date: formatDate(reservation.reservationDate || reservation.date),
+    time: reservation.reservationTime || reservation.time || "",
+    numberOfPeople: reservation.numberOfPeople ?? reservation.peopleCount ?? "",
+    table: await getTableLabel(reservation),
+    specialRequests: reservation.specialRequests || "",
+  };
+}
+
+// Avisa al cliente cuando su reserva pasa a confirmada o cancelada.
+// Solo se envía una vez por cada estado.
 const sendReservationStatusNotification = onRequest(
-  {
-    region: "us-central1",
-    cors: "*",
-    invoker: "public",
-  },
+  HTTP_OPTIONS,
   async (req, res) => {
-    res.set("Access-Control-Allow-Origin", "*");
-    res.set("Access-Control-Allow-Methods", "POST, OPTIONS");
-    res.set("Access-Control-Allow-Headers", "Content-Type");
-
-    if (req.method === "OPTIONS") {
-      res.status(204).send("");
-      return;
-    }
-
-    if (req.method !== "POST") {
-      res.status(405).json({ error: "Metodo no permitido" });
-      return;
-    }
+    if (!requireMethod(req, res, "POST")) return;
 
     try {
-      const { email, reservationDetails, newStatus } = req.body;
+      const { ref, reservation, callerIsAdmin } =
+        await loadReservationForCaller(req);
+      const status = reservation.status;
 
-      if (!email || !reservationDetails || !newStatus) {
-        res.status(400).json({
-          error: "Email, detalles de reserva y nuevo estado son obligatorios",
-        });
+      if (!["confirmada", "cancelada"].includes(status)) {
+        throw new HttpsError(
+          "failed-precondition",
+          "La reserva no está confirmada ni cancelada",
+        );
+      }
+      // El comensal solo puede cancelar; confirmar es cosa del restaurante.
+      if (!callerIsAdmin && status !== "cancelada") {
+        throw new HttpsError("permission-denied", "No puedes hacer este aviso");
+      }
+      if (reservation.notifiedStatus === status) {
+        res.status(200).json({ success: true, alreadySent: true });
         return;
       }
 
-      if (!["confirmada", "cancelada"].includes(newStatus)) {
-        res.status(400).json({
-          error: "El estado debe ser confirmada o cancelada",
-        });
-        return;
+      const email = await getRecipientEmail(reservation);
+      if (!email) {
+        throw new HttpsError(
+          "failed-precondition",
+          "La reserva no tiene email",
+        );
       }
 
-      const name = reservationDetails.userName || email.split("@")[0];
-      const info = await transporter.sendMail({
+      const details = await buildReservationDetails(reservation, email);
+      await transporter.sendMail({
         to: email,
         subject:
-          newStatus === "confirmada"
+          status === "confirmada"
             ? "✅ Tu reserva ha sido confirmada"
             : "❌ Tu reserva ha sido cancelada",
         html: buildReservationStatusEmailHtml({
-          name,
-          status: newStatus,
-          reservationDetails,
+          name: details.userName,
+          status,
+          reservationDetails: details,
         }),
       });
+      await ref.update({ notifiedStatus: status });
 
-      logger.info("EMAIL DE ESTADO DE RESERVA enviado:", {
-        to: email,
-        status: newStatus,
-        messageId: info.messageId,
+      logger.info("Aviso de estado de reserva enviado", {
+        reservationId: ref.id,
+        status,
       });
-
-      res.status(200).json({
-        success: true,
-        message: "Email enviado a " + email,
-        messageId: info.messageId,
-      });
+      res.status(200).json({ success: true });
     } catch (error) {
-      logger.error("Error enviando email de estado de reserva:", error);
-      res.status(500).json({
-        error: "Error interno al enviar el email: " + error.message,
-      });
+      sendError(res, logger, error, "No se pudo enviar el aviso de la reserva");
     }
   },
 );
@@ -130,40 +215,52 @@ const onReservationWrite = onDocumentWritten(
   },
 );
 
+// Envía al cliente el enlace para confirmar una reserva pendiente.
+// El token se genera aquí y solo lo conoce el destinatario del correo.
 const sendReservationConfirmation = onRequest(
-  {
-    region: "us-central1",
-    cors: "*",
-    invoker: "public",
-  },
+  HTTP_OPTIONS,
   async (req, res) => {
-    res.set("Access-Control-Allow-Origin", "*");
-    res.set("Access-Control-Allow-Methods", "POST, OPTIONS");
-    res.set("Access-Control-Allow-Headers", "Content-Type");
-
-    if (req.method === "OPTIONS") {
-      res.status(204).send("");
-      return;
-    }
-
-    if (req.method !== "POST") {
-      res.status(405).json({ error: "Solo POST" });
-      return;
-    }
+    if (!requireMethod(req, res, "POST")) return;
 
     try {
-      const { email, reservationDetails, confirmationToken } = req.body;
+      const { ref, reservation } = await loadReservationForCaller(req);
 
-      if (!email || !reservationDetails) {
-        res.status(400).json({
-          error: "Email y detalles de reserva son obligatorios",
-        });
+      if (reservation.status !== "pendiente") {
+        throw new HttpsError(
+          "failed-precondition",
+          "La reserva no está pendiente de confirmar",
+        );
+      }
+
+      const existing = await db
+        .collection("reservationConfirmations")
+        .where("reservationId", "==", ref.id)
+        .limit(1)
+        .get();
+      if (!existing.empty) {
+        res.status(200).json({ success: true, alreadySent: true });
         return;
       }
 
+      const email = await getRecipientEmail(reservation);
+      if (!email) {
+        throw new HttpsError(
+          "failed-precondition",
+          "La reserva no tiene email",
+        );
+      }
 
-      // Generar HTML del email
-      const confirmationLink = `https://digitalizacion-tsinge-fusion.web.app/confirm-reservation?token=${confirmationToken}`;
+      const token = crypto.randomBytes(32).toString("hex");
+      await db.collection("reservationConfirmations").add({
+        reservationId: ref.id,
+        email,
+        token,
+        used: false,
+        createdAt: admin.firestore.Timestamp.now(),
+      });
+
+      const details = await buildReservationDetails(reservation, email);
+      const confirmationLink = `${APP_URL}/confirm-reservation?token=${token}`;
       const emailHtml = `
         <!DOCTYPE html>
         <html>
@@ -176,24 +273,24 @@ const sendReservationConfirmation = onRequest(
         <body style="${EMAIL_INLINE.body}">
           <div class="container" style="${EMAIL_INLINE.container}">
             <div class="header" style="${EMAIL_INLINE.header}">
-              <h1 style="${EMAIL_INLINE.title}">¡Reserva Confirmada! 📅</h1>
+              <h1 style="${EMAIL_INLINE.title}">Confirma tu reserva 📅</h1>
             </div>
             <div class="content" style="${EMAIL_INLINE.content}">
-            <p>Hola ${reservationDetails.userName},</p>
+            <p>Hola ${escapeHtml(details.userName)},</p>
             <p>Tu reserva en <strong>Tsinghe Cocina Fusión</strong> ha sido registrada.</p>
 
             <div class="reservation-details" style="${EMAIL_INLINE.panel}">
-              <h3>Detalles de tu Reserva:</h3>
-              <p><strong>Fecha:</strong> ${reservationDetails.date}</p>
-              <p><strong>Hora:</strong> ${reservationDetails.time}</p>
-              <p><strong>Personas:</strong> ${reservationDetails.numberOfPeople}</p>
-              <p><strong>Mesa:</strong> ${reservationDetails.tableNumber || "Por asignar"}</p>
-              ${reservationDetails.specialRequests ? `<p><strong>Solicitudes especiales:</strong> ${reservationDetails.specialRequests}</p>` : ""}
+              <h3>Detalles de tu reserva:</h3>
+              <p><strong>Fecha:</strong> ${escapeHtml(details.date)}</p>
+              <p><strong>Hora:</strong> ${escapeHtml(details.time)}</p>
+              <p><strong>Personas:</strong> ${escapeHtml(details.numberOfPeople)}</p>
+              <p><strong>Mesa:</strong> ${escapeHtml(details.table)}</p>
+              ${details.specialRequests ? `<p><strong>Solicitudes especiales:</strong> ${escapeHtml(details.specialRequests)}</p>` : ""}
             </div>
 
             <p>Para confirmar tu reserva, haz clic en el botón de abajo:</p>
             <div style="text-align: center; margin: 30px 0;">
-              <a href="${confirmationLink}" class="button" style="${EMAIL_INLINE.button}">Confirmar Reserva</a>
+              <a href="${confirmationLink}" class="button" style="${EMAIL_INLINE.button}">Confirmar reserva</a>
             </div>
 
             <p class="muted" style="${EMAIL_INLINE.muted} margin-top: 30px;">
@@ -202,7 +299,7 @@ const sendReservationConfirmation = onRequest(
             </p>
 
             <p class="muted" style="${EMAIL_INLINE.muted}">
-              Si no realizaste esta reserva, ignora este email.
+              El enlace caduca en ${CONFIRMATION_TTL_HOURS} horas. Si no realizaste esta reserva, ignora este email.
             </p>
 
             </div>
@@ -219,128 +316,102 @@ const sendReservationConfirmation = onRequest(
 
       await transporter.sendMail({
         to: email,
-        subject: "📅 Confirmación de tu Reserva en Tsinghe Cocina Fusión",
+        subject: "📅 Confirma tu reserva en Tsinghe Cocina Fusión",
         html: emailHtml,
       });
 
-      logger.info("Email de confirmación de reserva enviado a:", email);
-
-      res.status(200).json({
-        success: true,
-        message: "Email de confirmación enviado",
-      });
+      logger.info("Enlace de confirmación enviado", { reservationId: ref.id });
+      res.status(200).json({ success: true });
     } catch (error) {
-      logger.error("Error enviando email de confirmación:", error);
-      res.status(500).json({
-        error: "Error enviando email: " + error.message,
-      });
+      sendError(
+        res,
+        logger,
+        error,
+        "No se pudo enviar el correo de confirmación",
+      );
     }
   },
 );
 
-const confirmReservationToken = onRequest(
-  {
-    region: "us-central1",
-    cors: "*",
-    invoker: "public",
-  },
-  async (req, res) => {
-    res.set("Access-Control-Allow-Origin", "*");
-    res.set("Access-Control-Allow-Methods", "POST, OPTIONS");
-    res.set("Access-Control-Allow-Headers", "Content-Type");
+// Confirma la reserva cuando el cliente abre el enlace del correo.
+const confirmReservationToken = onRequest(HTTP_OPTIONS, async (req, res) => {
+  if (!requireMethod(req, res, "POST")) return;
 
-    if (req.method === "OPTIONS") {
-      res.status(204).send("");
-      return;
+  try {
+    const token = String(req.body?.token || "").trim();
+    if (!token) {
+      throw new HttpsError("invalid-argument", "Token es obligatorio");
     }
 
-    if (req.method !== "POST") {
-      res.status(405).json({ error: "Solo POST" });
-      return;
+    const snapshot = await db
+      .collection("reservationConfirmations")
+      .where("token", "==", token)
+      .where("used", "==", false)
+      .limit(1)
+      .get();
+
+    if (snapshot.empty) {
+      throw new HttpsError(
+        "invalid-argument",
+        "Token no válido o ya fue usado",
+      );
     }
 
-    try {
-      const { token } = req.body;
+    const tokenDoc = snapshot.docs[0];
+    const tokenData = tokenDoc.data();
 
-      if (!token) {
-        res.status(400).json({ error: "Token es obligatorio" });
-        return;
-      }
-
-      // Buscar el token en la colección reservationConfirmations
-      const snapshot = await db
-        .collection("reservationConfirmations")
-        .where("token", "==", token)
-        .where("used", "==", false)
-        .limit(1)
-        .get();
-
-      if (snapshot.empty) {
-        res.status(400).json({ error: "Token no válido o ya fue usado" });
-        return;
-      }
-
-      const tokenDoc = snapshot.docs[0];
-      const tokenData = tokenDoc.data();
-
-      // Verificar que no haya expirado (24 horas)
-      const expiryTime = new Date(tokenData.createdAt.toDate());
-      expiryTime.setHours(expiryTime.getHours() + 24);
-
-      if (new Date() > expiryTime) {
-        res.status(400).json({ error: "El token ha expirado" });
-        return;
-      }
-
-      // Marcar el token como usado
-      await tokenDoc.ref.update({
-        used: true,
-        usedAt: admin.firestore.Timestamp.now(),
-      });
-
-      // Actualizar la reserva a "confirmada"
-      const reservationRef = db
-        .collection("reservations")
-        .doc(tokenData.reservationId);
-      await reservationRef.update({
-        status: "confirmada",
-        confirmedAt: admin.firestore.Timestamp.now(),
-      });
-
-      // Verificar si el usuario existe en Firestore
-      const userQuery = await db
-        .collection("users")
-        .where("email", "==", tokenData.email)
-        .limit(1)
-        .get();
-
-      const userExists = !userQuery.empty;
-
-      // Si el usuario no existe, generar URL de registro pre-llenado
-      let registerUrl = null;
-      if (!userExists) {
-        registerUrl = `https://digitalizacion-tsinge-fusion.web.app/register?email=${encodeURIComponent(tokenData.email)}`;
-      }
-
-      logger.info("Reserva confirmada con token para:", tokenData.email);
-
-      res.status(200).json({
-        success: true,
-        email: tokenData.email,
-        userExists,
-        registerUrl,
-        message: userExists
-          ? "Reserva confirmada exitosamente"
-          : "Reserva confirmada. Crea tu perfil para gestionar tus reservas",
-      });
-    } catch (error) {
-      logger.error("Error confirmando token de reserva:", error);
-      res.status(500).json({
-        error: "Error interno: " + error.message,
-      });
+    const expiresAt =
+      tokenData.createdAt.toMillis() + CONFIRMATION_TTL_HOURS * 3600 * 1000;
+    if (Date.now() > expiresAt) {
+      throw new HttpsError("invalid-argument", "El token ha expirado");
     }
-  },
-);
+
+    const reservationRef = db
+      .collection("reservations")
+      .doc(tokenData.reservationId);
+    const reservationSnap = await reservationRef.get();
+    if (!reservationSnap.exists) {
+      throw new HttpsError("not-found", "La reserva ya no existe");
+    }
+    if (reservationSnap.data().status !== "pendiente") {
+      throw new HttpsError(
+        "failed-precondition",
+        "La reserva ya no está pendiente",
+      );
+    }
+
+    const now = admin.firestore.Timestamp.now();
+    const batch = db.batch();
+    batch.update(tokenDoc.ref, { used: true, usedAt: now });
+    batch.update(reservationRef, { status: "confirmada", confirmedAt: now });
+    await batch.commit();
+
+    const userQuery = await db
+      .collection("users")
+      .where("email", "==", tokenData.email)
+      .limit(1)
+      .get();
+    const userExists = !userQuery.empty;
+
+    logger.info("Reserva confirmada con token", {
+      reservationId: tokenData.reservationId,
+    });
+
+    res.status(200).json({
+      success: true,
+      email: tokenData.email,
+      userExists,
+      registerUrl: userExists
+        ? null
+        : `${APP_URL}/register?email=${encodeURIComponent(tokenData.email)}`,
+      message: userExists
+        ? "Reserva confirmada exitosamente"
+        : "Reserva confirmada. Crea tu perfil para gestionar tus reservas",
+    });
+  } catch (error) {
+    sendError(res, logger, error, "No se pudo confirmar la reserva");
+  }
+});
 
 // SCHEDULED: verificar No-Show cada 15 minutos
 // Se ejecuta cada 15 minutos via Pub/Sub

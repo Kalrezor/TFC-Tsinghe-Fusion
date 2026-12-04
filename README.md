@@ -32,7 +32,7 @@ Trabajo de Fin de Ciclo (TFC) del ciclo de **Desarrollo de Aplicaciones Multipla
 | Backend | Firebase Cloud Functions (Node.js) |
 | Base de datos | Cloud Firestore |
 | Autenticación | Firebase Authentication (email y Google) |
-| Correo | Nodemailer y Resend |
+| Correo | Nodemailer (Gmail) |
 | IA | Google Gemini |
 | Despliegue | Firebase Hosting y GitHub Actions |
 
@@ -100,7 +100,7 @@ Las Cloud Functions envían los correos con una cuenta de Gmail:
 Cada push a `main` compila y despliega la web en Firebase Hosting con GitHub Actions. Hay que configurar estos *secrets* en el repositorio:
 `FIREBASE_SERVICE_ACCOUNT`, `VITE_FIREBASE_API_KEY`, `VITE_GEMINI_API_KEY` y `VITE_GOOGLE_CLIENT_ID`.
 
-Las Cloud Functions se despliegan aparte:
+Las Cloud Functions se despliegan aparte. Las que se llaman desde la web solo aceptan peticiones de la propia web, comprueban la sesión del usuario y leen los datos de Firestore en vez de fiarse de lo que envía el navegador:
 
 ```bash
 cd functions && npm install && firebase deploy --only functions
