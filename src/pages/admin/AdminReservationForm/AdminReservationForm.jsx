@@ -310,7 +310,7 @@ const AdminReservationForm = ({ onReservationCreated }) => {
   return (
     <div className="reservation-form-container">
       <div className="reservation-form-card">
-        <h2>ðŸ“… Crear Reserva para Usuario</h2>
+        <h2>📅 Crear Reserva para Usuario</h2>
 
         <form noValidate onSubmit={handleSubmit} className="reservation-form">
           {/* Seleccionar Usuario - Con búsqueda en tiempo real */}

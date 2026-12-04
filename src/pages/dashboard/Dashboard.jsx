@@ -24,7 +24,7 @@ import styles from "./Dashboard.module.css";
 const WelcomePanel = ({ role, userName }) => (
   <div className={styles.welcomePanel}>
     <div className={styles.welcomeEmoji}>
-      {role === "admin" ? "ðŸ› ï¸" : "ðŸ½ï¸"}
+      {role === "admin" ? "🛠️" : "🍽️"}
     </div>
     <h2 className={styles.welcomeTitle}>
       {role === "admin"
@@ -48,17 +48,17 @@ const WelcomePanel = ({ role, userName }) => (
         {[
           { emoji: "🍜", label: "Menú", desc: "Platos, precios y alérgenos" },
           {
-            emoji: "ðŸª‘",
+            emoji: "🪑",
             label: "Mesas",
             desc: "Mesas reales con estado en tiempo real",
           },
           {
-            emoji: "ðŸ·ï¸",
+            emoji: "🏷️",
             label: "Ofertas",
             desc: "Promociones y descuentos",
           },
           {
-            emoji: "ðŸ“‹",
+            emoji: "📋",
             label: "Reservas",
             desc: "Todas las reservas del restaurante",
           },
@@ -186,12 +186,12 @@ const renderContent = (
 
 // Iconos para el sidebar
 const ICONS = {
-  inicio: "ðŸ ",
-  reservas: "ðŸ“…",
-  "admin-menu": "ðŸœ",
-  "admin-mesas": "ðŸª‘",
-  "admin-ofertas": "ðŸ·ï¸",
-  "admin-reservas": "ðŸ“‹",
+  inicio: "🏠",
+  reservas: "📅",
+  "admin-menu": "🍜",
+  "admin-mesas": "🪑",
+  "admin-ofertas": "🏷️",
+  "admin-reservas": "📋",
 };
 
 void ICONS;
