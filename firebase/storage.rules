@@ -1,0 +1,18 @@
+rules_version = '2';
+
+// ============================================================
+// Tsinghe Cocina Fusión - Reglas de seguridad de Storage
+// Las imágenes (carta, alérgenos, carrusel, vídeos) son públicas.
+// La web no sube archivos: se gestionan desde la consola de Firebase,
+// que no pasa por estas reglas. Por eso se bloquea cualquier escritura
+// desde el navegador.
+// ============================================================
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

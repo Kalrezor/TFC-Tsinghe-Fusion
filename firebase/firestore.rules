@@ -1,0 +1,158 @@
+rules_version = '2';
+
+// ============================================================
+// Tsinghe Cocina Fusión - Reglas de seguridad de Firestore
+// Roles: "admin" | "comensal"
+// Las Cloud Functions usan el Admin SDK y no pasan por estas reglas.
+// ============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isLoggedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isLoggedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isLoggedIn() &&
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin";
+    }
+
+    // Campos modificados en una actualización
+    function changedKeys() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    function isValidPin(data) {
+      return !data.keys().hasAny(['adminPin']) ||
+             (data.adminPin is string && data.adminPin.matches('[0-9]{4}'));
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    // USERS
+    // Un usuario solo puede registrarse como "comensal" y no puede
+    // cambiarse el rol ni el PIN de administrador.
+    // ════════════════════════════════════════════════════════════════
+    match /users/{uid} {
+      allow read:   if isOwner(uid) || isAdmin();
+
+      allow create: if isAdmin() && isValidPin(request.resource.data) ||
+                       isOwner(uid) &&
+                       request.resource.data.role == "comensal" &&
+                       !request.resource.data.keys().hasAny(['adminPin']);
+
+      allow update: if isAdmin() && isValidPin(request.resource.data) ||
+                       isOwner(uid) &&
+                       !changedKeys().hasAny(['role', 'adminPin']);
+
+      allow delete: if isAdmin();
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    // CARTA Y CONTENIDO PÚBLICO
+    // Lectura pública, escritura solo admin
+    // ════════════════════════════════════════════════════════════════
+    match /menus/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /plate/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /category/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /allergen/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /offers/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    // AJUSTES DE LA APLICACIÓN (chatbot por rol)
+    // ════════════════════════════════════════════════════════════════
+    match /appSettings/{id} {
+      allow read: if isLoggedIn();
+      allow write: if isAdmin();
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    // MESAS
+    // Lectura pública (disponibilidad), escritura solo admin
+    // ════════════════════════════════════════════════════════════════
+    match /tables/{tableId} {
+      allow read: if true;
+
+      allow create: if isAdmin() &&
+                       request.resource.data.capacity is number &&
+                       request.resource.data.capacity > 0 &&
+                       request.resource.data.tableNumber is number;
+
+      allow update: if isAdmin() &&
+                       request.resource.data.capacity is number &&
+                       request.resource.data.tableNumber is number &&
+                       request.resource.data.get('mergedWith', []) is list;
+
+      allow delete: if isAdmin();
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    // RESERVAS
+    // El comensal crea sus reservas como "pendiente" y solo puede
+    // cancelarlas. Confirmar, asignar mesa o borrar es cosa del admin.
+    // ════════════════════════════════════════════════════════════════
+    match /reservations/{reservationId} {
+      allow read:   if isAdmin() ||
+                       isLoggedIn() && resource.data.userId == request.auth.uid;
+
+      allow create: if isAdmin() ||
+                       isLoggedIn() &&
+                       request.resource.data.userId == request.auth.uid &&
+                       request.resource.data.status == "pendiente";
+
+      allow update: if isAdmin() ||
+                       isLoggedIn() &&
+                       resource.data.userId == request.auth.uid &&
+                       request.resource.data.status == "cancelada" &&
+                       changedKeys().hasOnly(['status', 'updatedAt']);
+
+      allow delete: if isAdmin();
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    // TOKENS DE CONFIRMACIÓN DE RESERVA
+    // Los crea el admin; la Cloud Function los valida y marca como usados.
+    // ════════════════════════════════════════════════════════════════
+    match /reservationConfirmations/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    // RECUPERACIÓN DE CONTRASEÑA
+    // Solo accesible desde las Cloud Functions (Admin SDK).
+    // ════════════════════════════════════════════════════════════════
+    match /passwordResets/{email} {
+      allow read, write: if false;
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    // Todo lo demás: denegado
+    // ════════════════════════════════════════════════════════════════
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
