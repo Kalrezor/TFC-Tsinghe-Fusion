@@ -9,7 +9,7 @@ const crypto = require("crypto");
 const { onRequest, HttpsError } = require("firebase-functions/https");
 const { onDocumentWritten } = require("firebase-functions/firestore");
 const { onSchedule } = require("firebase-functions/scheduler");
-const { admin, db, logger } = require("../lib/firebase");
+const { auth, db, logger, Timestamp } = require("../lib/firebase");
 const {
   transporter,
   EMAIL_STYLES,
@@ -59,7 +59,7 @@ async function loadReservationForCaller(req) {
 async function getRecipientEmail(reservation) {
   if (reservation.userId) {
     try {
-      const user = await admin.auth().getUser(reservation.userId);
+      const user = await auth.getUser(reservation.userId);
       if (user.email) return user.email;
     } catch {
       logger.warn("No se encontró el usuario de la reserva", {
@@ -256,7 +256,7 @@ const sendReservationConfirmation = onRequest(
         email,
         token,
         used: false,
-        createdAt: admin.firestore.Timestamp.now(),
+        createdAt: Timestamp.now(),
       });
 
       const details = await buildReservationDetails(reservation, email);
@@ -380,7 +380,7 @@ const confirmReservationToken = onRequest(HTTP_OPTIONS, async (req, res) => {
       );
     }
 
-    const now = admin.firestore.Timestamp.now();
+    const now = Timestamp.now();
     const batch = db.batch();
     batch.update(tokenDoc.ref, { used: true, usedAt: now });
     batch.update(reservationRef, { status: "confirmada", confirmedAt: now });
@@ -427,7 +427,7 @@ const checkNoShows = onSchedule(
     logger.info("Iniciando verificación de No-Shows...");
 
     try {
-      const now = admin.firestore.Timestamp.now();
+      const now = Timestamp.now();
 
       // Buscar reservas confirmadas cuya hora ya pasó
       const snapshot = await db
@@ -457,7 +457,7 @@ const checkNoShows = onSchedule(
         if (now.toDate() > graceTime) {
           await doc.ref.update({
             status: "no-asistio",
-            noShowAt: admin.firestore.Timestamp.now(),
+            noShowAt: Timestamp.now(),
             noShowReason:
               "No confirmado en persona dentro de los 15 minutos de gracia",
           });

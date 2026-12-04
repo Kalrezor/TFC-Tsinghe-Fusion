@@ -10,7 +10,7 @@
 
 const crypto = require("crypto");
 const { onRequest } = require("firebase-functions/https");
-const { admin, db, logger } = require("../lib/firebase");
+const { auth, db, logger, Timestamp } = require("../lib/firebase");
 const {
   transporter,
   EMAIL_STYLES,
@@ -133,7 +133,7 @@ const sendPasswordResetEmail = onRequest(HTTP_OPTIONS, async (req, res) => {
   try {
     let userRecord;
     try {
-      userRecord = await admin.auth().getUserByEmail(email);
+      userRecord = await auth.getUserByEmail(email);
     } catch (error) {
       if (error.code === "auth/user-not-found") {
         // Misma respuesta que si existiera, para no revelar cuentas
@@ -160,8 +160,8 @@ const sendPasswordResetEmail = onRequest(HTTP_OPTIONS, async (req, res) => {
     await resetRef.set({
       codeHash: hashCode(code),
       attempts: 0,
-      createdAt: admin.firestore.Timestamp.now(),
-      expiresAt: admin.firestore.Timestamp.fromMillis(Date.now() + CODE_TTL_MS),
+      createdAt: Timestamp.now(),
+      expiresAt: Timestamp.fromMillis(Date.now() + CODE_TTL_MS),
     });
 
     const name = userRecord.displayName || email.split("@")[0];
@@ -236,8 +236,8 @@ const resetPasswordWithToken = onRequest(HTTP_OPTIONS, async (req, res) => {
       return;
     }
 
-    const userRecord = await admin.auth().getUserByEmail(email);
-    await admin.auth().updateUser(userRecord.uid, { password: newPassword });
+    const userRecord = await auth.getUserByEmail(email);
+    await auth.updateUser(userRecord.uid, { password: newPassword });
     logger.info("Contraseña actualizada", { uid: userRecord.uid });
 
     try {

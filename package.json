@@ -5,7 +5,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "firebase": "^9.22.0",
+    "firebase": "^12.19.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-hot-toast": "^2.6.0",

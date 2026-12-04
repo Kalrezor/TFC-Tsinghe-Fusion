@@ -5,11 +5,14 @@
 
 const { setGlobalOptions } = require("firebase-functions");
 const logger = require("firebase-functions/logger");
-const admin = require("firebase-admin");
+const { initializeApp } = require("firebase-admin/app");
+const { getAuth } = require("firebase-admin/auth");
+const { getFirestore, Timestamp } = require("firebase-admin/firestore");
 const { GMAIL_APP_PASSWORD } = require("./params");
 
-admin.initializeApp();
-const db = admin.firestore();
+initializeApp();
+const db = getFirestore();
+const auth = getAuth();
 
 setGlobalOptions({
   maxInstances: 10,
@@ -17,4 +20,4 @@ setGlobalOptions({
   secrets: [GMAIL_APP_PASSWORD],
 });
 
-module.exports = { admin, db, logger };
+module.exports = { auth, db, Timestamp, logger };

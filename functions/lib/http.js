@@ -3,7 +3,7 @@
 // comprobación de sesión y escapado de texto para los correos.
 
 const { HttpsError } = require("firebase-functions/https");
-const { admin, db } = require("./firebase");
+const { auth, db } = require("./firebase");
 
 const APP_URL = "https://digitalizacion-tsinge-fusion.web.app";
 
@@ -30,7 +30,7 @@ async function getRequestUser(req) {
     throw new HttpsError("unauthenticated", "Hace falta iniciar sesión");
   }
   try {
-    return await admin.auth().verifyIdToken(match[1]);
+    return await auth.verifyIdToken(match[1]);
   } catch {
     throw new HttpsError("unauthenticated", "Sesión no válida");
   }

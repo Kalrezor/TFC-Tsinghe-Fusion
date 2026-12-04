@@ -4,7 +4,7 @@
 
 const { onRequest, HttpsError } = require("firebase-functions/https");
 const { onDocumentCreated } = require("firebase-functions/firestore");
-const { admin, db, logger } = require("../lib/firebase");
+const { auth, db, logger, Timestamp } = require("../lib/firebase");
 const {
   transporter,
   EMAIL_STYLES,
@@ -77,7 +77,7 @@ const listUsersAdmin = onRequest(HTTP_OPTIONS, async (req, res) => {
     }
 
     const [authUsers, firestoreUsers] = await Promise.all([
-      admin.auth().listUsers(1000),
+      auth.listUsers(1000),
       db.collection("users").get(),
     ]);
 
@@ -145,7 +145,7 @@ const sendVerificationEmail = onRequest(HTTP_OPTIONS, async (req, res) => {
 
     let userRecord;
     try {
-      userRecord = await admin.auth().createUser({ email, displayName: name });
+      userRecord = await auth.createUser({ email, displayName: name });
     } catch (error) {
       if (error.code === "auth/email-already-exists") {
         throw new HttpsError("already-exists", "Este email ya está registrado");
@@ -159,7 +159,7 @@ const sendVerificationEmail = onRequest(HTTP_OPTIONS, async (req, res) => {
       role: "comensal",
       status: "active",
       createdByAdmin: true,
-      createdAt: admin.firestore.Timestamp.now(),
+      createdAt: Timestamp.now(),
     });
 
     const setupLink = `${APP_URL}/forgot-password?email=${encodeURIComponent(email)}`;
