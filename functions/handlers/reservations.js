@@ -219,7 +219,7 @@ const sendReservationConfirmation = onRequest(
             <div class="footer" style="${EMAIL_INLINE.footer}">
               <p style="${EMAIL_INLINE.footerText}">
                 Tsinghe Cocina Fusión - Auténtica Cocina China<br>
-                © 2024 Todos los derechos reservados
+                © 2026 Todos los derechos reservados
               </p>
             </div>
           </div>

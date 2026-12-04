@@ -209,7 +209,7 @@ const resetPasswordWithToken = onRequest(
                     Si no solicitaste esto, ignora este email.
                   </p>
                 </div>
-                <div class="footer" style="${EMAIL_INLINE.footer}"><p style="${EMAIL_INLINE.footerText}">© 2024 Tsinghe Cocina Fusión.</p></div>
+                <div class="footer" style="${EMAIL_INLINE.footer}"><p style="${EMAIL_INLINE.footerText}">© 2026 Tsinghe Cocina Fusión.</p></div>
               </div>
             </body>
             </html>
@@ -260,7 +260,7 @@ const resetPasswordWithToken = onRequest(
                 <p class="muted" style="${EMAIL_INLINE.muted}">Si no realizaste este cambio, contacta a soporte inmediatamente.</p>
               </div>
               <div class="footer" style="${EMAIL_INLINE.footer}">
-                <p style="${EMAIL_INLINE.footerText}">© 2024 Tsinghe Cocina Fusión. Todos los derechos reservados.</p>
+                <p style="${EMAIL_INLINE.footerText}">© 2026 Tsinghe Cocina Fusión. Todos los derechos reservados.</p>
               </div>
             </div>
           </body>

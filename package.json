@@ -1,6 +1,6 @@
 {
-  "name": "tfc_d2",
-  "version": "0.1.0",
+  "name": "tsinghe-fusion",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "dependencies": {

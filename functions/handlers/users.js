@@ -270,7 +270,7 @@ const sendVerificationEmail = onRequest(
               </p>
             </div>
             <div class="footer" style="${EMAIL_INLINE.footer}">
-              <p style="${EMAIL_INLINE.footerText}">© 2024 Tsinghe Cocina Fusión. Todos los derechos reservados.</p>
+              <p style="${EMAIL_INLINE.footerText}">© 2026 Tsinghe Cocina Fusión. Todos los derechos reservados.</p>
             </div>
           </div>
         </body>
