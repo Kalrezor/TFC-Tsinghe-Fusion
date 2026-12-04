@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { Suspense, lazy, useEffect, useState } from "react";
 import {
   BrowserRouter as Router,
   Routes,
@@ -9,7 +9,6 @@ import {
 
 import useAuth from "./hooks/useAuth";
 import NavigationBar from "./components/NavigationBar";
-import RestaurantChatbot from "./components/RestaurantChatbot";
 import CookieBanner from "./components/CookieBanner";
 import LegalFooter from "./components/LegalFooter";
 import chatbotSettingsService, {
@@ -23,23 +22,27 @@ import Login from "./pages/public/Login";
 import Register from "./pages/public/Register";
 import ForgotPassword from "./pages/public/ForgotPassword/ForgotPassword";
 import ConfirmReservation from "./pages/public/ConfirmReservation";
-import Reservations from "./pages/comensal/Reservations";
 import AvisoLegal from "./pages/legal/AvisoLegal/AvisoLegal";
 import PoliticaPrivacidad from "./pages/legal/PoliticaPrivacidad/PoliticaPrivacidad";
 import PoliticaCookies from "./pages/legal/PoliticaCookies/PoliticaCookies";
 
-// Vistas de usuario autenticado
-import Dashboard from "./pages/dashboard/Dashboard";
-import MyReservationsView from "./pages/comensal/MyReservationsView";
-import AdminReservationsView from "./pages/admin/reservations/AdminReservationsView";
-
-// Vistas solo admin
-import AdminMenu from "./pages/admin/AdminMenu/AdminMenu";
-import AdminTables from "./pages/admin/AdminTables/AdminTables";
-import AdminOffers from "./pages/admin/AdminOffers/AdminOffers";
-
 import { Toaster } from "react-hot-toast";
 import "./styles/index.css";
+
+// Vistas de usuario autenticado y de administración: se cargan bajo demanda
+// para que la web pública no descargue su código
+const Reservations = lazy(() => import("./pages/comensal/Reservations"));
+const RestaurantChatbot = lazy(() => import("./components/RestaurantChatbot"));
+const Dashboard = lazy(() => import("./pages/dashboard/Dashboard"));
+const MyReservationsView = lazy(
+  () => import("./pages/comensal/MyReservationsView"),
+);
+const AdminReservationsView = lazy(
+  () => import("./pages/admin/reservations/AdminReservationsView"),
+);
+const AdminMenu = lazy(() => import("./pages/admin/AdminMenu/AdminMenu"));
+const AdminTables = lazy(() => import("./pages/admin/AdminTables/AdminTables"));
+const AdminOffers = lazy(() => import("./pages/admin/AdminOffers/AdminOffers"));
 
 const normalizeChatbotRole = (role) =>
   role === "admin" ? "admin" : "comensal";
@@ -49,6 +52,14 @@ const LoadingScreen = () => (
   <div className="app-loading-screen">
     <div className="app-loading-content">
       <div className="app-loading-text">Cargando autenticación...</div>
+    </div>
+  </div>
+);
+
+const PageLoading = () => (
+  <div className="app-loading-screen">
+    <div className="app-loading-content">
+      <div className="app-loading-text">Cargando...</div>
     </div>
   </div>
 );
@@ -160,132 +171,136 @@ function App() {
         />
 
         <main className="app-content">
-          <Routes>
-            {/* Rutas públicas */}
-            <Route path="/" element={<Home />} />
-            <Route path="/menu" element={<Menu />} />
-            <Route path="/forgot-password" element={<ForgotPassword />} />
-            <Route
-              path="/confirm-reservation"
-              element={<ConfirmReservation />}
-            />
-            <Route path="/aviso-legal" element={<AvisoLegal />} />
-            <Route
-              path="/politica-privacidad"
-              element={<PoliticaPrivacidad />}
-            />
-            <Route path="/politica-cookies" element={<PoliticaCookies />} />
+          <Suspense fallback={<PageLoading />}>
+            <Routes>
+              {/* Rutas públicas */}
+              <Route path="/" element={<Home />} />
+              <Route path="/menu" element={<Menu />} />
+              <Route path="/forgot-password" element={<ForgotPassword />} />
+              <Route
+                path="/confirm-reservation"
+                element={<ConfirmReservation />}
+              />
+              <Route path="/aviso-legal" element={<AvisoLegal />} />
+              <Route
+                path="/politica-privacidad"
+                element={<PoliticaPrivacidad />}
+              />
+              <Route path="/politica-cookies" element={<PoliticaCookies />} />
 
-            {/* Lógica de Login mejorada */}
-            <Route
-              path="/login"
-              element={
-                <LoginRoute
-                  isAuthenticated={isAuthenticated}
-                  loading={loading}
-                  needsGooglePasswordSetup={needsGooglePasswordSetup}
-                />
-              }
-            />
-
-            <Route
-              path="/register"
-              element={
-                isAuthenticated ? (
-                  <Navigate to="/dashboard" replace />
-                ) : (
-                  <Register />
-                )
-              }
-            />
-
-            {/* Rutas protegidas (Usuario) */}
-            <Route
-              path="/dashboard"
-              element={
-                <ProtectedRoute
-                  isAuthenticated={isAuthenticated}
-                  loading={loading}
-                >
-                  <Dashboard
-                    role={role}
-                    userId={user?.uid}
-                    userName={userName}
-                    userEmail={userEmail}
-                    logout={logout}
-                    chatbotSettings={chatbotSettings}
-                    onToggleChatbot={toggleChatbot}
+              {/* Lógica de Login mejorada */}
+              <Route
+                path="/login"
+                element={
+                  <LoginRoute
+                    isAuthenticated={isAuthenticated}
+                    loading={loading}
+                    needsGooglePasswordSetup={needsGooglePasswordSetup}
                   />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/reservations"
-              element={
-                <ProtectedRoute
-                  isAuthenticated={isAuthenticated}
-                  loading={loading}
-                >
-                  <Reservations userId={user?.uid} />
-                </ProtectedRoute>
-              }
-            />
+                }
+              />
 
-            {/* Rutas protegidas (Admin) */}
-            <Route
-              path="/admin/menu"
-              element={
-                <AdminRoute
-                  isAuthenticated={isAuthenticated}
-                  loading={loading}
-                  role={role}
-                >
-                  <AdminMenu />
-                </AdminRoute>
-              }
-            />
+              <Route
+                path="/register"
+                element={
+                  isAuthenticated ? (
+                    <Navigate to="/dashboard" replace />
+                  ) : (
+                    <Register />
+                  )
+                }
+              />
 
-            <Route
-              path="/admin/tables"
-              element={
-                <AdminRoute
-                  isAuthenticated={isAuthenticated}
-                  loading={loading}
-                  role={role}
-                >
-                  <AdminTables userId={user?.uid} userRole={role} />
-                </AdminRoute>
-              }
-            />
+              {/* Rutas protegidas (Usuario) */}
+              <Route
+                path="/dashboard"
+                element={
+                  <ProtectedRoute
+                    isAuthenticated={isAuthenticated}
+                    loading={loading}
+                  >
+                    <Dashboard
+                      role={role}
+                      userId={user?.uid}
+                      userName={userName}
+                      userEmail={userEmail}
+                      logout={logout}
+                      chatbotSettings={chatbotSettings}
+                      onToggleChatbot={toggleChatbot}
+                    />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/reservations"
+                element={
+                  <ProtectedRoute
+                    isAuthenticated={isAuthenticated}
+                    loading={loading}
+                  >
+                    <Reservations userId={user?.uid} />
+                  </ProtectedRoute>
+                }
+              />
 
-            <Route
-              path="/admin/offers"
-              element={
-                <AdminRoute
-                  isAuthenticated={isAuthenticated}
-                  loading={loading}
-                  role={role}
-                >
-                  <AdminOffers />
-                </AdminRoute>
-              }
-            />
+              {/* Rutas protegidas (Admin) */}
+              <Route
+                path="/admin/menu"
+                element={
+                  <AdminRoute
+                    isAuthenticated={isAuthenticated}
+                    loading={loading}
+                    role={role}
+                  >
+                    <AdminMenu />
+                  </AdminRoute>
+                }
+              />
 
-            {/* Fallback */}
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
+              <Route
+                path="/admin/tables"
+                element={
+                  <AdminRoute
+                    isAuthenticated={isAuthenticated}
+                    loading={loading}
+                    role={role}
+                  >
+                    <AdminTables userId={user?.uid} userRole={role} />
+                  </AdminRoute>
+                }
+              />
+
+              <Route
+                path="/admin/offers"
+                element={
+                  <AdminRoute
+                    isAuthenticated={isAuthenticated}
+                    loading={loading}
+                    role={role}
+                  >
+                    <AdminOffers />
+                  </AdminRoute>
+                }
+              />
+
+              {/* Fallback */}
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
         </main>
 
         <LegalFooter />
       </div>
 
       {isAuthenticated && (
-        <RestaurantChatbot
-          user={user}
-          role={role}
-          userName={userName}
-          enabled={isChatbotEnabled}
-        />
+        <Suspense fallback={null}>
+          <RestaurantChatbot
+            user={user}
+            role={role}
+            userName={userName}
+            enabled={isChatbotEnabled}
+          />
+        </Suspense>
       )}
       <Toaster
         toastOptions={{

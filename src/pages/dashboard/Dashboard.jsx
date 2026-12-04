@@ -4,37 +4,43 @@
 // Admin: gestiona menu, mesas, ofertas y reservas.
 // Comensal: gestiona sus reservas.
 
-import React, { useEffect } from "react";
+import React, { Suspense, lazy, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import Sidebar from "../../components/Sidebar/Sidebar";
-import AdminReservationForm from "../admin/AdminReservationForm/AdminReservationForm";
 import useDashboard from "../../hooks/useDashboard";
-import Reservations from "../comensal/Reservations";
-import AdminReservationsView from "../admin/reservations/AdminReservationsView";
-import AdminMenu from "../admin/AdminMenu/AdminMenu";
-import TablesManagementView from "../admin/tables/TablesManagementView";
-import AdminOffers from "../admin/AdminOffers/AdminOffers";
 import Home from "../public/Home/Home";
 import ProfileForm from "../../components/ProfileForm";
 import Menu from "../public/Menu";
-import SplitBillForm from "../../components/SplitBillForm/SplitBillForm";
 import styles from "./Dashboard.module.css";
+
+// Secciones del panel, cargadas al abrirlas
+const AdminReservationForm = lazy(
+  () => import("../admin/AdminReservationForm/AdminReservationForm"),
+);
+const Reservations = lazy(() => import("../comensal/Reservations"));
+const AdminReservationsView = lazy(
+  () => import("../admin/reservations/AdminReservationsView"),
+);
+const AdminMenu = lazy(() => import("../admin/AdminMenu/AdminMenu"));
+const TablesManagementView = lazy(
+  () => import("../admin/tables/TablesManagementView"),
+);
+const AdminOffers = lazy(() => import("../admin/AdminOffers/AdminOffers"));
+const SplitBillForm = lazy(
+  () => import("../../components/SplitBillForm/SplitBillForm"),
+);
 
 // Pantalla de bienvenida segun rol
 const WelcomePanel = ({ role, userName }) => (
   <div className={styles.welcomePanel}>
-    <div className={styles.welcomeEmoji}>
-      {role === "admin" ? "🛠️" : "🍽️"}
-    </div>
+    <div className={styles.welcomeEmoji}>{role === "admin" ? "🛠️" : "🍽️"}</div>
     <h2 className={styles.welcomeTitle}>
       {role === "admin"
         ? `Panel de Administración`
         : `¡Bienvenido, ${userName || "Usuario"}!`}
     </h2>
     {role !== "admin" && (
-      <p className={styles.welcomeSubtitle}>
-        Tsinghe Cocina Fusión
-      </p>
+      <p className={styles.welcomeSubtitle}>Tsinghe Cocina Fusión</p>
     )}
     <p className={styles.welcomeDescription}>
       {role === "admin"
@@ -66,9 +72,7 @@ const WelcomePanel = ({ role, userName }) => (
           <div key={c.label} className={styles.card}>
             <div className={styles.cardEmoji}>{c.emoji}</div>
             <div className={styles.cardLabel}>{c.label}</div>
-            <div className={styles.cardDesc}>
-              {c.desc}
-            </div>
+            <div className={styles.cardDesc}>{c.desc}</div>
           </div>
         ))}
       </div>
@@ -77,16 +81,12 @@ const WelcomePanel = ({ role, userName }) => (
 );
 
 const ChatbotControlPanel = ({ settings, onToggle }) => {
-  const controls = [
-    { key: "all", label: "Comensal y Admin" },
-  ];
+  const controls = [{ key: "all", label: "Comensal y Admin" }];
 
   return (
     <div className={styles.chatbotPanel}>
       <div className={styles.chatbotCard}>
-        <p className={styles.chatbotEyebrow}>
-          Panel de mando
-        </p>
+        <p className={styles.chatbotEyebrow}>Panel de mando</p>
         <h2 className={styles.chatbotTitle}>Chatbot</h2>
 
         <div className={styles.chatbotGrid}>
@@ -98,12 +98,8 @@ const ChatbotControlPanel = ({ settings, onToggle }) => {
             return (
               <div key={control.key} className={styles.chatbotRow}>
                 <div>
-                  <div className={styles.chatbotRowEyebrow}>
-                    Chatbot
-                  </div>
-                  <div className={styles.chatbotRowLabel}>
-                    {control.label}
-                  </div>
+                  <div className={styles.chatbotRowEyebrow}>Chatbot</div>
+                  <div className={styles.chatbotRowLabel}>{control.label}</div>
                 </div>
 
                 <button
@@ -176,11 +172,7 @@ const renderContent = (
       return <AdminReservationForm onReservationCreated={() => {}} />;
 
     default:
-      return (
-        <div className={styles.notFound}>
-          Seccion no encontrada.
-        </div>
-      );
+      return <div className={styles.notFound}>Seccion no encontrada.</div>;
   }
 };
 
@@ -258,15 +250,19 @@ const Dashboard = ({
 
       {/* ── Contenido principal ─────────────────────────────────────────── */}
       <main className={styles.dashboardMain}>
-        {renderContent(
-          selectedOption,
-          role,
-          userId,
-          userName,
-          userEmail,
-          chatbotSettings,
-          onToggleChatbot,
-        )}
+        <Suspense
+          fallback={<div className="app-loading-text">Cargando...</div>}
+        >
+          {renderContent(
+            selectedOption,
+            role,
+            userId,
+            userName,
+            userEmail,
+            chatbotSettings,
+            onToggleChatbot,
+          )}
+        </Suspense>
       </main>
     </div>
   );
