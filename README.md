@@ -105,6 +105,10 @@ cd functions && npm install && firebase deploy --only functions
 
 - [Manual de usuario](docs/MANUAL_USUARIO.md)
 
+## Licencia
+
+Distribuido bajo la licencia MIT. Consulta el archivo [LICENSE](LICENSE).
+
 ## Equipo
 
 [![Angel](https://img.shields.io/badge/Angel-161b22?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AngelCastillo27) [![Juan Carlos](https://img.shields.io/badge/Juan_Carlos-161b22?style=for-the-badge&logo=github&logoColor=white)](https://github.com/juanCarlosMartinezZevallos) [![Alejandro](https://img.shields.io/badge/Alejandro-161b22?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Kalrezor)
