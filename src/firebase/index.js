@@ -1,14 +1,12 @@
-// Configuración de Firebase
-// Aquí debes colocar tu configuración de Firebase obtenida desde la consola de Firebase.
-// Ve a https://console.firebase.google.com/, selecciona tu proyecto, y en "Configuración del proyecto" > "General" > "Tus apps" > "Configuración del SDK".
-// Copia el objeto de configuración aquí.
+// Configuración de Firebase.
+// La API key se lee de las variables de entorno (ver .env.example).
 
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
-import { getFirestore } from "firebase/firestore"; // Agregado para Firestore
+import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: "TU_FIREBASE_API_KEY",
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: "digitalizacion-tsinge-fusion.firebaseapp.com",
   databaseURL:
     "https://digitalizacion-tsinge-fusion-default-rtdb.firebaseio.com",
@@ -26,8 +24,5 @@ const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 
 // Obtener la instancia de Firestore
-export const db = getFirestore(app); // Exportado para usar en modelos
+export const db = getFirestore(app);
 
-// Nota: Para autenticación de doble factor (MFA), Firebase Auth lo maneja automáticamente.
-// Puedes configurar MFA en la consola de Firebase bajo "Authentication" > "Sign-in method" > "Multi-factor authentication".
-// Para pruebas, puedes usar cuentas de prueba en Firebase Auth.
