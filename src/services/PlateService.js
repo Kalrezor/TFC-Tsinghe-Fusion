@@ -5,7 +5,6 @@ import {
   collection,
   doc,
   getDocs,
-  getDoc,
   addDoc,
   updateDoc,
   deleteDoc,
@@ -57,21 +56,6 @@ class PlateService {
       return { success: true, data: plates };
     } catch (error) {
       console.error("Error obteniendo platos:", error);
-      return { success: false, error: error.message };
-    }
-  }
-
-  // Obtener plato por ID
-  async getPlateById(id) {
-    try {
-      const docSnap = await getDoc(doc(db, "plate", id));
-      if (docSnap.exists()) {
-        return { success: true, data: { id: docSnap.id, ...docSnap.data() } };
-      } else {
-        return { success: false, error: "Plato no encontrado" };
-      }
-    } catch (error) {
-      console.error("Error obtaining plato:", error);
       return { success: false, error: error.message };
     }
   }

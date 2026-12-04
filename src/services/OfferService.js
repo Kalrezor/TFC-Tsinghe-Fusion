@@ -6,7 +6,6 @@ import {
   collection,
   doc,
   getDocs,
-  getDoc,
   addDoc,
   updateDoc,
   deleteDoc,
@@ -14,7 +13,7 @@ import {
 import { db } from "../firebase";
 
 class OfferService {
-  // Obtener todas las ofertas (lectura p�blica)
+  // Obtener todas las ofertas (lectura pública)
   async getAllOffers() {
     try {
       const querySnapshot = await getDocs(collection(db, "offers"));
@@ -29,7 +28,7 @@ class OfferService {
     }
   }
 
-  // Obtener ofertas activas (lectura p�blica)
+  // Obtener ofertas activas (lectura pública)
   async getActiveOffers() {
     try {
       const querySnapshot = await getDocs(collection(db, "offers"));
@@ -47,57 +46,6 @@ class OfferService {
       return { success: true, offers };
     } catch (error) {
       console.error("Error obteniendo ofertas activas:", error);
-      return { success: false, error: error.message };
-    }
-  }
-
-  // Obtener una oferta por ID (lectura p�blica)
-  async getOfferById(id) {
-    try {
-      const docSnap = await getDoc(doc(db, "offers", id));
-      if (docSnap.exists()) {
-        return { success: true, offer: { id: docSnap.id, ...docSnap.data() } };
-      } else {
-        return { success: false, error: "Oferta no encontrada" };
-      }
-    } catch (error) {
-      console.error("Error obteniendo oferta:", error);
-      return { success: false, error: error.message };
-    }
-  }
-
-  // Obtener ofertas por tipo/categor�a (lectura p�blica)
-  async getOffersByType(type) {
-    try {
-      const querySnapshot = await getDocs(collection(db, "offers"));
-      const offers = [];
-      querySnapshot.forEach((doc) => {
-        const data = doc.data();
-        if (data.type === type) {
-          offers.push({ id: doc.id, ...data });
-        }
-      });
-      return { success: true, offers };
-    } catch (error) {
-      console.error("Error obteniendo ofertas por tipo:", error);
-      return { success: false, error: error.message };
-    }
-  }
-
-  // Obtener ofertas por rango de precio (lectura p�blica)
-  async getOffersByPriceRange(minPrice, maxPrice) {
-    try {
-      const querySnapshot = await getDocs(collection(db, "offers"));
-      const offers = [];
-      querySnapshot.forEach((doc) => {
-        const data = doc.data();
-        if (data.discount >= minPrice && data.discount <= maxPrice) {
-          offers.push({ id: doc.id, ...data });
-        }
-      });
-      return { success: true, offers };
-    } catch (error) {
-      console.error("Error obteniendo ofertas por rango:", error);
       return { success: false, error: error.message };
     }
   }
@@ -156,69 +104,6 @@ class OfferService {
       return { success: true };
     } catch (error) {
       console.error("Error eliminando oferta:", error);
-      return { success: false, error: error.message };
-    }
-  }
-
-  // Activar/Desactivar una oferta (admin-only)
-  async toggleOfferStatus(id, active, isAdmin = false) {
-    try {
-      if (!isAdmin) {
-        return {
-          success: false,
-          error: "Solo administradores pueden cambiar el estado de ofertas",
-        };
-      }
-      await updateDoc(doc(db, "offers", id), { active });
-      return { success: true };
-    } catch (error) {
-      console.error("Error actualizando estado de oferta:", error);
-      return { success: false, error: error.message };
-    }
-  }
-
-  // Aplicar descuento a una oferta (admin-only)
-  async applyDiscount(id, discountPercentage, isAdmin = false) {
-    try {
-      if (!isAdmin) {
-        return {
-          success: false,
-          error: "Solo administradores pueden aplicar descuentos",
-        };
-      }
-      if (discountPercentage < 0 || discountPercentage > 100) {
-        return {
-          success: false,
-          error: "El descuento debe estar entre 0 y 100",
-        };
-      }
-      await updateDoc(doc(db, "offers", id), {
-        discount: discountPercentage,
-        updatedAt: new Date(),
-      });
-      return { success: true };
-    } catch (error) {
-      console.error("Error aplicando descuento:", error);
-      return { success: false, error: error.message };
-    }
-  }
-
-  // Extender fecha de oferta (admin-only)
-  async extendOfferDate(id, newEndDate, isAdmin = false) {
-    try {
-      if (!isAdmin) {
-        return {
-          success: false,
-          error: "Solo administradores pueden extender ofertas",
-        };
-      }
-      await updateDoc(doc(db, "offers", id), {
-        endDate: newEndDate,
-        updatedAt: new Date(),
-      });
-      return { success: true };
-    } catch (error) {
-      console.error("Error extendiendo oferta:", error);
       return { success: false, error: error.message };
     }
   }

@@ -166,10 +166,3 @@ export const toastInput = (message, options = {}) =>
       },
     );
   });
-
-export const toastPromise = (promise, messages) =>
-  toast.promise(promise, {
-    loading: messages.loading,
-    success: messages.success,
-    error: messages.error,
-  });

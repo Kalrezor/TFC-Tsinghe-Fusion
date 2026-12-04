@@ -48,21 +48,6 @@ class TableService {
     }
   }
 
-  // Obtener una mesa por ID
-  async getTableById(id) {
-    try {
-      const docSnap = await getDoc(doc(db, "tables", id));
-      if (docSnap.exists()) {
-        return { success: true, table: { id: docSnap.id, ...docSnap.data() } };
-      } else {
-        return { success: false, error: "Mesa no encontrada" };
-      }
-    } catch (error) {
-      console.error("Error obteniendo mesa:", error);
-      return { success: false, error: error.message };
-    }
-  }
-
   // Crear una nueva mesa
   async createTable(tableData) {
     try {
@@ -244,11 +229,6 @@ class TableService {
     }
   }
 
-  // Mantener Firestore como fuente de verdad: no crear mesas por defecto.
-  async initializeTables() {
-    return { success: true, message: "Inicializacion automatica desactivada" };
-  }
-
   // Escuchar cambios en tiempo real de todas las mesas
   subscribeToAllTables(callback) {
     try {
@@ -333,39 +313,6 @@ class TableService {
   }
 
   /**
-   * ELIMINAR CON VALIDACIÓN: Elimina una mesa solo si no tiene reservas futuras.
-   *
-   * @param {string} tableId - ID de la mesa
-   * @returns {Promise} { success: boolean, error?: string }
-   */
-  async deleteTableSafe(tableId) {
-    if (!tableId) {
-      return { success: false, error: "ID de mesa requerido" };
-    }
-
-    try {
-      const validationResult = await this.canDeleteTable(tableId);
-
-      if (!validationResult.success) {
-        return validationResult;
-      }
-
-      if (!validationResult.canDelete) {
-        return {
-          success: false,
-          error: validationResult.reason || "No se puede eliminar esta mesa",
-        };
-      }
-
-      await deleteDoc(doc(db, "tables", tableId));
-      return { success: true };
-    } catch (error) {
-      console.error("Error eliminando mesa con validación:", error);
-      return { success: false, error: error.message };
-    }
-  }
-
-  /**
    * BÚSQUEDA: Obtener mesas por número visible.
    *
    * @param {number} tableNumber - Número de la mesa
@@ -395,38 +342,6 @@ class TableService {
       }
     } catch (error) {
       console.error("Error buscando mesa por número:", error);
-      return { success: false, error: error.message };
-    }
-  }
-
-  /**
-   * FILTRO: Obtener mesas por capacidad mínima.
-   *
-   * @param {number} minCapacity - Capacidad mínima requerida
-   * @returns {Promise} { success: boolean, tables: array, error?: string }
-   */
-  async getTablesByCapacity(minCapacity) {
-    if (Number(minCapacity) <= 0) {
-      return { success: false, error: "Capacidad debe ser mayor a 0" };
-    }
-
-    try {
-      const tablesSnapshot = await getDocs(collection(db, "tables"));
-      const tables = [];
-
-      tablesSnapshot.forEach((doc) => {
-        const data = doc.data();
-        if (Number(data.capacity || 0) >= Number(minCapacity)) {
-          tables.push({ id: doc.id, ...data });
-        }
-      });
-
-      return {
-        success: true,
-        tables: tables.sort((a, b) => (a.number || 0) - (b.number || 0)),
-      };
-    } catch (error) {
-      console.error("Error filtrando mesas por capacidad:", error);
       return { success: false, error: error.message };
     }
   }

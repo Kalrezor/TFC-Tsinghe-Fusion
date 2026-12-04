@@ -520,35 +520,6 @@ class ReservationTableService {
     };
   }
 
-  isTableAvailableForReservation(table, date, time, peopleCount, reservations) {
-    if (!table || !table.id) {
-      return false;
-    }
-    if (!isValidReservationTime(time)) {
-      return false;
-    }
-    const capacity = Number(table.capacity || 0);
-    if (capacity < Number(peopleCount)) {
-      return false;
-    }
-    if (table.available === false) {
-      return false;
-    }
-    if (!Array.isArray(reservations)) {
-      return true;
-    }
-
-    return !reservations.some((reservation) => {
-      const reservationTableIds = Array.isArray(reservation.tableIds)
-        ? reservation.tableIds
-        : reservation.tableId
-          ? [reservation.tableId]
-          : [];
-      const usesTable = reservationTableIds.includes(table.id);
-      return usesTable && hasTimeConflict(reservation.time, time);
-    });
-  }
-
   async assignTablesToReservation(reservationId, tableIds = []) {
     if (!reservationId) {
       return { success: false, error: "ID de reserva requerido" };

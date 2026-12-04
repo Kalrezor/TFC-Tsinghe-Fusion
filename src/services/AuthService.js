@@ -212,20 +212,6 @@ class AuthService {
     }
   }
 
-  // Nuevo: Método para obtener documento del usuario
-  async getUserDoc(uid) {
-    try {
-      const userDoc = await getDoc(doc(db, "users", uid));
-      if (userDoc.exists()) {
-        return userDoc.data();
-      }
-      return null;
-    } catch (error) {
-      console.error("Error obteniendo documento del usuario:", error);
-      return null;
-    }
-  }
-
   // Nuevo: Método para completar perfil (teléfono y contraseña opcional)
   async completeProfile(phone, password = null) {
     try {
@@ -399,46 +385,6 @@ class AuthService {
       };
     } catch (error) {
       console.error("❌ Error validando token:", error.message);
-      return { success: false, error: error.message };
-    }
-  }
-
-  // Método para que usuarios con Google agreguen una contraseña (para poder entrar con email/password)
-  async addPasswordToGoogleUser(password) {
-    try {
-      const user = auth.currentUser;
-      if (!user) {
-        return { success: false, error: "No hay usuario autenticado" };
-      }
-
-      // Usar updatePassword de Firebase Auth
-      await updatePassword(user, password);
-
-      // Marcar en Firestore que el usuario ya configuró su contraseña
-      await setDoc(
-        doc(db, "users", user.uid),
-        { passwordConfigured: true },
-        { merge: true },
-      );
-
-      return { success: true, message: "Contraseña creada exitosamente" };
-    } catch (error) {
-      console.error("❌ Error agregando contraseña:", error.message);
-
-      if (error.code === "auth/weak-password") {
-        return {
-          success: false,
-          error: "La contraseña es demasiado débil. Usa al menos 6 caracteres.",
-        };
-      }
-      if (error.code === "auth/requires-recent-login") {
-        return {
-          success: false,
-          error:
-            "Necesitas iniciar sesión nuevamente para cambiar la contraseña",
-        };
-      }
-
       return { success: false, error: error.message };
     }
   }

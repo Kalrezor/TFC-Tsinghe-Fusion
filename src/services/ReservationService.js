@@ -203,24 +203,6 @@ class ReservationService {
     }
   }
 
-  // Obtener reserva por ID
-  async getReservationById(reservationId) {
-    try {
-      const docSnap = await getDoc(doc(db, "reservations", reservationId));
-      if (docSnap.exists()) {
-        return {
-          success: true,
-          reservation: { id: docSnap.id, ...docSnap.data() },
-        };
-      } else {
-        return { success: false, error: "Reserva no encontrada" };
-      }
-    } catch (error) {
-      console.error("Error obteniendo reserva:", error);
-      return { success: false, error: error.message };
-    }
-  }
-
   // Actualizar reserva
   async updateReservation(reservationId, updates) {
     try {
@@ -288,21 +270,6 @@ class ReservationService {
       return { success: true };
     } catch (error) {
       console.error("Error confirmando reserva:", error);
-      return { success: false, error: error.message };
-    }
-  }
-
-  // Marcar como no-asistió
-  async markAsNoShow(reservationId) {
-    try {
-      await updateDoc(doc(db, "reservations", reservationId), {
-        status: "no-asistió",
-        updatedAt: serverTimestamp(),
-      });
-
-      return { success: true };
-    } catch (error) {
-      console.error("Error marcando como no-show:", error);
       return { success: false, error: error.message };
     }
   }
@@ -378,54 +345,6 @@ class ReservationService {
       return { success: true, tables: availableTables };
     } catch (error) {
       console.error("Error obteniendo mesas disponibles:", error);
-      return { success: false, error: error.message };
-    }
-  }
-
-  // ✨ VALIDAR SI UNA RESERVA NECESITA FUSIÓN DE MESAS
-  // Retorna: { needsMerging: boolean, message: string, suggestedTables: number }
-  async checkIfMergingNeeded(numberOfPeople, date, time) {
-    try {
-      const guestCount = Number(numberOfPeople) || 1;
-
-      // Solo > 4 comensales necesitan fusión
-      if (guestCount <= 4) {
-        return {
-          success: true,
-          needsMerging: false,
-          message: "No se requiere fusión de mesas",
-          guestCount,
-        };
-      }
-
-      // Si > 4, necesita fusión
-      // Calcular cuántas mesas se sugieren (4 personas por mesa aprox)
-      const suggestedTableCount = Math.ceil(guestCount / 4);
-
-      // Verificar disponibilidad
-      const availableResult = await this.getAvailableTables(date, time);
-      if (!availableResult.success) {
-        return {
-          success: false,
-          error: "Error verificando disponibilidad de mesas",
-        };
-      }
-
-      const availableCount = availableResult.tables.length;
-      const canMerge = availableCount >= suggestedTableCount;
-
-      return {
-        success: true,
-        needsMerging: true,
-        message: `Se necesita fusión de ${suggestedTableCount} mesa${suggestedTableCount > 1 ? "s" : ""} para ${guestCount} comensales`,
-        guestCount,
-        suggestedTableCount,
-        availableTablesCount: availableCount,
-        canMerge,
-        requiresAdmin: true, // Solo admins pueden fusionar
-      };
-    } catch (error) {
-      console.error("Error verificando necesidad de fusión:", error);
       return { success: false, error: error.message };
     }
   }
