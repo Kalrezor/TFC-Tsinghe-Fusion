@@ -32,7 +32,6 @@ const onUserCreated = onDocumentCreated(
       const name = data.name || String(email).split("@")[0];
 
       const info = await transporter.sendMail({
-        from: '"Tsinghe Cocina Fusión" <tsinghecocinafusion@gmail.com>',
         to: email,
         subject: "Bienvenido a Tsinghe Cocina Fusion",
         html: buildWelcomeEmailHtml(name),
@@ -87,7 +86,6 @@ const sendWelcomeEmail = onRequest(
       const name = displayName || email.split("@")[0];
 
       const info = await transporter.sendMail({
-        from: '"Tsinghe Cocina Fusión" <tsinghecocinafusion@gmail.com>',
         to: email,
         subject: "Bienvenido a Tsinghe Cocina Fusion",
         html: buildWelcomeEmailHtml(name),
@@ -231,7 +229,6 @@ const sendVerificationEmail = onRequest(
 
       // Enviar email de verificación
       const info = await transporter.sendMail({
-        from: '"Tsinghe Cocina Fusión" <tsinghecocinafusion@gmail.com>',
         to: email,
         subject: "Verificar tu cuenta - Tsinghe Cocina Fusión 🔐",
         html: `

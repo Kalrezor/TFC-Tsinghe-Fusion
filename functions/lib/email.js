@@ -3,17 +3,33 @@
 
 const nodemailer = require("nodemailer");
 
-// Configurar transporter de Gmail con opciones adicionales
-const transporter = nodemailer.createTransport({
-  service: "gmail",
-  auth: {
-    user: "tsinghecocinafusion@gmail.com",
-    pass: "CONTRASEÑA_ELIMINADA",
-  },
-  tls: {
-    rejectUnauthorized: false,
-  },
-});
+const { GMAIL_USER, GMAIL_APP_PASSWORD } = require("./params");
+
+// El transporter se crea en la primera llamada, cuando los parámetros ya
+// están disponibles en tiempo de ejecución.
+let gmailTransport = null;
+
+function getGmailTransport() {
+  if (!gmailTransport) {
+    gmailTransport = nodemailer.createTransport({
+      service: "gmail",
+      auth: {
+        user: GMAIL_USER.value(),
+        pass: GMAIL_APP_PASSWORD.value(),
+      },
+    });
+  }
+  return gmailTransport;
+}
+
+// Envía un correo desde la cuenta del restaurante.
+const transporter = {
+  sendMail: (options) =>
+    getGmailTransport().sendMail({
+      ...options,
+      from: `"Tsinghe Cocina Fusión" <${GMAIL_USER.value()}>`,
+    }),
+};
 
 const EMAIL_STYLES = `
   body {

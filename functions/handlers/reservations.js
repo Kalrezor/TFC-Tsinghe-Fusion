@@ -53,7 +53,6 @@ const sendReservationStatusNotification = onRequest(
 
       const name = reservationDetails.userName || email.split("@")[0];
       const info = await transporter.sendMail({
-        from: '"Tsinghe Cocina Fusión" <tsinghecocinafusion@gmail.com>',
         to: email,
         subject:
           newStatus === "confirmada"
@@ -153,7 +152,6 @@ const sendReservationConfirmation = onRequest(
     }
 
     try {
-      const nodemailer = require("nodemailer");
       const { email, reservationDetails, confirmationToken } = req.body;
 
       if (!email || !reservationDetails) {
@@ -163,14 +161,6 @@ const sendReservationConfirmation = onRequest(
         return;
       }
 
-      // Configurar Nodemailer con Gmail
-      const transporter = nodemailer.createTransport({
-        service: "gmail",
-        auth: {
-          user: process.env.GMAIL_USER || "tsinghecocinafusion@gmail.com",
-          pass: process.env.GMAIL_PASS,
-        },
-      });
 
       // Generar HTML del email
       const confirmationLink = `https://digitalizacion-tsinge-fusion.web.app/confirm-reservation?token=${confirmationToken}`;
@@ -228,7 +218,6 @@ const sendReservationConfirmation = onRequest(
       `;
 
       await transporter.sendMail({
-        from: "Tsinghe Cocina Fusión <tsinghecocinafusion@gmail.com>",
         to: email,
         subject: "📅 Confirmación de tu Reserva en Tsinghe Cocina Fusión",
         html: emailHtml,

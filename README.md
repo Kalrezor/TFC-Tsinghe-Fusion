@@ -49,7 +49,7 @@ Trabajo de Fin de Ciclo (TFC) del ciclo de **Desarrollo de Aplicaciones Multipla
 ├── functions/         # Cloud Functions (correos, reservas, usuarios…)
 ├── public/            # Recursos estáticos (iconos de alérgenos, favicon)
 ├── docs/              # Manual de usuario
-├── firestore/         # Reglas de seguridad e índices de Firestore
+├── firebase/          # Reglas de seguridad de Firestore y Storage, índices
 └── firebase.json      # Configuración de Firebase
 ```
 
@@ -75,7 +75,10 @@ npm run dev
 | `VITE_GOOGLE_CLIENT_ID` | Client ID de OAuth para el inicio de sesión con Google |
 | `VITE_RESTAURANT_SUPPORT_PHONE` | Teléfono de contacto que muestra el chatbot |
 
-Las Cloud Functions usan `GMAIL_USER` y `GMAIL_PASS` para enviar correos.
+Las Cloud Functions envían los correos con una cuenta de Gmail:
+
+- `GMAIL_USER`: dirección de la cuenta, en `functions/.env` (ver `functions/.env.example`).
+- `GMAIL_APP_PASSWORD`: contraseña de aplicación, guardada en Secret Manager con `firebase functions:secrets:set GMAIL_APP_PASSWORD`.
 
 ### Scripts
 
