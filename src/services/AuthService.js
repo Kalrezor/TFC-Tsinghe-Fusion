@@ -21,15 +21,6 @@ import {
 import { auth, db } from "../firebase";
 
 class AuthService {
-  // Método auxiliar para generar token de 3 caracteres
-  generateToken() {
-    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    let token = "";
-    for (let i = 0; i < 3; i++) {
-      token += chars.charAt(Math.floor(Math.random() * chars.length));
-    }
-    return token;
-  }
   // Método para login con email y contraseña
   async loginWithEmail(email, password) {
     try {
@@ -367,47 +358,30 @@ class AuthService {
     }
   }
 
-  // Método para solicitar reset de contraseña con token
+  // Solicita un código de recuperación. El código lo genera y guarda la
+  // Cloud Function; el navegador solo envía el email.
   async requestPasswordReset(email) {
     try {
-      // Generar token
-      const token = this.generateToken();
-      const expiresAt = new Date(Date.now() + 15 * 60 * 1000); // Expira en 15 minutos
-
-      // Enviar email con token
       const response = await fetch(
         "https://us-central1-digitalizacion-tsinge-fusion.cloudfunctions.net/sendPasswordResetEmail",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            email: email,
-            token: token.toUpperCase(),
-          }),
+          body: JSON.stringify({ email }),
         },
       );
 
+      const data = await response.json().catch(() => null);
       if (!response.ok) {
-        console.error("Error enviando email de reset:", response.statusText);
         return {
           success: false,
-          error: "Error al enviar el email de recuperación",
+          error: data?.error || "Error al enviar el email de recuperación",
         };
       }
 
-      // Guardar token en Firestore en una colección temporal
-      await setDoc(doc(db, "passwordResets", email), {
-        token: token,
-        expiresAt: expiresAt,
-        email: email,
-      });
-
-      return {
-        success: true,
-        message: `Token enviado a ${email}. Expira en 15 minutos.`,
-      };
+      return { success: true, message: data?.message };
     } catch (error) {
-      console.error("❌ Error en reset de contraseña:", error.message);
+      console.error("Error solicitando la recuperación de contraseña:", error.message);
       return { success: false, error: error.message };
     }
   }

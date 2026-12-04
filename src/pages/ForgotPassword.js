@@ -1,5 +1,5 @@
 // Vista: ForgotPassword.js
-// Recuperación de contraseña con token
+// Recuperación de contraseña con código
 // También se usa para usuarios Google que crean contraseña local
 
 import React, { useEffect, useState } from "react";
@@ -48,11 +48,11 @@ const ForgotPassword = () => {
     try {
       await AuthService.requestPasswordReset(emailValue);
       setStep(2);
-      toastSuccess("Token enviado a tu email");
+      toastSuccess("Si el email está registrado, recibirás un código");
     } catch {
       setStep(2);
       toastInfo(
-        "Si hay una cuenta registrada, recibirás el token en tu email.",
+        "Si hay una cuenta registrada, recibirás el código en tu email.",
       );
     } finally {
       setLoading(false);
@@ -89,12 +89,12 @@ const ForgotPassword = () => {
     setError(null);
 
     if (!isGoogleSetup && !token.trim()) {
-      toastError("Ingresa el token recibido en tu email");
+      toastError("Introduce el código recibido en tu email");
       return;
     }
 
-    if (!isGoogleSetup && token.length !== 3) {
-      toastError("El token debe tener exactamente 3 caracteres");
+    if (!isGoogleSetup && token.trim().length !== 6) {
+      toastError("El código debe tener 6 caracteres");
       return;
     }
 
@@ -164,8 +164,8 @@ const ForgotPassword = () => {
             {isGoogleSetup
               ? "Proporciona tu número de teléfono y crea una contraseña"
               : step === 1
-                ? "Ingresa tu email para recibir un token"
-                : "Ingresa el token y tu nueva contraseña"}
+                ? "Introduce tu email para recibir un código"
+                : "Introduce el código y tu nueva contraseña"}
           </p>
         </div>
 
@@ -190,7 +190,7 @@ const ForgotPassword = () => {
               disabled={loading}
               className={`btn btn-primary ${styles.fullWidthButton}`}
             >
-              {loading ? "Enviando..." : "Enviar Token"}
+              {loading ? "Enviando..." : "Enviar código"}
             </button>
           </form>
         )}
@@ -225,16 +225,16 @@ const ForgotPassword = () => {
 
             {!isGoogleSetup && (
               <div className="form-group">
-                <label>Token (3 caracteres)</label>
+                <label>Código (6 caracteres)</label>
                 <input
                   type="text"
-                  placeholder="Ej: ABC"
+                  placeholder="Ej: K7M2QX"
                   value={token}
                   onChange={(e) => setToken(e.target.value.toUpperCase())}
-                  maxLength="3"
+                  maxLength="6"
                 />
                 <small className={styles.tokenHint}>
-                  Verifica tu email y copia el token
+                  Revisa tu email y copia el código
                 </small>
               </div>
             )}
@@ -276,7 +276,7 @@ const ForgotPassword = () => {
             </>
           ) : (
             <>
-              ¿Necesitas un nuevo token?{" "}
+              ¿Necesitas un nuevo código?{" "}
               <button
                 onClick={() => {
                   setStep(1);
