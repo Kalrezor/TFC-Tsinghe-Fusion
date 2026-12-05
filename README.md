@@ -4,6 +4,8 @@ Aplicación web para digitalizar la gestión de un restaurante de cocina fusión
 
 Trabajo de Fin de Ciclo (TFC) del ciclo de **Desarrollo de Aplicaciones Multiplataforma (DAM)**.
 
+> **Proyecto de demostración.** No es la web oficial de ningún restaurante ni se usa con clientes reales: las reservas, ofertas y datos de contacto son de prueba. El nombre "Tsinghe" y la carta se usan solo para dar contexto realista a la demo.
+
 ## Funcionalidades
 
 **Público**
@@ -74,7 +76,7 @@ npm run dev
 | Variable | Descripción |
 | --- | --- |
 | `VITE_FIREBASE_API_KEY` | API key de la app web de Firebase |
-| `VITE_RESTAURANT_SUPPORT_PHONE` | Teléfono de contacto que muestra el chatbot |
+| `VITE_RESTAURANT_SUPPORT_PHONE` | Teléfono de contacto de demo que muestran el chatbot y el aviso de grupos grandes (opcional) |
 
 Las Cloud Functions envían los correos con una cuenta de Gmail:
 
@@ -106,12 +108,18 @@ cd functions && npm install && firebase deploy --only functions
 
 - [Manual de usuario](docs/MANUAL_USUARIO.md)
 
-## Licencia
-
-Distribuido bajo la licencia MIT. Consulta el archivo [LICENSE](LICENSE).
-
-## Equipo
+## Equipo y autoría
 
 [![Angel](https://img.shields.io/badge/Angel-161b22?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AngelCastillo27) [![Juan Carlos](https://img.shields.io/badge/Juan_Carlos-161b22?style=for-the-badge&logo=github&logoColor=white)](https://github.com/juanCarlosMartinezZevallos) [![Alejandro](https://img.shields.io/badge/Alejandro-161b22?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Kalrezor)
 
-La aplicación se desarrolló en equipo entre abril y junio de 2026 como Trabajo de Fin de Ciclo; las contribuciones de cada miembro están en el historial de commits. Actualmente se están corrigiendo errores de seguridad y de funcionamiento.
+- **Versión del TFC (abril–junio de 2026):** desarrollada en equipo por Alejandro Caloto, Angel Castillo y Juan Carlos Martínez Zevallos, y presentada en junio de 2026. Se conserva tal cual en la etiqueta [`v1.0-tfc`](../../tree/v1.0-tfc); las contribuciones de cada miembro están en el historial de commits.
+- **Mantenimiento posterior (desde diciembre de 2026):** correcciones, seguridad, rendimiento y limpieza del código, por Alejandro Caloto, partiendo del trabajo del equipo.
+
+### Recursos
+
+- Las imágenes y los vídeos de la web se generaron con IA por los tres miembros del equipo.
+- El nombre del restaurante y la carta se usan solo con fines de demostración.
+
+## Licencia
+
+[PolyForm Noncommercial 1.0.0](LICENSE): se puede ver, estudiar y probar el código, siempre conservando el aviso de autoría, pero **no se permite ningún uso comercial**, como venderlo, cobrar por él o usarlo para un negocio real. Para cualquier otro uso, contacta con los autores.
