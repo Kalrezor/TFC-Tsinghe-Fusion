@@ -631,4 +631,3 @@ Usuario quiere salir
 |
 +-- El usuario vuelve al acceso público
 ```
-

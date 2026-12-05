@@ -2,7 +2,10 @@ import React, { useEffect, useState } from "react";
 import { doc, getDoc, updateDoc } from "firebase/firestore";
 import { auth, db } from "../firebase";
 import { updateProfile } from "firebase/auth";
-import { toastError, toastSuccess } from "../services/ToastService/ToastService";
+import {
+  toastError,
+  toastSuccess,
+} from "../services/ToastService/ToastService";
 
 const ProfileForm = ({ userId }) => {
   const [loading, setLoading] = useState(true);

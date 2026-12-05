@@ -55,10 +55,8 @@ const TableAssignmentPanel = ({
                   {availableTables
                     .sort((a, b) => {
                       // Ordenar: primero las recomendadas (capacity >= peopleCount), luego otras
-                      const aRecommended =
-                        a.capacity >= formState.peopleCount;
-                      const bRecommended =
-                        b.capacity >= formState.peopleCount;
+                      const aRecommended = a.capacity >= formState.peopleCount;
+                      const bRecommended = b.capacity >= formState.peopleCount;
                       if (aRecommended !== bRecommended) {
                         return bRecommended ? 1 : -1;
                       }
@@ -81,9 +79,7 @@ const TableAssignmentPanel = ({
                                 ? "#10b981"
                                 : "#d1d5db",
                             borderWidth: "2px",
-                            backgroundColor: selectedTableIds.includes(
-                              table.id,
-                            )
+                            backgroundColor: selectedTableIds.includes(table.id)
                               ? "#eff6ff"
                               : isRecommended
                                 ? "#ecfdf5"

@@ -60,17 +60,11 @@ const Sidebar = ({ role, userName, selectedOption, onSelectOption }) => {
         {isOpen && (
           <>
             <div className={styles.header}>
-              <div className={styles.roleLabel}>
-                Rol
-              </div>
+              <div className={styles.roleLabel}>Rol</div>
               <div className={styles.roleName}>
                 {role === "admin" ? "Administrador" : "Comensal"}
               </div>
-              {userName && (
-                <div className={styles.userName}>
-                  {userName}
-                </div>
-              )}
+              {userName && <div className={styles.userName}>{userName}</div>}
             </div>
 
             <nav className={styles.nav}>

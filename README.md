@@ -9,17 +9,20 @@ Trabajo de Fin de Ciclo (TFC) del ciclo de **Desarrollo de Aplicaciones Multipla
 ## Funcionalidades
 
 **Público**
+
 - Página de inicio y carta online con buscador, ficha de cada plato y filtro para excluir alérgenos.
 - Registro e inicio de sesión con email y contraseña o con Google, y recuperación de contraseña por correo.
 - Aviso legal, política de privacidad y banner de consentimiento de cookies.
 
 **Comensal**
+
 - Reserva de mesa y consulta de sus reservas, con confirmación por correo.
 - Perfil de usuario.
 - Calculadora para dividir la cuenta.
 - Chatbot que responde sobre la carta, las ofertas y las reservas con los datos de Firestore.
 
 **Administrador**
+
 - Gestión de la carta: platos, categorías, alérgenos e imágenes.
 - Gestión de mesas, aforo y asignación de mesas a reservas, incluida la unión de mesas.
 - Gestión de todas las reservas, con filtros y cambio de estado. El cliente recibe un correo cuando su reserva se confirma o se cancela.
@@ -28,14 +31,14 @@ Trabajo de Fin de Ciclo (TFC) del ciclo de **Desarrollo de Aplicaciones Multipla
 
 ## Tecnologías
 
-| Parte | Tecnología |
-| --- | --- |
-| Frontend | React 18, React Router, Vite, CSS Modules, Tailwind CSS |
-| Backend | Firebase Cloud Functions (Node.js) |
-| Base de datos | Cloud Firestore |
-| Autenticación | Firebase Authentication (email y Google) |
-| Correo | Nodemailer (Gmail) |
-| Despliegue | Firebase Hosting y GitHub Actions |
+| Parte         | Tecnología                                              |
+| ------------- | ------------------------------------------------------- |
+| Frontend      | React 18, React Router, Vite, CSS Modules, Tailwind CSS |
+| Backend       | Firebase Cloud Functions (Node.js)                      |
+| Base de datos | Cloud Firestore                                         |
+| Autenticación | Firebase Authentication (email y Google)                |
+| Correo        | Nodemailer (Gmail)                                      |
+| Despliegue    | Firebase Hosting y GitHub Actions                       |
 
 ## Estructura
 
@@ -73,9 +76,9 @@ npm run dev
 
 ### Variables de entorno
 
-| Variable | Descripción |
-| --- | --- |
-| `VITE_FIREBASE_API_KEY` | API key de la app web de Firebase |
+| Variable                        | Descripción                                                                                  |
+| ------------------------------- | -------------------------------------------------------------------------------------------- |
+| `VITE_FIREBASE_API_KEY`         | API key de la app web de Firebase                                                            |
 | `VITE_RESTAURANT_SUPPORT_PHONE` | Teléfono de contacto de demo que muestran el chatbot y el aviso de grupos grandes (opcional) |
 
 Las Cloud Functions envían los correos con una cuenta de Gmail:
@@ -85,17 +88,17 @@ Las Cloud Functions envían los correos con una cuenta de Gmail:
 
 ### Scripts
 
-| Comando | Descripción |
-| --- | --- |
-| `npm run dev` | Servidor de desarrollo |
-| `npm run build` | Build de producción en `dist/` |
-| `npm run preview` | Previsualiza el build |
-| `npm run lint` | ESLint |
+| Comando             | Descripción                         |
+| ------------------- | ----------------------------------- |
+| `npm run dev`       | Servidor de desarrollo              |
+| `npm run build`     | Build de producción en `dist/`      |
+| `npm run preview`   | Previsualiza el build               |
+| `npm run lint`      | ESLint                              |
 | `npm run emulators` | Emuladores de Firestore y Functions |
 
 ## Despliegue
 
-Cada push a `main` compila y despliega la web en Firebase Hosting con GitHub Actions. Hay que configurar estos *secrets* en el repositorio:
+Cada push a `main` compila y despliega la web en Firebase Hosting con GitHub Actions. Hay que configurar estos _secrets_ en el repositorio:
 `FIREBASE_SERVICE_ACCOUNT` y `VITE_FIREBASE_API_KEY`.
 
 Las Cloud Functions se despliegan aparte. Las que se llaman desde la web solo aceptan peticiones de la propia web, comprueban la sesión del usuario y leen los datos de Firestore en vez de fiarse de lo que envía el navegador:
