@@ -16,13 +16,17 @@ import {
   CONTACT_RESTAURANT,
   MAX_ONLINE_PEOPLE,
 } from "../../services/reservationConstants";
+import {
+  addDaysToDateString,
+  todayLocalDateString,
+} from "../../services/dateUtils";
 
 const GROUP_MESSAGE = `Para grupos de más de ${MAX_ONLINE_PEOPLE} personas, ${CONTACT_RESTAURANT}.`;
 
 const ReservationFormComensal = () => {
   const { user, userName, userEmail, role } = useAuth();
   const [profilePhone, setProfilePhone] = useState("");
-  const [date, setDate] = useState(new Date().toISOString().split("T")[0]);
+  const [date, setDate] = useState(todayLocalDateString);
   const [time, setTime] = useState("");
   const [peopleCount, setPeopleCount] = useState(2);
   const [specialRequests, setSpecialRequests] = useState("");
@@ -167,7 +171,7 @@ const ReservationFormComensal = () => {
 
       if (result.success) {
         setSuccess("Reserva creada correctamente. Espera confirmación.");
-        setDate(new Date().toISOString().split("T")[0]);
+        setDate(todayLocalDateString());
         setTime("");
         setPeopleCount(2);
         setSpecialRequests("");
@@ -183,10 +187,8 @@ const ReservationFormComensal = () => {
   };
 
   const shift = getShiftFromTime(time);
-  const today = new Date().toISOString().split("T")[0];
-  const maxDate = new Date();
-  maxDate.setDate(maxDate.getDate() + 30);
-  const maxDateString = maxDate.toISOString().split("T")[0];
+  const today = todayLocalDateString();
+  const maxDateString = addDaysToDateString(30);
 
   return (
     <div className="comensal-reservation-form">

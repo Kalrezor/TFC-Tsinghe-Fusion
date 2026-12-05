@@ -3,14 +3,18 @@ import useAuth from "../../../hooks/useAuth";
 import useTablesByDateAndShift from "../../../hooks/useTablesByDateAndShift";
 import UserService from "../../../services/UserService";
 import TableService from "../../../services/TableService";
-import { toastSuccess, toastError } from "../../../services/ToastService/ToastService";
+import {
+  toastSuccess,
+  toastError,
+} from "../../../services/ToastService/ToastService";
 import ReservationTableService, {
   RESERVATION_SHIFTS,
   RESERVATION_STATUS,
 } from "../../../services/ReservationTableService";
 import { normalizeReservation } from "./adminReservationsHelpers";
+import { todayLocalDateString } from "../../../services/dateUtils";
 
-const today = new Date().toISOString().split("T")[0];
+const today = todayLocalDateString();
 const defaultFormState = {
   date: today,
   time: "",
@@ -24,9 +28,7 @@ const useAdminReservations = () => {
   const [selectedDate, setSelectedDate] = useState(today);
   const [selectedEndDate, setSelectedEndDate] = useState(today);
   const [filterMode, setFilterMode] = useState("turno");
-  const [selectedShift, setSelectedShift] = useState(
-    RESERVATION_SHIFTS.COMIDA,
-  );
+  const [selectedShift, setSelectedShift] = useState(RESERVATION_SHIFTS.COMIDA);
   const [statusFilter, setStatusFilter] = useState("");
   const [tablesById, setTablesById] = useState({});
   const [allTables, setAllTables] = useState([]);

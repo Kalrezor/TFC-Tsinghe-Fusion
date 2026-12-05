@@ -5,6 +5,7 @@ import tableService from "./TableService";
 import tableAvailabilityService from "./TableAvailabilityService";
 import reservationTableService from "./ReservationTableService";
 import { CONTACT_RESTAURANT } from "./reservationConstants";
+import { toLocalDateString, todayLocalDateString } from "./dateUtils";
 
 const normalizeText = (value = "") =>
   value
@@ -94,7 +95,7 @@ const normalizeRole = (role) => {
   return "comensal";
 };
 
-const todayString = () => new Date().toISOString().split("T")[0];
+const todayString = todayLocalDateString;
 
 const MONTHS = {
   enero: 0,
@@ -112,7 +113,7 @@ const MONTHS = {
   diciembre: 11,
 };
 
-const formatDate = (date) => date.toISOString().split("T")[0];
+const formatDate = toLocalDateString;
 
 const addDays = (date, days) => {
   const nextDate = new Date(date);

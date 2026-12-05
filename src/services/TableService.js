@@ -14,6 +14,7 @@ import {
 } from "firebase/firestore";
 import { db } from "../firebase";
 import { occupiesTable } from "./reservationConstants";
+import { todayLocalDateString } from "./dateUtils";
 
 class TableService {
   // Obtener todas las mesas
@@ -277,7 +278,7 @@ class TableService {
       const reservationsSnapshot = await getDocs(
         collection(db, "reservations"),
       );
-      const today = new Date().toISOString().split("T")[0];
+      const today = todayLocalDateString();
       let hasActiveReservations = false;
 
       reservationsSnapshot.forEach((doc) => {

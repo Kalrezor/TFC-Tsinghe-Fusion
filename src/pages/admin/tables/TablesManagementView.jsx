@@ -3,6 +3,10 @@ import useTables from "../../../hooks/useTables";
 import TableList from "./TableList";
 import TableForm from "./TableForm";
 import TableAvailabilityPanel from "./TableAvailabilityPanel";
+import {
+  parseLocalDate,
+  todayLocalDateString,
+} from "../../../services/dateUtils";
 
 const TablesManagementView = () => {
   const {
@@ -13,10 +17,7 @@ const TablesManagementView = () => {
   } = useTables();
 
   // Estado para filtros de disponibilidad
-  const [selectedDate, setSelectedDate] = useState(() => {
-    const today = new Date();
-    return today.toISOString().split("T")[0]; // Formato YYYY-MM-DD
-  });
+  const [selectedDate, setSelectedDate] = useState(todayLocalDateString);
   const [selectedShift, setSelectedShift] = useState("comida");
 
   // Estado para el modal de formulario
@@ -55,7 +56,7 @@ const TablesManagementView = () => {
 
   // Formatear fecha para display
   const formatDate = (dateString) => {
-    const date = new Date(dateString);
+    const date = parseLocalDate(dateString);
     return date.toLocaleDateString("es-ES", {
       weekday: "long",
       year: "numeric",
