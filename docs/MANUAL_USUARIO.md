@@ -13,6 +13,8 @@ La aplicación permite:
 - Gestionar menú, mesas, ofertas y reservas como administrador.
 - Usar herramientas auxiliares como el chatbot y el cálculo para dividir cuenta.
 
+> Tsinghe es un proyecto de demostración (TFC): no es la web oficial de ningún restaurante y las reservas no son reales.
+
 ## 2. Árbol general de acceso
 
 ```text
@@ -49,6 +51,7 @@ Inicio de la aplicación
 |               +-- Asigna mesas a reservas
 |               +-- Usa dividir cuenta
 |               +-- Usa chatbot
+|               +-- Activa o desactiva el chatbot
 ```
 
 ## 3. Usuario no autenticado
@@ -78,6 +81,11 @@ Usuario entra en la web
     |       |
     |       +-- Sí -> Iniciar sesión
     |       +-- No -> Registrarse
+    |
+    +-- Consultar información legal
+        |
+        +-- Desde el pie de página: aviso legal, privacidad y cookies
+        +-- El aviso de cookies solo informa: la web usa cookies técnicas
 ```
 
 ### Registro de usuario
@@ -103,7 +111,9 @@ Usuario selecciona Registro
     +-- Sí
         |
         +-- Se crea la cuenta
+        +-- Se envía un correo para confirmar el email
         +-- El usuario puede iniciar sesión
+        +-- Para reservar, antes debe pulsar el enlace del correo
 ```
 
 ### Inicio de sesión
@@ -213,11 +223,22 @@ Comensal selecciona "Reservas"
 |
 +-- Entra en "Crear reserva"
 |
++-- ¿Ha confirmado su email?
+|   |
+|   +-- No
+|   |   |
+|   |   +-- La aplicación muestra un aviso y no deja reservar
+|   |   +-- Pulsa el enlace del correo recibido al registrarse
+|   |   +-- Si no lo encuentra, revisa spam o pulsa "Reenviar correo"
+|   |   +-- Vuelve al formulario y comprueba de nuevo
+|   |
+|   +-- Sí -> continúa
+|
 +-- Completa datos
 |   |
-|   +-- Fecha
-|   +-- Hora
-|   +-- Número de personas
+|   +-- Fecha, como máximo 30 días desde hoy
+|   +-- Hora; el turno (comida o cena) se detecta solo
+|   +-- Número de personas, hasta 20 por la web
 |   +-- Solicitudes especiales, opcional
 |
 +-- ¿La reserva cumple las reglas?
@@ -230,13 +251,14 @@ Comensal selecciona "Reservas"
     |       +-- Falta hora
     |       +-- Hora fuera de turno
     |       +-- Perfil sin teléfono
-    |       +-- Número de personas fuera del rango permitido
+    |       +-- Más de 20 personas: hay que contactar con el restaurante
     |
     +-- Sí
         |
         +-- Se envía la solicitud
-        +-- La reserva queda creada
-        +-- El usuario espera confirmación
+        +-- La reserva queda en estado "Pendiente"
+        +-- El usuario espera la confirmación del restaurante
+        +-- Recibe un correo cuando se confirma o se cancela
 ```
 
 ### Consultar reservas propias
@@ -250,6 +272,12 @@ Comensal entra en "Reservas"
     |
     +-- No -> no se muestran reservas activas
     +-- Sí -> revisa fecha, hora, personas, estado y datos asociados
+        |
+        +-- ¿Quiere anularla?
+            |
+            +-- Solo si está pendiente o confirmada y aún no ha pasado
+            +-- Pulsa "Cancelar reserva"
+            +-- Confirma; la cancelación no se puede deshacer
 ```
 
 ### Dividir cuenta
@@ -267,14 +295,27 @@ Comensal selecciona "Dividir Cuenta"
 ### Chatbot
 
 ```text
-Comensal autenticado
+Usuario autenticado (comensal o administrador)
 |
-+-- Abre chatbot
++-- Pulsa el botón "Chat" de la esquina inferior derecha
+|   (solo aparece si el administrador lo tiene activado)
 |
-+-- Formula una pregunta relacionada con el restaurante
++-- Escribe una pregunta, máximo 300 caracteres
 |
-+-- Recibe respuesta de asistencia
++-- ¿Sobre qué pregunta?
+    |
+    +-- Carta y alérgenos -> platos, precios y alérgenos
+    +-- Ofertas -> ofertas activas
+    +-- Reservas
+    |   |
+    |   +-- Comensal -> sus reservas; sin fecha, las próximas
+    |   |   (también "hoy", "mañana", "el 12/12", "esta semana", "este mes")
+    |   +-- Administrador -> reservas del día o periodo, por turno
+    +-- Mesas, solo administrador -> disponibilidad por fecha y turno
+    +-- Otra cosa -> indica sobre qué temas puede ayudar
 ```
+
+El chatbot responde con los datos de la propia aplicación, sin inteligencia artificial externa, y admite como máximo 15 mensajes por minuto.
 
 ## 5. Administrador
 
@@ -289,11 +330,11 @@ Administrador inicia sesión
     +-- Ver Menú
     +-- Gestionar Menú
     +-- Gestionar Mesas
-    +-- Gestionar Ofertas
-    +-- Gestionar Todas las Reservas
+    +-- Ofertas
+    +-- Todas las Reservas
     +-- Dividir Cuenta
+    +-- Chatbot
     +-- Configuración de perfil
-    +-- Cerrar sesión
 ```
 
 ### Gestionar menú
@@ -329,11 +370,21 @@ Administrador selecciona "Gestionar Menú"
     |   +-- Confirma eliminación
     |
     +-- Cambiar disponibilidad
+    |   |
+    |   +-- Edita el plato
+    |   +-- Marca o desmarca "Disponible"
+    |   +-- Guarda cambios
+    |
+    +-- Optimizar fotos
         |
-        +-- Edita el plato
-        +-- Marca o desmarca "Disponible"
-        +-- Guarda cambios
+        +-- Pulsa "Optimizar fotos"
+        +-- Confirma el aviso
+        +-- Se reducen las fotos pesadas de platos y ofertas
+        +-- Se guarda una copia de cada original
+        +-- Al terminar, la aplicación indica cuántas fotos ha optimizado
 ```
+
+Al subir una imagen nueva de un plato o una oferta, la aplicación ya la comprime antes de guardarla.
 
 ### Gestionar estructura visual de la carta
 
@@ -457,6 +508,7 @@ Administrador selecciona "Todas las Reservas"
     |   |
     |   +-- En la tabla, cambia el estado de la reserva
     |   +-- La aplicación actualiza el estado
+    |   +-- Si pasa a "Confirmada" o "Cancelada", el cliente recibe un correo
     |
     +-- Crear reserva desde administración
     |   |
@@ -489,6 +541,19 @@ Administrador selecciona "Todas las Reservas"
             +-- No -> mantiene asignación actual
 ```
 
+### Activar o desactivar el chatbot
+
+```text
+Administrador selecciona "Chatbot"
+|
++-- Ve el estado actual: ON u OFF
+|
++-- Pulsa el botón para cambiarlo
+    |
+    +-- ON -> el botón "Chat" aparece a comensales y administradores
+    +-- OFF -> el chatbot deja de mostrarse a todos
+```
+
 ## 6. Estados y decisiones frecuentes
 
 ### Si el usuario no puede reservar
@@ -506,12 +571,17 @@ No puede crear reserva
 |   +-- No -> solo comensales crean reservas desde el formulario de comensal
 |   +-- Sí -> continuar
 |
++-- ¿Ha confirmado su email?
+|   |
+|   +-- No -> pulsar el enlace del correo o "Reenviar correo"
+|   +-- Sí -> continuar
+|
 +-- ¿Tiene teléfono en el perfil?
 |   |
 |   +-- No -> ir a configuración de perfil y añadir teléfono
 |   +-- Sí -> continuar
 |
-+-- ¿Ha elegido fecha, hora y personas válidas?
++-- ¿Ha elegido fecha (hasta 30 días), hora y personas (hasta 20) válidas?
     |
     +-- No -> corregir formulario
     +-- Sí -> enviar reserva
@@ -556,10 +626,10 @@ Plato no visible en menú público
 |   +-- No -> crear plato
 |   +-- Sí -> continuar
 |
-+-- ¿Está marcado como disponible?
++-- ¿Aparece como "AGOTADO"?
 |   |
-|   +-- No -> activar disponibilidad
-|   +-- Sí -> continuar
+|   +-- Sí -> está marcado como no disponible; activar disponibilidad
+|   +-- No -> continuar
 |
 +-- ¿Pertenece a una categoría válida?
 |   |
@@ -592,7 +662,6 @@ Menú lateral del comensal
 +-- Ver Menú
 +-- Reservas
 +-- Dividir Cuenta
-+-- Cerrar Sesión
 ```
 
 ```text
@@ -605,15 +674,22 @@ Menú lateral del administrador
 +-- Ofertas
 +-- Todas las Reservas
 +-- Dividir Cuenta
++-- Chatbot
 +-- Configuración de perfil
-+-- Cerrar Sesión
+```
+
+```text
+Botones flotantes del panel (con sesión iniciada)
+|
++-- "Menu" (abajo a la izquierda) -> abre el menú lateral
++-- "Chat" (abajo a la derecha) -> abre el chatbot, si está activado
 ```
 
 ## 8. Recomendaciones de uso
 
-- Antes de reservar, el comensal debe tener teléfono guardado en su perfil.
+- Antes de reservar, el comensal debe confirmar su email y tener teléfono guardado en su perfil.
 - Para evitar errores de disponibilidad, el administrador debe mantener las mesas actualizadas.
-- Los platos sin disponibilidad no aparecen como platos disponibles para el usuario final.
+- Los platos sin disponibilidad siguen en la carta, marcados como "AGOTADO".
 - Las ofertas deben tener fechas coherentes: la fecha de fin debe ser posterior a la fecha de inicio.
 - El administrador debe revisar las reservas por fecha y turno antes de asignar mesas.
 - Si una reserva requiere más capacidad que una mesa individual, se pueden seleccionar varias mesas.
@@ -623,7 +699,7 @@ Menú lateral del administrador
 ```text
 Usuario quiere salir
 |
-+-- Abre menú de usuario o menú lateral
++-- Pulsa su nombre en la barra superior para abrir el menú de usuario
 |
 +-- Pulsa "Cerrar sesión"
 |
