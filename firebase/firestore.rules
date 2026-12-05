@@ -115,6 +115,59 @@ service cloud.firestore {
     // cancelarlas. Confirmar, asignar mesa o borrar es cosa del admin.
     // ════════════════════════════════════════════════════════════════
     match /reservations/{reservationId} {
+      // Horarios de cada turno (los mismos que reservationConstants.js)
+      function lunchTimes() {
+        return ["12:00", "12:30", "13:00", "13:30", "14:00", "14:30",
+                "15:00", "15:30", "16:00", "16:30"];
+      }
+      function dinnerTimes() {
+        return ["20:00", "20:30", "21:00", "21:30", "22:00", "22:30",
+                "23:00", "23:30"];
+      }
+
+      // Fecha "AAAA-MM-DD" entre ayer (margen por la zona horaria) y
+      // dentro de 31 días, como permite el formulario.
+      function isBookableDate(date) {
+        return date is string &&
+               date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+               timestamp.date(int(date[0:4]), int(date[5:7]), int(date[8:10]))
+                 > request.time - duration.value(2, 'd') &&
+               timestamp.date(int(date[0:4]), int(date[5:7]), int(date[8:10]))
+                 < request.time + duration.value(31, 'd');
+      }
+
+      // Reserva que crea un comensal desde la web: solo los campos que
+      // manda el formulario y con valores posibles.
+      // Grupos de más de 20 (MAX_ONLINE_PEOPLE) llaman al restaurante.
+      function isValidDinerReservation(r) {
+        return r.keys().hasOnly(['userId', 'userEmail', 'userName',
+                                 'userPhone', 'date', 'reservationDate',
+                                 'time', 'reservationTime', 'shift',
+                                 'peopleCount', 'numberOfPeople',
+                                 'specialRequests', 'status', 'createdBy',
+                                 'createdAt', 'updatedAt', 'tableIds']) &&
+               r.userId == request.auth.uid &&
+               r.userEmail == request.auth.token.email &&
+               r.createdBy == request.auth.token.email &&
+               r.userName is string && r.userName.size() <= 100 &&
+               r.userPhone is string && r.userPhone.size() > 0 &&
+               r.userPhone.size() <= 20 &&
+               r.status == "pendiente" &&
+               isBookableDate(r.date) &&
+               r.reservationDate == r.date &&
+               r.reservationTime == r.time &&
+               (r.time in lunchTimes() && r.shift == "comida" ||
+                r.time in dinnerTimes() && r.shift == "cena") &&
+               r.peopleCount is int &&
+               r.peopleCount >= 1 && r.peopleCount <= 20 &&
+               r.numberOfPeople == r.peopleCount &&
+               r.specialRequests is string &&
+               r.specialRequests.size() <= 500 &&
+               r.tableIds == [] &&
+               r.createdAt == request.time &&
+               r.updatedAt == request.time;
+      }
+
       allow read:   if isAdmin() ||
                        isLoggedIn() && resource.data.userId == request.auth.uid;
 
@@ -122,8 +175,7 @@ service cloud.firestore {
       allow create: if isAdmin() ||
                        isLoggedIn() &&
                        request.auth.token.email_verified == true &&
-                       request.resource.data.userId == request.auth.uid &&
-                       request.resource.data.status == "pendiente";
+                       isValidDinerReservation(request.resource.data);
 
       allow update: if isAdmin() ||
                        isLoggedIn() &&

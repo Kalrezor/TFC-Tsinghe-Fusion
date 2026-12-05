@@ -37,6 +37,14 @@ const ALL_RESERVATION_TIMES = [
   ...RESERVATION_TIMES[RESERVATION_SHIFTS.CENA],
 ];
 
+// Máximo de comensales por reserva online. Los grupos más grandes tienen
+// que hablar con el restaurante (las reglas de Firestore usan el mismo).
+export const MAX_ONLINE_PEOPLE = 20;
+
+// Teléfono que se muestra para reservas de grupo (vacío si no está configurado)
+export const RESTAURANT_PHONE =
+  import.meta.env.VITE_RESTAURANT_SUPPORT_PHONE || "";
+
 export const RESERVATION_STATUS = {
   PENDING: "pendiente",
   CONFIRMED: "confirmada",

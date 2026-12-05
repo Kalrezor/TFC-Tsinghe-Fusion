@@ -12,6 +12,14 @@ import ReservationTableService, {
   getShiftFromTime,
   isValidReservationTime,
 } from "../../services/ReservationTableService";
+import {
+  MAX_ONLINE_PEOPLE,
+  RESTAURANT_PHONE,
+} from "../../services/reservationConstants";
+
+const GROUP_MESSAGE = `Para grupos de más de ${MAX_ONLINE_PEOPLE} personas, contacta con el restaurante${
+  RESTAURANT_PHONE ? ` en el ${RESTAURANT_PHONE}` : ""
+}.`;
 
 const ReservationFormComensal = () => {
   const { user, userName, userEmail, role } = useAuth();
@@ -134,8 +142,12 @@ const ReservationFormComensal = () => {
       setError("Tu perfil debe tener un teléfono registrado.");
       return;
     }
-    if (peopleCount < 1 || peopleCount > 10) {
-      setError("El número de personas debe estar entre 1 y 10.");
+    if (!Number.isInteger(peopleCount) || peopleCount < 1) {
+      setError("Indica para cuántas personas es la reserva.");
+      return;
+    }
+    if (peopleCount > MAX_ONLINE_PEOPLE) {
+      setError(GROUP_MESSAGE);
       return;
     }
 
@@ -259,7 +271,7 @@ const ReservationFormComensal = () => {
                   type="number"
                   value={peopleCount}
                   min={1}
-                  max={10}
+                  max={MAX_ONLINE_PEOPLE}
                   onChange={(e) => setPeopleCount(Number(e.target.value))}
                   className="comensal-reservation-input"
                   required
@@ -274,6 +286,7 @@ const ReservationFormComensal = () => {
                 </div>
               </div>
             </div>
+            <p className="comensal-reservation-group-note">{GROUP_MESSAGE}</p>
 
             <label className="comensal-reservation-label">
               Solicitudes especiales (opcional)
@@ -281,6 +294,7 @@ const ReservationFormComensal = () => {
                 value={specialRequests}
                 onChange={(e) => setSpecialRequests(e.target.value)}
                 rows={4}
+                maxLength={500}
                 className="comensal-reservation-input comensal-reservation-textarea"
                 placeholder="Ej: mesa tranquila, alergias, cumpleaños..."
               />

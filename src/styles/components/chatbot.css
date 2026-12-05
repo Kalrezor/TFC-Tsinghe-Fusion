@@ -272,6 +272,11 @@
   color: #333333;
   text-transform: capitalize;
 }
+.comensal-reservation-group-note {
+  margin: -4px 0 0;
+  color: #666666;
+  font-size: 13px;
+}
 .comensal-reservation-profile-phone {
   color: #444444;
   font-size: 14px;
