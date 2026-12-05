@@ -1058,6 +1058,10 @@
   font-family: inherit;
   font-size: 14px;
 }
+/* Ancho mínimo para que se lea entero "No se presentó" dentro de la tabla */
+.admin-reservations-status-select {
+  min-width: 160px;
+}
 .admin-reservations-input:focus,
 .admin-reservations-status-select:focus {
   outline: none;
