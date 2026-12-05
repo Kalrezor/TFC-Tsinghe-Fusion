@@ -1,0 +1,58 @@
+{
+  "1": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/alergenos%2Fico_cereales.png?alt=media&token=693dbce0-ccba-4a4f-9089-80dbae15e07a",
+    "nombre": "gluten"
+  },
+  "10": {
+    "nombre": "mostaza",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/alergenos%2Fico_mostaza.png?alt=media&token=0974a8df-177e-40ce-bcf1-5338a984004c"
+  },
+  "11": {
+    "nombre": "sesamo",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/alergenos%2Fico_sesamo.png?alt=media&token=75fc76b6-6601-4edb-8062-712facea6f53"
+  },
+  "12": {
+    "nombre": "sulfito",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/alergenos%2Fico_sulfitos.png?alt=media&token=50d48a26-9423-4740-8be1-f42591df6262"
+  },
+  "13": {
+    "nombre": "altramuz",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/alergenos%2Fico_altramuz.png?alt=media&token=8aff803d-351e-48d4-bc6b-a3de7fe65402"
+  },
+  "14": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/alergenos%2Fico_moluscos.png?alt=media&token=7c3c1f0b-c367-43c8-b7d9-d2de0975939d",
+    "nombre": "moluscos"
+  },
+  "2": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/alergenos%2Fico_crustaceos.png?alt=media&token=b9b4218f-9eac-4ae6-9f44-cfff5e2569f8",
+    "nombre": "crustáceos"
+  },
+  "3": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/alergenos%2Fico_huevos.png?alt=media&token=4da17942-9b10-4c9c-9fb5-94b7cff13d30",
+    "nombre": "huevos"
+  },
+  "4": {
+    "nombre": "pescado",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/alergenos%2Fico_pescado.png?alt=media&token=aa108526-93da-4a46-a705-8326fb0fb229"
+  },
+  "5": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/alergenos%2Fico_cacahuetes.png?alt=media&token=c3733e0b-8817-41de-96de-17ccf9e7f7c5",
+    "nombre": "cacahuete"
+  },
+  "6": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/alergenos%2Fico_soja.png?alt=media&token=85de736c-a1e2-420e-bf92-e15d7bc150f2",
+    "nombre": "soja"
+  },
+  "7": {
+    "nombre": "lácteos",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/alergenos%2Fico_lacteos.png?alt=media&token=e629368b-ef54-44b3-8787-271d54b18528"
+  },
+  "8": {
+    "nombre": "frutos secos",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/alergenos%2Fico_frutsecos.png?alt=media&token=4b8ec938-6e6b-46fd-a389-4e93575814a8"
+  },
+  "9": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/alergenos%2Fico_apio.png?alt=media&token=f341f560-68ec-4f70-8bf9-17a60428327d",
+    "nombre": "apio"
+  }
+}

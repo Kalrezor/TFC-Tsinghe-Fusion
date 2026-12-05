@@ -1,0 +1,2389 @@
+{
+  "0hxNA20mKzBjF54QNnbm": {
+    "imagen": "",
+    "idCategoria": "dimsum",
+    "precio": 5.95,
+    "nombre": "Bolitas de sésamo 4 uds",
+    "disponible": false,
+    "descripcion": "Harina de arroz glutinoso, azúcar, patata, sésamo, huevo, pescado, soja, frutos de cáscara, apio, moluscos",
+    "alergenos": [
+      "1",
+      "3",
+      "4",
+      "6",
+      "8",
+      "9",
+      "11"
+    ]
+  },
+  "0oUL3QaBWtbBFWsich8h": {
+    "descripcion": "Tofu, algas y miso",
+    "alergenos": [],
+    "idCategoria": "sopas",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FSopaMiso.png?alt=media&token=06dae697-6c5f-401a-aaa5-9b14c4805a5e",
+    "nombre": "Sopa de miso",
+    "disponible": true,
+    "precio": 4.95
+  },
+  "1DIM6siskwYPQEYq5icm": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FEnsaladaEdamame.png?alt=media&token=7d051de8-e0d0-485e-b32c-80a8d21fd38d",
+    "nombre": "Ensalada de edamame",
+    "precio": 5.95,
+    "descripcion": "Edamame, chile",
+    "idCategoria": "ensaladas",
+    "alergenos": [
+      "6"
+    ],
+    "disponible": true
+  },
+  "1h2uoVpODxvKwaLTBqM9": {
+    "descripcion": "Pepino, alga nori, arroz, vinagre, azúcar",
+    "disponible": false,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FMakiPepino.png?alt=media&token=135ea1db-423b-43e4-9880-80a573de9e99",
+    "precio": 4.75,
+    "nombre": "Maki pepino 8 uds",
+    "alergenos": [],
+    "idCategoria": "makis"
+  },
+  "1inZLj8lFQUyhCFkDrhL": {
+    "descripcion": "",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FCervezaCopa.png?alt=media&token=273cdc3e-7407-44f6-bf99-5caaf4e3cb7a",
+    "nombre": "Cerveza de copa",
+    "precio": 3.3,
+    "alergenos": [],
+    "idCategoria": "bebidas",
+    "disponible": true
+  },
+  "23TVDGdIJm0gE71TbOZP": {
+    "descripcion": "Pato, zumo de naranja, azúcar",
+    "alergenos": [],
+    "nombre": "Pato a la naranja",
+    "precio": 14.95,
+    "disponible": true,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FPatoNaranja.jpg?alt=media&token=25a66af3-8288-4f1b-80c8-5e491105b18d",
+    "idCategoria": "pato"
+  },
+  "31DszAJf8CrQrzLNQ1Pz": {
+    "alergenos": [],
+    "idCategoria": "bandejas",
+    "descripcion": "Alga nori, arroz, vinagre, aguacate",
+    "disponible": false,
+    "precio": 15.95,
+    "nombre": "Plato 24 uds = 8 Roll Japan, 8 maki aguacate, 8 maki pepino",
+    "imagen": ""
+  },
+  "3H1YIi2mhf0xvlYErGaT": {
+    "nombre": "Pan chino",
+    "precio": 1.95,
+    "imagen": "",
+    "alergenos": [
+      "1"
+    ],
+    "idCategoria": "dimsum",
+    "descripcion": "Harina",
+    "disponible": false
+  },
+  "42YnqJnP8Sov6gfQgVFN": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FCalamarePlancha.png?alt=media&token=d042ad18-e474-471b-a424-9b911c5c9920",
+    "descripcion": "Calamar, verdura y mantequilla",
+    "alergenos": [
+      "7",
+      "14"
+    ],
+    "precio": 14.95,
+    "nombre": "Calamares a la plancha",
+    "idCategoria": "mariscos",
+    "disponible": true
+  },
+  "4jONNEbJ5sMDrF1IJqEt": {
+    "disponible": false,
+    "alergenos": [
+      "3",
+      "4"
+    ],
+    "descripcion": "Alga nori, arroz, vinagre, aguacate, salmón, salsa picante, salsa mayonesa",
+    "idCategoria": "rolls",
+    "imagen": "",
+    "precio": 10.5,
+    "nombre": "Roll salmón picante 8 uds"
+  },
+  "4vxNrsx6q2tK8ileEgqF": {
+    "precio": 7.5,
+    "nombre": "Baozi cristal mixto 5 uds",
+    "imagen": "",
+    "descripcion": "Gambas, cerdo, picante, seta, cangrejo, pollo",
+    "disponible": false,
+    "alergenos": [
+      "1",
+      "2"
+    ],
+    "idCategoria": "dimsum"
+  },
+  "56NTOf87OiRH9k8AlS4b": {
+    "idCategoria": "arroces",
+    "alergenos": [
+      "2",
+      "3",
+      "4",
+      "14"
+    ],
+    "precio": 7.95,
+    "descripcion": "Palito de cangrejo, calamares, gambas, guisantes, zanahoria, huevo maíz y arroz",
+    "disponible": false,
+    "nombre": "Arroz frito con mariscos",
+    "imagen": ""
+  },
+  "5F6i1e5dkixfNxtRF3Ca": {
+    "disponible": true,
+    "idCategoria": "tartar",
+    "precio": 15.95,
+    "nombre": "Tartar salmón trufa",
+    "alergenos": [
+      "4",
+      "11"
+    ],
+    "descripcion": "Salmón, aguacate, algas, tobiko, trufa, sésamo",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FTartarSalmon.png?alt=media&token=a6de1087-a2f9-4544-83fa-a80b8002d528"
+  },
+  "5VrXeZsUvv8Fw6yVgVVA": {
+    "idCategoria": "ternera",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FTerneraPatatasFritas.jpg?alt=media&token=4248ea00-a4b6-4389-9f24-79a6ef2baccc",
+    "precio": 11.5,
+    "nombre": "Ternera con patatas fritas",
+    "alergenos": [],
+    "disponible": true,
+    "descripcion": "Ternera y patatas fritas"
+  },
+  "5tDvGYnNf5DfZHTySXjF": {
+    "disponible": true,
+    "nombre": "Refrescos",
+    "precio": 3.3,
+    "idCategoria": "bebidas",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FRefrescos.png?alt=media&token=d5e8b699-4cad-4644-ad49-1d0395454476",
+    "alergenos": [],
+    "descripcion": ""
+  },
+  "6FujVJyvdpk450BxGxHj": {
+    "idCategoria": "rolls",
+    "alergenos": [
+      "3",
+      "4",
+      "11"
+    ],
+    "imagen": "",
+    "disponible": false,
+    "nombre": "Roll atún salmón pez mantequilla aguacate cubierto de algas 8 uds",
+    "precio": 10.95,
+    "descripcion": "Mayonesa, sésamo, pescado, arroz"
+  },
+  "6KOca7qXsvdhfp7SxX0c": {
+    "alergenos": [
+      "4"
+    ],
+    "disponible": false,
+    "imagen": "",
+    "nombre": "Roll pez mantequilla uramaki 8 uds",
+    "precio": 10.95,
+    "descripcion": "Alga nori, arroz, vinagre, pez mantequilla, salsa trufa",
+    "idCategoria": "rolls"
+  },
+  "6l8h0vGrYeDBjwvJyCF7": {
+    "idCategoria": "gunkan",
+    "alergenos": [
+      "4",
+      "7"
+    ],
+    "precio": 5.95,
+    "nombre": "Gunkan de salmón y queso 2 uds",
+    "descripcion": "Arroz, vinagre, salmón, queso",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FGunkanSalmonQueso.png?alt=media&token=96ba4c5c-04f3-4e4e-adb2-85b5c43563d8",
+    "disponible": true
+  },
+  "6rmifTLRP5ZhiB40OFrW": {
+    "disponible": false,
+    "descripcion": "Alitas de pollo y harina, sésamo",
+    "precio": 13.5,
+    "alergenos": [
+      "1",
+      "11"
+    ],
+    "nombre": "Alitas de pollo fritas al estilo japonés",
+    "imagen": "",
+    "idCategoria": "pollo"
+  },
+  "7XpzVDpqivAHSDJHllmL": {
+    "nombre": "Temaki pez mantequilla 1 ud",
+    "precio": 5.95,
+    "alergenos": [
+      "4"
+    ],
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FTemakiPezMantequilla.png?alt=media&token=1739f9cf-f288-4e6d-9e3d-6c1b81057aa8",
+    "descripcion": "Pez mantequilla, alga nori, arroz, vinagre, azúcar",
+    "idCategoria": "temaki",
+    "disponible": true
+  },
+  "7ZZPvCziRvVYdR3z7mEB": {
+    "alergenos": [
+      "1"
+    ],
+    "idCategoria": "dimsum",
+    "disponible": true,
+    "precio": 5.75,
+    "nombre": "Empanadillas chinas 5 uds",
+    "descripcion": "Harina, verdura, carne",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FEmpanadillaChinas.png?alt=media&token=6d861266-f101-4078-b933-fedb5a4a94e5"
+  },
+  "88dxrKNI5vCK45uQgiQu": {
+    "descripcion": "",
+    "idCategoria": "vinos",
+    "nombre": "Vino Blanco diamante 75cl",
+    "precio": 13.95,
+    "disponible": false,
+    "alergenos": [
+      "12"
+    ],
+    "imagen": ""
+  },
+  "8GJ9Rzch6fwroxh2sO9M": {
+    "alergenos": [
+      "4"
+    ],
+    "nombre": "Sashimi lubina 8 uds",
+    "precio": 15.95,
+    "disponible": true,
+    "descripcion": "Lubina, alga nori, arroz, vinagre, azúcar",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FSashimiLubina.png?alt=media&token=7ecaf21e-0eec-4e64-be70-3f508b41e6ea",
+    "idCategoria": "sashimi"
+  },
+  "8S8UDoOZ0zQxQTEXSChy": {
+    "alergenos": [
+      "1",
+      "11"
+    ],
+    "disponible": true,
+    "descripcion": "Arroz, vinagre, pollo, harina, sésamo, aguacate, alga nori",
+    "idCategoria": "rolls",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FRollNugguetPolloFritoSesamo.png?alt=media&token=39f60f0a-071e-4615-bde3-c5aba8086413",
+    "precio": 10.95,
+    "nombre": "Roll pollo frito 8 uds"
+  },
+  "8VJ2NEyMdshnC35HsuKX": {
+    "descripcion": "",
+    "nombre": "Agua Solán 1L",
+    "disponible": true,
+    "precio": 3.3,
+    "alergenos": [],
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FAgua.png?alt=media&token=991988fe-b48d-47ba-8a63-fbb699781a87",
+    "idCategoria": "bebidas"
+  },
+  "8eXufRnxWc6FKnSa32ju": {
+    "idCategoria": "gunkan",
+    "alergenos": [],
+    "disponible": true,
+    "nombre": "Gunkan wakame 2 uds",
+    "precio": 5.5,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FGunkanWakame.png?alt=media&token=a258e046-7e66-4393-91da-bde6307e65ea",
+    "descripcion": "Alga nori, arroz, wakame, vinagre"
+  },
+  "8loxSuV4FKSDrEtfrCz3": {
+    "precio": 10.95,
+    "nombre": "Roll salmón y aguacate con salsa de anguila y mayonesa cubierto de cebolla frita",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FRollSalmonAguacateSalsaAnguilaMayonesaCebollaFrita.png?alt=media&token=e4b08c52-de36-4ca2-9b85-79057b0c58d7",
+    "idCategoria": "rolls",
+    "descripcion": "Salsa soja, mayonesa, salmón, aguacate, anguila, cebolla",
+    "disponible": true,
+    "alergenos": [
+      "3",
+      "4",
+      "6"
+    ]
+  },
+  "8yp8EqVFiqMLie0zBnWh": {
+    "idCategoria": "fideosytallarines",
+    "nombre": "Tallarines salteados con pollo",
+    "precio": 8.75,
+    "alergenos": [
+      "1",
+      "3"
+    ],
+    "imagen": "",
+    "disponible": false,
+    "descripcion": "Tallarines, pollo, verdura, huevo"
+  },
+  "99G0DxZYsNBRj8JnqVOf": {
+    "descripcion": "Langostino, alga nori, arroz, vinagre, harina",
+    "idCategoria": "makis",
+    "alergenos": [
+      "1",
+      "2"
+    ],
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FMakiLangostinosTempura.png?alt=media&token=c64e7cc4-c366-4f90-9541-ee76cf86c500",
+    "nombre": "Maki de langostinos en tempura 8 uds",
+    "precio": 6.5,
+    "disponible": false
+  },
+  "9EO0TbwUsnMmOohEW7el": {
+    "nombre": "Sopa de aleta de tiburón",
+    "disponible": false,
+    "precio": 6.5,
+    "imagen": "",
+    "alergenos": [],
+    "descripcion": "Fideos de patata, setas",
+    "idCategoria": "sopas"
+  },
+  "9Io82QQalJSaGl0UQMPY": {
+    "disponible": false,
+    "descripcion": "Pasta de harina, repollo, fideos, zanahoria, cebolla",
+    "nombre": "Rollitos de primavera 6 uds",
+    "precio": 5.5,
+    "imagen": "",
+    "alergenos": [
+      "1"
+    ],
+    "idCategoria": "dimsum"
+  },
+  "9N55hX35uH46rHeqFRka": {
+    "idCategoria": "ternera",
+    "disponible": false,
+    "precio": 11.5,
+    "nombre": "Ternera con verduras mixtas salteadas",
+    "imagen": "",
+    "alergenos": [],
+    "descripcion": "Ternera, calabacín, zanahoria, cebolleta, pimiento verde"
+  },
+  "9cVtwC0oPL3th8pk8qLo": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FRollCebollaAguacateSesamo.png?alt=media&token=d53fa450-a05a-4d9d-9cf7-6c191a1ae42a",
+    "descripcion": "Cebolla y aguacate con sésamo blanco y negro, alga nori, arroz, vinagre, azúcar",
+    "alergenos": [
+      "11"
+    ],
+    "nombre": "Roll cebolla y aguacate con sésamo blanco y negro 8 uds",
+    "precio": 9.5,
+    "disponible": true,
+    "idCategoria": "rolls"
+  },
+  "9laH863BPUXD6VJttQPn": {
+    "alergenos": [
+      "11"
+    ],
+    "descripcion": "Pollo, sésamo, vinagre, azúcar",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FTirasPolloSalsaAgridulce.png?alt=media&token=d21f7439-637a-4cea-b994-bad6786c7034",
+    "nombre": "Tiras de pollo con salsa agridulce",
+    "precio": 11.95,
+    "idCategoria": "pollo",
+    "disponible": true
+  },
+  "A1bx0B7MS5Tg7xwPB9lm": {
+    "idCategoria": "licores",
+    "descripcion": "",
+    "disponible": true,
+    "precio": 3.5,
+    "alergenos": [
+      "12"
+    ],
+    "nombre": "Copa tinto de verano",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FCopaTintoVerano.png?alt=media&token=e718814e-9bc0-4d00-a99b-cb16f7b38d9a"
+  },
+  "ACBj508777Mud4vKDYOQ": {
+    "precio": 8.95,
+    "nombre": "Fideos de arroz, gambas, huevo y verduras",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FFideosArrozGambasHuevoVerduras.png?alt=media&token=ee53e57c-1a85-49da-a14b-132f98165580",
+    "alergenos": [
+      "2"
+    ],
+    "descripcion": "Fideos de arroz, gambas y verduras",
+    "idCategoria": "fideosytallarines",
+    "disponible": true
+  },
+  "AEGPGDZpHXWyBC5U57Sl": {
+    "idCategoria": "dimsum",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FEmpanadillaChinasTerneraHigadoGanso.png?alt=media&token=1fe846a8-7b91-4ca9-a434-4ad7222111da",
+    "nombre": "Empanadillas chinas de ternera e hígado de ganso",
+    "alergenos": [
+      "1"
+    ],
+    "disponible": true,
+    "precio": 7.95,
+    "descripcion": "Ternera, harina, antioxidante, almidón de trigo"
+  },
+  "Ae7gD9FcXOI7nPYY2ebE": {
+    "precio": 8.95,
+    "nombre": "Fideos de arroz salteados con ternera",
+    "alergenos": [
+      "3",
+      "6"
+    ],
+    "imagen": "",
+    "disponible": false,
+    "idCategoria": "fideosytallarines",
+    "descripcion": "Fideos de arroz, ternera, brote de soja, huevo"
+  },
+  "Ao0q9j4rAnSPX48e9smR": {
+    "disponible": false,
+    "descripcion": "Alga nori, arroz, vinagre, cebolla, salmón, atún, aguacate",
+    "alergenos": [
+      "4"
+    ],
+    "imagen": "",
+    "precio": 25.95,
+    "nombre": "Plato 20 uds = 8 Roll California con cebolla, 4 maki atún, 4 maki salmón, 2 nigiri atún, 2 nigiri salmón",
+    "idCategoria": "bandejas"
+  },
+  "AqtMsKaEIp7hAKmGRBgH": {
+    "disponible": true,
+    "idCategoria": "rolls",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FRollSalmonAguacate.png?alt=media&token=56f8d281-ade6-40e9-84f7-4b2ea97a7116",
+    "alergenos": [
+      "4",
+      "11"
+    ],
+    "precio": 9.95,
+    "descripcion": "Salmón, alga nori, aguacate, arroz, vinagre, azúcar, sésamo blanco y negro",
+    "nombre": "Roll salmón y aguacate con sésamo blanco y negro 8 uds"
+  },
+  "BXtFiTIT524OPRksLBJ5": {
+    "imagen": "",
+    "idCategoria": "arroces",
+    "nombre": "Arroz blanco",
+    "precio": 2.5,
+    "alergenos": [],
+    "descripcion": "Arroz",
+    "disponible": false
+  },
+  "BpceO86oS7pCgYZ78MJ1": {
+    "descripcion": "Salmón, alga nori, queso, aguacate, arroz, vinagre, azúcar, sésamo blanco",
+    "precio": 9.95,
+    "nombre": "Roll salmón y aguacate con queso cubierto de sésamo blanco 8 uds",
+    "imagen": "",
+    "disponible": false,
+    "idCategoria": "rolls",
+    "alergenos": [
+      "4",
+      "11",
+      "7"
+    ]
+  },
+  "Bss9j1bvn9FHrfqk3Qz5": {
+    "descripcion": "Algas, nori, vinagre, aguacate, cangrejo, langostino, salsa picante",
+    "imagen": "",
+    "disponible": false,
+    "precio": 9.5,
+    "nombre": "Roll California picante 8 uds",
+    "idCategoria": "rolls",
+    "alergenos": [
+      "2",
+      "4"
+    ]
+  },
+  "DgLAre0e6LEcHnsv6yRW": {
+    "descripcion": "Atún, salmón, arroz, vinagre, azúcar",
+    "disponible": false,
+    "alergenos": [
+      "4",
+      "6"
+    ],
+    "precio": 22.95,
+    "nombre": "Plato combinado nigiri salmón y anguila, maki salmón y atún 16 uds",
+    "idCategoria": "bandejas",
+    "imagen": ""
+  },
+  "DnRSiJRAO115VbLPGF3B": {
+    "idCategoria": "rolls",
+    "nombre": "Roll salmón con aguacate cubierto de huevas 8 uds",
+    "precio": 9.95,
+    "disponible": false,
+    "imagen": "",
+    "descripcion": "Salmón, alga nori, aguacate, huevas de pescado, arroz, vinagre, azúcar",
+    "alergenos": [
+      "4"
+    ]
+  },
+  "DqYnTZTYCApSevFYOmHh": {
+    "alergenos": [],
+    "disponible": true,
+    "descripcion": "",
+    "nombre": "Zumo",
+    "idCategoria": "bebidas",
+    "precio": 3,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FZumos.png?alt=media&token=ad26e66c-53ba-40aa-b16a-caaeb2aae9b5"
+  },
+  "EH68C5Rt70uF4blMTkNJ": {
+    "alergenos": [
+      "12"
+    ],
+    "disponible": true,
+    "descripcion": "",
+    "nombre": "Vino Peñascal Rosado 75cl",
+    "idCategoria": "vinos",
+    "precio": 12.5,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FVinoRosado.jpg?alt=media&token=26882ab2-af8d-4d2d-be04-dc34c8dace1f"
+  },
+  "EmsGhy5klC5CVxkGDFc4": {
+    "precio": 7.95,
+    "descripcion": "Lechuga, tomate, atún, gambas",
+    "nombre": "Ensalada mixta",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FEnsaladaMixta.png?alt=media&token=5bb03177-1d60-4719-9ebe-809e49e632c9",
+    "disponible": true,
+    "alergenos": [
+      "4",
+      "2"
+    ],
+    "idCategoria": "ensaladas"
+  },
+  "F5rGArQHtMoGbBCa1xvA": {
+    "disponible": false,
+    "idCategoria": "mariscos",
+    "alergenos": [
+      "2"
+    ],
+    "descripcion": "Gambas, cebolla, zanahoria, calabacín",
+    "imagen": "",
+    "nombre": "Guoba con gambas",
+    "precio": 12.5
+  },
+  "FEUWYYyLZTnajXcUZzvE": {
+    "descripcion": "Pollo, soja, harina",
+    "imagen": "",
+    "idCategoria": "pollo",
+    "precio": 7.95,
+    "nombre": "Brochetas de pollo a la parrilla estilo japonés 4 uds",
+    "disponible": false,
+    "alergenos": [
+      "1",
+      "6"
+    ]
+  },
+  "FJvkOdTFHbRfuPoLjqRA": {
+    "descripcion": "Salmón, arroz, vinagre, azúcar",
+    "alergenos": [
+      "4"
+    ],
+    "disponible": true,
+    "idCategoria": "niguiris",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FNigiriSalmonFlambeado.png?alt=media&token=6ca21f72-59f9-4ffa-bbaa-37799f7ae9db",
+    "precio": 5.5,
+    "nombre": "Nigiri salmón flambeado 2 uds"
+  },
+  "FbAGPggNy3lDRisRAKDq": {
+    "descripcion": "Pez mantequilla, aguacate, algas, tobiko, sésamo",
+    "alergenos": [
+      "4",
+      "11"
+    ],
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FTartarPezMantequilla.png?alt=media&token=a185d516-cce3-4d9a-b395-8614c1ee0990",
+    "precio": 15.95,
+    "idCategoria": "tartar",
+    "nombre": "Tartar pez mantequilla",
+    "disponible": true
+  },
+  "Fss3ZOG4ramjDkQGURqN": {
+    "idCategoria": "ternera",
+    "precio": 12.5,
+    "nombre": "Ternera a la plancha",
+    "imagen": "",
+    "alergenos": [],
+    "disponible": false,
+    "descripcion": "Ternera"
+  },
+  "FtEZqYUtv8QvN9Zqrdyk": {
+    "alergenos": [
+      "14"
+    ],
+    "descripcion": "Ternera, salsa de ostras y verduras",
+    "disponible": true,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FTerneraSalsaOstras.jpg?alt=media&token=eab23a5e-ea63-4f08-af9d-96324db0eeda",
+    "precio": 11.95,
+    "nombre": "Ternera con salsa de ostras",
+    "idCategoria": "ternera"
+  },
+  "Fu17visfBGleFzinXAAa": {
+    "precio": 12.95,
+    "nombre": "Roll cheddar salmón 8 uds",
+    "imagen": "",
+    "descripcion": "Alga nori, arroz, salmón, aguacate, queso cheddar, salsa de anguila",
+    "idCategoria": "rolls",
+    "disponible": false,
+    "alergenos": [
+      "4",
+      "7"
+    ]
+  },
+  "FuXgdLVEORQIIMvCNJ9C": {
+    "alergenos": [
+      "1"
+    ],
+    "idCategoria": "dimsum",
+    "disponible": false,
+    "nombre": "Xiaolongbao de cerdo 4 uds",
+    "precio": 5.95,
+    "descripcion": "Harina, carne, verdura",
+    "imagen": ""
+  },
+  "G1wuvWZqRc6A7zUemmMp": {
+    "descripcion": "Harina, soja, carne, verdura",
+    "alergenos": [
+      "1",
+      "6"
+    ],
+    "imagen": "",
+    "disponible": false,
+    "idCategoria": "dimsum",
+    "nombre": "Rollitos vietnamitas de cerdo 6 uds",
+    "precio": 6.75
+  },
+  "GAXlgMPYFeLk2LNfUbjY": {
+    "idCategoria": "bandejas",
+    "descripcion": "Alga nori, arroz, vinagre, aguacate, pollo, atún, salmón, sésamo, tobiko",
+    "alergenos": [
+      "4",
+      "11",
+      "1"
+    ],
+    "nombre": "Plato 20 uds = 8 Roll California pollo, 8 Roll California tobiko, 2 nigiri atún, 2 nigiri salmón",
+    "precio": 27.95,
+    "imagen": "",
+    "disponible": false
+  },
+  "GOGMVa9xCshMDsWx0Wrn": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FMakiPolloFrito.png?alt=media&token=33446ce2-053e-49bd-936d-75a3d2bd0d7c",
+    "descripcion": "Pollo, alga nori, arroz, vinagre, harina",
+    "precio": 5.5,
+    "nombre": "Maki Pollo frito 8 uds",
+    "disponible": false,
+    "idCategoria": "makis",
+    "alergenos": [
+      "1"
+    ]
+  },
+  "GXEZStbxoI09Ve0o4dfd": {
+    "alergenos": [],
+    "descripcion": "Cerdo, maízena, salsa agridulce, vinagre, azúcar",
+    "idCategoria": "cerdo",
+    "nombre": "Carne de cerdo salteado con salsa agridulce",
+    "precio": 11.5,
+    "disponible": true,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FCarneCerdoSalteadoSalsaAgridulce.png?alt=media&token=cb3bb6f6-20d7-464b-8928-7789eddf8047"
+  },
+  "Gvpav3I1K8GUAeOeVgQW": {
+    "idCategoria": "fideosytallarines",
+    "alergenos": [
+      "6",
+      "2",
+      "3"
+    ],
+    "disponible": false,
+    "imagen": "",
+    "nombre": "Fideos de arroz salteados qinghe",
+    "precio": 8.95,
+    "descripcion": "Fideos de arroz, gambas, ternera, brote de soja, huevo"
+  },
+  "HHtCxoOcoyjX7RhljSE8": {
+    "descripcion": "Aguacate, alga nori, arroz, vinagre, azúcar",
+    "disponible": false,
+    "alergenos": [],
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FMakiAguacate.png?alt=media&token=06e2e1b1-bb12-4f84-8daf-300e9f6cd170",
+    "nombre": "Maki aguacate 8 uds",
+    "precio": 4.75,
+    "idCategoria": "makis"
+  },
+  "HOigiJrAHQqTmXreUd4O": {
+    "alergenos": [
+      "1",
+      "5",
+      "7",
+      "11"
+    ],
+    "disponible": false,
+    "idCategoria": "pollo",
+    "nombre": "Pollo empanado japonés con queso",
+    "precio": 12.95,
+    "imagen": "",
+    "descripcion": "Pollo harina, cacahuetes, sésamo"
+  },
+  "Hgbm9ZNDXDUkPLg29htR": {
+    "idCategoria": "cerdo",
+    "alergenos": [],
+    "imagen": "",
+    "disponible": false,
+    "precio": 12,
+    "nombre": "Orejas de cerdo salteadas con verduras mixtas",
+    "descripcion": "Oreja de cerdo y verduras"
+  },
+  "HzKN9efjdaymm7F2nNZT": {
+    "idCategoria": "bandejas",
+    "descripcion": "Atún y anguila, arroz, vinagre, azúcar",
+    "precio": 22.95,
+    "alergenos": [
+      "4"
+    ],
+    "nombre": "Maki de atún y nigiri de atún y anguila 16 uds",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FBandeja328.png?alt=media&token=ba02eadf-c220-47c3-925f-0aa3b6e56420",
+    "disponible": true
+  },
+  "I7RDhomCVyHQT04LfWum": {
+    "descripcion": "",
+    "alergenos": [
+      "7"
+    ],
+    "disponible": true,
+    "nombre": "Café solo o con leche",
+    "idCategoria": "cafeytes",
+    "precio": 2,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FCafes.png?alt=media&token=efd41b85-28d8-421c-89fc-5dc93aa0357a"
+  },
+  "IWnwrRbumBhON4imbB00": {
+    "idCategoria": "bandejas",
+    "imagen": "",
+    "nombre": "Plato 20 uds = 8 Roll California, 4 maki atún, 4 maki salmón, 1 nigiri atún, 1 nigiri salmón, 1 nigiri langostino, 1 nigiri lubina",
+    "precio": 23.95,
+    "alergenos": [
+      "4",
+      "11",
+      "2"
+    ],
+    "disponible": false,
+    "descripcion": "Alga nori, arroz, vinagre, aguacate, atún, salmón, langostinos, lubina, sésamo"
+  },
+  "Ie7b3cnWjAsfnUSv99z3": {
+    "idCategoria": "pollo",
+    "alergenos": [
+      "1"
+    ],
+    "disponible": false,
+    "imagen": "",
+    "nombre": "Pollo al limón",
+    "descripcion": "Harina, pollo, limón, vinagre, azúcar",
+    "precio": 11.5
+  },
+  "JA0NKxlOvltzKTJvzlEm": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FTemakiAnguila.png?alt=media&token=4fbd8ce8-744b-4287-9164-b7730c63a9d6",
+    "alergenos": [
+      "4"
+    ],
+    "disponible": true,
+    "precio": 5.95,
+    "descripcion": "Anguila, alga nori, arroz, vinagre, azúcar",
+    "nombre": "Temaki anguila 1 ud",
+    "idCategoria": "temaki"
+  },
+  "JYmplTOd3X6LlngZoKfo": {
+    "alergenos": [
+      "4"
+    ],
+    "disponible": true,
+    "descripcion": "Atún, alga nori, arroz, vinagre, azúcar",
+    "nombre": "Maki atún 8 uds",
+    "idCategoria": "makis",
+    "precio": 6.95,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FMakiAtun.png?alt=media&token=f93d7b38-a42b-4d4b-b64e-c6247c77e98f"
+  },
+  "JrRipzRBQlwYQKj4DuFO": {
+    "idCategoria": "tataki",
+    "alergenos": [
+      "4",
+      "6"
+    ],
+    "disponible": true,
+    "precio": 19.95,
+    "nombre": "Tataki atún 8 uds",
+    "descripcion": "Atún, salsa de soja",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FTatakiAtun.png?alt=media&token=daae234c-99ea-4231-8ae5-8fad0b65c7a2"
+  },
+  "K84A8J4ayAKkmU1oKZ6w": {
+    "disponible": false,
+    "descripcion": "",
+    "alergenos": [
+      "1",
+      "3",
+      "7"
+    ],
+    "precio": 4.5,
+    "idCategoria": "postres",
+    "nombre": "Tarta 3 chocolates",
+    "imagen": ""
+  },
+  "KB1gvYkwVk8idjt99id9": {
+    "imagen": "",
+    "nombre": "Roll soasado de dragón salmón 8 uds",
+    "precio": 12.5,
+    "idCategoria": "rolls",
+    "disponible": false,
+    "descripcion": "Alga nori, arroz, vinagre, langostinos fritos, aguacate, salmón, salsa japonesa, salsa de anguila",
+    "alergenos": [
+      "1",
+      "2",
+      "4"
+    ]
+  },
+  "KCHleHeHiLSECFPcZ9ec": {
+    "descripcion": "Cerdo, pimientos rojos y verdes, hongos y zanahoria",
+    "disponible": false,
+    "precio": 11,
+    "alergenos": [],
+    "nombre": "Tiritas de carne de cerdo salteadas en salsa de ajo picante",
+    "imagen": "",
+    "idCategoria": "cerdo"
+  },
+  "Ky4hmmUSNVjHriUIxabZ": {
+    "alergenos": [
+      "4",
+      "3",
+      "1"
+    ],
+    "descripcion": "Alga nori, arroz, vinagre, salmón, aguacate, harina, salsa de anguila, salsa mayonesa",
+    "disponible": false,
+    "precio": 12.95,
+    "nombre": "Roll salmón y aguacate frito 8 uds",
+    "imagen": "",
+    "idCategoria": "rolls"
+  },
+  "LlQmBv7k1XzgcUvwwcJY": {
+    "idCategoria": "sopas",
+    "disponible": true,
+    "nombre": "Sopa de udon",
+    "alergenos": [
+      "1",
+      "2",
+      "3"
+    ],
+    "precio": 9.95,
+    "descripcion": "Fideos, huevo, verdura, gambas y setas",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FSopaUdon.png?alt=media&token=e642f263-c145-49f4-bd48-ec6502175cbe"
+  },
+  "Lxh9dHgWB7xFn3LU2lQR": {
+    "disponible": true,
+    "descripcion": "Azúcar, fresa, soja, aceite de palma, almidón, colorante",
+    "idCategoria": "postres",
+    "alergenos": [
+      "8",
+      "6"
+    ],
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FMochis.png?alt=media&token=84b55c5f-c821-4c46-9921-1e6ecfdb1132",
+    "nombre": "Mochi Fresa / Matcha / Caramelo Almendra / Chocolate / Cocopiña",
+    "precio": 4
+  },
+  "MAlnjTKdbq6YgksxKb3W": {
+    "idCategoria": "makis",
+    "alergenos": [
+      "4"
+    ],
+    "disponible": true,
+    "precio": 5.75,
+    "nombre": "Maki pez mantequilla 8 uds",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FMakiPezMantequilla.png?alt=media&token=a7ec4cd6-f180-4b46-9149-1600039e705f",
+    "descripcion": "Pez mantequilla, alga nori, arroz, vinagre, azúcar"
+  },
+  "MIZKA525iDQpTg7yrNQG": {
+    "descripcion": "Pollo frito con sésamo blanco y negro, alga nori, arroz, vinagre, azúcar",
+    "disponible": false,
+    "alergenos": [
+      "1",
+      "11"
+    ],
+    "idCategoria": "rolls",
+    "nombre": "Roll nuggets de pollo frito con sésamo blanco y negro 8 uds",
+    "precio": 9.95,
+    "imagen": ""
+  },
+  "MVoNlH2pVYiB6KOUDQ5W": {
+    "nombre": "Ensalada de pepino con medusas",
+    "disponible": true,
+    "idCategoria": "ensaladas",
+    "precio": 11.5,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FEnsaladaPepinoMedusas.png?alt=media&token=b6fd5ca8-1a95-4295-bdac-58fbb7041db2",
+    "alergenos": [
+      "11",
+      "6",
+      "12"
+    ],
+    "descripcion": "Medusas, pepino, salsa de sesamo, salsa de soja, vinagre"
+  },
+  "MW6Gy2LouYZzGWMkmCve": {
+    "descripcion": "Lubina, arroz, vinagre, azúcar",
+    "nombre": "Nigiri lubina 2 uds",
+    "precio": 5.35,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FNigiriLubina.png?alt=media&token=e9259290-f643-4d07-bac2-829a22c450f7",
+    "disponible": false,
+    "alergenos": [
+      "4"
+    ],
+    "idCategoria": "niguiris"
+  },
+  "Ms1nZ8oUd0X7ml40QDkR": {
+    "descripcion": "Arroz, jamón york, zanaoria, guisante, maíz, huevo",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FArrozFritoTradicional.png?alt=media&token=8435b914-6bb0-4189-86ef-6f36b6463d26",
+    "alergenos": [
+      "3"
+    ],
+    "idCategoria": "arroces",
+    "precio": 6.5,
+    "nombre": "Arroz frito tradicional",
+    "disponible": false
+  },
+  "NIy1SG868vGmBVbI3pye": {
+    "descripcion": "",
+    "disponible": false,
+    "alergenos": [],
+    "idCategoria": "bebidas",
+    "imagen": "",
+    "precio": 3.3,
+    "nombre": "Cerveza tercio"
+  },
+  "NjUW3p6gqRyDh28bg5Jn": {
+    "disponible": false,
+    "nombre": "Tallarines fritos con mariscos",
+    "idCategoria": "fideosytallarines",
+    "precio": 8.95,
+    "imagen": "",
+    "alergenos": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "descripcion": "Tallarines, gambas, verdura, cangrejo, huevo"
+  },
+  "OBQBJaxuLOUQKU6pZbcI": {
+    "imagen": "",
+    "disponible": false,
+    "nombre": "Pato con setas y bambú",
+    "idCategoria": "pato",
+    "precio": 14.95,
+    "alergenos": [
+      "6",
+      "14"
+    ],
+    "descripcion": "Setas, bambú, pato, salsa soja, salsa ostra"
+  },
+  "ORbtwphv2Tx7fbxeCDU8": {
+    "disponible": false,
+    "descripcion": "Alga nori, arroz, vinagre, salmón, aguacate",
+    "imagen": "",
+    "alergenos": [
+      "4"
+    ],
+    "precio": 25.5,
+    "nombre": "Plato 20 uds = 8 Roll salmón, 8 Maki salmón, 2 Nigiri salmón y 2 Sashimi salmón",
+    "idCategoria": "bandejas"
+  },
+  "P82O0lkJ0ATazruJ5eLY": {
+    "precio": 10.95,
+    "nombre": "Pollo king pao",
+    "idCategoria": "pollo",
+    "imagen": "",
+    "alergenos": [
+      "5"
+    ],
+    "descripcion": "Pollo, verduras y chile, cacahuetes",
+    "disponible": false
+  },
+  "PR9YgTlZnD9AePFgXjxf": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FTemakiAguacate.png?alt=media&token=717b559c-69a7-4f2a-a2ab-49ece380bb8a",
+    "idCategoria": "temaki",
+    "disponible": true,
+    "precio": 4.75,
+    "nombre": "Temaki aguacate 1 ud",
+    "descripcion": "Aguacate, alga nori, arroz",
+    "alergenos": []
+  },
+  "Q5OcBdQ6rgX4kr2FO8Wb": {
+    "idCategoria": "bandejas",
+    "alergenos": [
+      "4"
+    ],
+    "disponible": false,
+    "imagen": "",
+    "nombre": "Plato 20 uds = 8 Roll atún, 8 Maki atún, 2 Nigiri atún y 2 Sashimi atún",
+    "precio": 26.95,
+    "descripcion": "Alga nori, arroz, vinagre, atún, aguacate"
+  },
+  "QAFtZCQYx9fxTVig1Ts9": {
+    "alergenos": [
+      "2"
+    ],
+    "disponible": false,
+    "idCategoria": "verduras",
+    "imagen": "",
+    "descripcion": "Gambas, arroz, pollo, ternera, calabacín, zanahoria, cebolla",
+    "precio": 11.5,
+    "nombre": "Guoba tres delicias"
+  },
+  "QEu8yM5j2NPxlqNJZsmK": {
+    "idCategoria": "gunkan",
+    "alergenos": [
+      "4",
+      "7"
+    ],
+    "disponible": true,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FGunkanSalmonFlambeado.png?alt=media&token=c44d4a36-cce5-43f5-b79c-a7f38bff307c",
+    "precio": 6.35,
+    "nombre": "Gunkan de salmón flambeado 2 uds",
+    "descripcion": "Arroz, vinagre, salmón, queso, salsa de anguila"
+  },
+  "QRNLY99eXXsk89mEj05C": {
+    "nombre": "Ensalada de pulpo",
+    "precio": 8.5,
+    "idCategoria": "ensaladas",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FEnsaladaPulpo.png?alt=media&token=8e7aa12f-b7f0-4d5f-a1fe-d24cc5667f82",
+    "descripcion": "Pulpo, salsa de sésamo, lechuga",
+    "disponible": true,
+    "alergenos": [
+      "14",
+      "11"
+    ]
+  },
+  "QhHRBolUBaE2XTSkpraL": {
+    "descripcion": "Salmón, alga nori, arroz, vinagre, azúcar",
+    "disponible": true,
+    "alergenos": [
+      "4"
+    ],
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FTemakiSalmon.png?alt=media&token=2d29d8c2-c45b-4ff0-ba4e-8d45dace7696",
+    "nombre": "Temaki salmón 1 ud",
+    "precio": 5.75,
+    "idCategoria": "temaki"
+  },
+  "QpOY5MFm39w8H0H8z6AF": {
+    "idCategoria": "mariscos",
+    "disponible": false,
+    "imagen": "",
+    "precio": 14.5,
+    "nombre": "Calamar picante",
+    "descripcion": "Calamar y chile",
+    "alergenos": [
+      "14"
+    ]
+  },
+  "QpTllTpe128AztUg7WfP": {
+    "alergenos": [
+      "7"
+    ],
+    "idCategoria": "rolls",
+    "disponible": false,
+    "imagen": "",
+    "descripcion": "Alga nori, arroz, vinagre, aguacate, queso, pepino",
+    "nombre": "Roll Japan aguacate",
+    "precio": 9.5
+  },
+  "RGdzRE9McbxoBs09wNjN": {
+    "alergenos": [
+      "6"
+    ],
+    "idCategoria": "verduras",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FTofuSalsaPicante.png?alt=media&token=37df87ad-8cc7-4826-a141-7998e8c1139c",
+    "descripcion": "Tofu, cebollito, carne de cerdo, salsa picante",
+    "precio": 8.2,
+    "disponible": true,
+    "nombre": "Tofu en salsa picante"
+  },
+  "RN3QwRql7snVF1A5Frh6": {
+    "descripcion": "Harina, soja, pollo, verdura",
+    "alergenos": [
+      "1",
+      "6"
+    ],
+    "idCategoria": "dimsum",
+    "precio": 6.75,
+    "nombre": "Rollitos vietnamitas de pollo 6 uds",
+    "imagen": "",
+    "disponible": false
+  },
+  "RUCfjiZc2X6qYZw20LVa": {
+    "idCategoria": "temaki",
+    "alergenos": [
+      "2"
+    ],
+    "precio": 5.75,
+    "descripcion": "Langostinos, alga nori, arroz",
+    "nombre": "Temaki langostinos 1 ud",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FTemakiLangostino.png?alt=media&token=55345a3c-227a-47c4-8b31-c8e4344c0d2d",
+    "disponible": true
+  },
+  "RyJbqSPBkqYM8dy3P2PM": {
+    "precio": 5.75,
+    "descripcion": "Salmón, alga nori, aguacate, arroz, vinagre, azúcar",
+    "nombre": "Maki aguacate con salmón 8 uds",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FMakiAguacateSalmon.png?alt=media&token=b2c8361d-db7d-4761-bb7c-31b1ba21fffa",
+    "alergenos": [
+      "4"
+    ],
+    "disponible": true,
+    "idCategoria": "makis"
+  },
+  "S01LcP7fVUCv4jbynejP": {
+    "alergenos": [
+      "4",
+      "3"
+    ],
+    "descripcion": "Alga nori, arroz, vinagre, salmón, aguacate, salsa mayonesa, salsa de anguila",
+    "disponible": false,
+    "nombre": "Roll soasado salmón 8 uds",
+    "idCategoria": "rolls",
+    "precio": 12.95,
+    "imagen": ""
+  },
+  "S07Yw8Z5yiIbTgNKNOC5": {
+    "nombre": "Macedonia de Frutas",
+    "precio": 2.95,
+    "imagen": "",
+    "idCategoria": "postres",
+    "disponible": false,
+    "descripcion": "",
+    "alergenos": []
+  },
+  "SRcY6DqezTua6uWbe8zW": {
+    "idCategoria": "poke",
+    "alergenos": [
+      "4",
+      "11"
+    ],
+    "disponible": true,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FPokeAtun.png?alt=media&token=feb79016-6254-44ef-9962-b760a203836e",
+    "descripcion": "Arroz, vinagre, aguacate, cebolla frita, maíz, algas, tomate cherry, atún, salsa de anguila, sésamo",
+    "precio": 14.95,
+    "nombre": "Poke atún"
+  },
+  "TJilLvUHkB0HIWstrtVx": {
+    "alergenos": [
+      "4"
+    ],
+    "disponible": false,
+    "idCategoria": "bandejas",
+    "imagen": "",
+    "nombre": "Plato combinado atún y salmón 16 uds",
+    "precio": 22.95,
+    "descripcion": "Atún, arroz, vinagre, azúcar, salmón"
+  },
+  "TdrbRhdimIJhW2XpjjQy": {
+    "disponible": true,
+    "idCategoria": "makis",
+    "alergenos": [
+      "4",
+      "7"
+    ],
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FMakiSalmonQuesoCrema.png?alt=media&token=f3da85e6-7835-4fb6-8a01-8908ad81dce5",
+    "nombre": "Maki salmón queso crema 8 uds",
+    "precio": 5.95,
+    "descripcion": "Salmón, alga nori, queso cremoso, arroz, vinagre, azúcar"
+  },
+  "TpK1VIhZCPOyQxIira3m": {
+    "idCategoria": "pollo",
+    "disponible": false,
+    "descripcion": "Pollo, soja, almidón",
+    "alergenos": [
+      "6"
+    ],
+    "imagen": "",
+    "precio": 11.95,
+    "nombre": "Tiras de pollo teriyaki"
+  },
+  "UbuSAhCdg740KZVLh415": {
+    "idCategoria": "licores",
+    "disponible": true,
+    "descripcion": "Menta, lima, ron, azúcar, agua con gas",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FMojito.jpg?alt=media&token=fc50f83a-84e1-46e7-881f-c30a847cd75c",
+    "alergenos": [],
+    "nombre": "Mojito",
+    "precio": 7.5
+  },
+  "UqIRhVx5DqmdZMhiYeDz": {
+    "descripcion": "Harina de trigo, huevo, verdura, setas, gambas, cebollino, cangrejo",
+    "precio": 9.5,
+    "disponible": false,
+    "idCategoria": "sopas",
+    "nombre": "Ramen de Tokio",
+    "imagen": "",
+    "alergenos": [
+      "1",
+      "2",
+      "3"
+    ]
+  },
+  "VDiBi2zrit5HdVrGUNlh": {
+    "descripcion": "",
+    "disponible": false,
+    "alergenos": [],
+    "imagen": "",
+    "nombre": "Agua Solán 1/2L",
+    "precio": 2.2,
+    "idCategoria": "bebidas"
+  },
+  "Vj5qY5qnv7w45uc1UZUb": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FNigiriSalmon.png?alt=media&token=f56767c7-155c-415f-ba17-b9f54b3e464b",
+    "precio": 4.85,
+    "alergenos": [
+      "4"
+    ],
+    "descripcion": "Salmón, arroz, vinagre, azúcar",
+    "nombre": "Nigiri salmón 2 uds",
+    "disponible": true,
+    "idCategoria": "niguiris"
+  },
+  "Vr0tyD2xzV5pqsajXkuE": {
+    "idCategoria": "postres",
+    "alergenos": [
+      "7"
+    ],
+    "nombre": "Trufa japonesa con nata",
+    "precio": 4.5,
+    "disponible": true,
+    "descripcion": "",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FTrufaJaponesaNata.png?alt=media&token=1e98b3c2-75e1-49d9-9c0b-57066cc71389"
+  },
+  "Wkk36AQC2hODTr9I6Ao0": {
+    "disponible": true,
+    "idCategoria": "fideosytallarines",
+    "alergenos": [
+      "3"
+    ],
+    "precio": 8.5,
+    "nombre": "Ternera chow fun",
+    "descripcion": "Pasta de arroz, ternera, huevo y verduras",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FTerneraChowFun.png?alt=media&token=7bc7f16f-5fcd-4b33-8658-5267c29ec722"
+  },
+  "X7nRsBtArOeoN58zTAV1": {
+    "idCategoria": "rolls",
+    "alergenos": [
+      "1",
+      "2",
+      "4"
+    ],
+    "nombre": "Roll soasado dragón pez mantequilla 8 uds",
+    "precio": 12.95,
+    "descripcion": "Alga nori, arroz, vinagre, pez mantequilla, aguacate, langostino frito, salsa de anguila",
+    "disponible": false,
+    "imagen": ""
+  },
+  "X8BrnPpaXUDbux670Nyk": {
+    "precio": 28.95,
+    "nombre": "Plato 16 uds = 8 Roll soasado dragón, 4 Gunkan salmón soasado flambeado, 2 nigiri salmón soasado flambeado, 2 sashimi salmón soasado",
+    "imagen": "",
+    "descripcion": "Alga nori, arroz, vinagre, salmón, aguacate, salsa de anguila",
+    "disponible": false,
+    "idCategoria": "bandejas",
+    "alergenos": [
+      "4"
+    ]
+  },
+  "XwHD2Chabb7LhEn4JlrF": {
+    "nombre": "Albondigas de gambas a la cantonesa 4 uds",
+    "precio": 7.5,
+    "idCategoria": "dimsum",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FAlbondigasGambasCantonesa.png?alt=media&token=d65a8b57-0172-4d1f-9a9d-3c8ab97bea94",
+    "descripcion": "Gambas crevette, poisson, huile de soja, mie de pain, farine tapioca",
+    "disponible": true,
+    "alergenos": [
+      "2",
+      "4",
+      "6",
+      "1"
+    ]
+  },
+  "YjvupAzDEaO6hMju0jw7": {
+    "nombre": "Tartar atún",
+    "precio": 17.95,
+    "idCategoria": "tartar",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FTartarAtun.png?alt=media&token=e2b7db9f-5e75-45b3-b9c1-721c5263f832",
+    "disponible": true,
+    "alergenos": [
+      "4",
+      "11"
+    ],
+    "descripcion": "Atún, aguacate, algas, tobiko, sésamo"
+  },
+  "ZA7Lau9eEJRqtCDz4V9J": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FTatakiSalmon.png?alt=media&token=05a475d7-8fa8-45f6-821a-81afb27180c1",
+    "idCategoria": "tataki",
+    "precio": 15.95,
+    "nombre": "Tataki salmón 8 uds",
+    "alergenos": [
+      "4",
+      "6"
+    ],
+    "disponible": true,
+    "descripcion": "Salmón, salsa de soja"
+  },
+  "ZKdOVQNivj7tA0GSMoXW": {
+    "disponible": true,
+    "descripcion": "Cerdo, berenjena, soja, vinagre",
+    "nombre": "Berenjena con salsa yuxiang",
+    "idCategoria": "verduras",
+    "alergenos": [
+      "6"
+    ],
+    "precio": 9.5,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FBerenjenaSalsaYuxiang.png?alt=media&token=ee571f3b-c0e9-4987-a99a-c5c847890a02"
+  },
+  "Zpr13JLJ4uYwSbgiHDtJ": {
+    "descripcion": "Atún, alga nori, arroz, vinagre, azúcar",
+    "precio": 19.95,
+    "disponible": true,
+    "nombre": "Sashimi atún 8 uds",
+    "alergenos": [
+      "4"
+    ],
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FSashimiAtun.png?alt=media&token=5da69300-1f36-4271-89ac-630f1d27f021",
+    "idCategoria": "sashimi"
+  },
+  "aVIoe2PvqLvtXkmsKJ2d": {
+    "alergenos": [
+      "4",
+      "11"
+    ],
+    "idCategoria": "arroces",
+    "nombre": "Arroz con anguila",
+    "precio": 10.5,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FArrozAnguila.png?alt=media&token=aa2474f5-425c-4e6b-9a81-9e166cecdd4a",
+    "descripcion": "Arroz, vinagre, anguila, sésamo",
+    "disponible": false
+  },
+  "ab49LroHaRKPmlCcO5m6": {
+    "descripcion": "Salsa de soja, pato, pepino, cebollito, harina",
+    "nombre": "Pato laqueado de pekín medio",
+    "precio": 21.95,
+    "disponible": true,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FPatoLaqueadoPekinMedio.png?alt=media&token=90968b5e-97c9-4c50-981e-0bed1eeab2a9",
+    "idCategoria": "pato",
+    "alergenos": [
+      "1",
+      "6"
+    ]
+  },
+  "aeinfRJelNCAa36koaUR": {
+    "disponible": false,
+    "idCategoria": "vinos",
+    "imagen": "",
+    "nombre": "Vino tinto Rivera Protos 75cl",
+    "descripcion": "",
+    "precio": 16.95,
+    "alergenos": [
+      "12"
+    ]
+  },
+  "b28eTpDEHWMhFUhOJ0Y8": {
+    "idCategoria": "cerdo",
+    "precio": 10.5,
+    "alergenos": [
+      "1"
+    ],
+    "nombre": "Cerdo agridulce",
+    "imagen": "",
+    "disponible": false,
+    "descripcion": "Cerdo, vinagre, harina, azúcar"
+  },
+  "b6kkrJEJl0qSRWbShJnS": {
+    "precio": 5.7,
+    "nombre": "Gunkan tobiko 2 uds",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FGunkanTobiko.png?alt=media&token=4ef94e11-db66-4e71-a2c1-b36087e0b6ed",
+    "idCategoria": "gunkan",
+    "alergenos": [
+      "4"
+    ],
+    "disponible": true,
+    "descripcion": "Alga nori, arroz, tobiko, vinagre"
+  },
+  "bDR1sEbLOeZV2Ys0cpDC": {
+    "alergenos": [
+      "1",
+      "2",
+      "6"
+    ],
+    "disponible": true,
+    "descripcion": "Gambas, wasabi, harina, tofu",
+    "idCategoria": "mariscos",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FAlbondigaGambasWasabi.png?alt=media&token=cdc455df-b152-4620-930e-7f2641ef1480",
+    "nombre": "Albondigas de gambas al wasabi",
+    "precio": 14
+  },
+  "cBgYWTqwEuQFBC51IIC9": {
+    "imagen": "",
+    "descripcion": "",
+    "nombre": "Plátano flambeado",
+    "precio": 4.5,
+    "alergenos": [],
+    "idCategoria": "postres",
+    "disponible": false
+  },
+  "cCMyAHsAqmd0XcJ4aQKl": {
+    "idCategoria": "cerdo",
+    "disponible": true,
+    "alergenos": [
+      "6",
+      "11"
+    ],
+    "nombre": "Costillas de cerdo en salsa agridulce",
+    "precio": 12,
+    "descripcion": "Sésamo, salsa de soja, vinagre, azúcar, vino",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FCostillasCerdoSalsaAgridulce.png?alt=media&token=e432fc18-3869-4e67-9ac6-4569c710228c"
+  },
+  "cVkFh1sjMEHgR9BuDrjt": {
+    "descripcion": "Alga nori, arroz, vinagre, langostinos, cangrejo, aguacate, queso cheddar, salsa de anguila",
+    "alergenos": [
+      "2",
+      "7"
+    ],
+    "precio": 10.95,
+    "disponible": false,
+    "nombre": "Roll cheddar California 8 uds",
+    "imagen": "",
+    "idCategoria": "rolls"
+  },
+  "cVoFXd4z6Y1mqLdA9Qv1": {
+    "imagen": "",
+    "nombre": "Plato 18 uds = 4 Roll tobiko, 4 Roll California, 4 Maki salmón, 2 Nigiri salmón, 1 Nigiri pez mantequilla, 1 Nigiri atún, 1 Nigiri langostinos, 1 Nigiri anguila",
+    "precio": 24.95,
+    "descripcion": "Alga nori, arroz, vinagre, tobiko, salmón, atún, pez mantequilla, langostinos, anguila, aguacate",
+    "disponible": false,
+    "idCategoria": "bandejas",
+    "alergenos": [
+      "2",
+      "4"
+    ]
+  },
+  "clDmfkKtVTSCbpuK6jrq": {
+    "descripcion": "Salmón, arroz, vinagre, azúcar",
+    "disponible": true,
+    "alergenos": [
+      "4"
+    ],
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FBandeja326.png?alt=media&token=ca0b6fd8-5913-49bd-85fd-3a089a3cf008",
+    "idCategoria": "bandejas",
+    "nombre": "Nigiri de salmón, maki de salmón 16 uds",
+    "precio": 20.95
+  },
+  "clXbSfV6rv7JwBNg28lE": {
+    "idCategoria": "ternera",
+    "disponible": false,
+    "alergenos": [],
+    "imagen": "",
+    "descripcion": "Ternera con sabor a comino",
+    "nombre": "Ternera con sabor a comino",
+    "precio": 12.5
+  },
+  "cnGS6OoZGvSp8aaqLNmq": {
+    "disponible": false,
+    "descripcion": "Palito de cangrejo, langostino, aguacate, huevas de pescado, alga nori, arroz, vinagre, azúcar",
+    "nombre": "Roll cangrejo y langostino con aguacate cubierto de huevas 8 uds",
+    "alergenos": [
+      "2",
+      "4"
+    ],
+    "precio": 9.95,
+    "imagen": "",
+    "idCategoria": "rolls"
+  },
+  "cwC5MdJUSVHV2pQ7ZFcH": {
+    "precio": 2,
+    "nombre": "Infusiones",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FInfusion.png?alt=media&token=0e302c02-e807-4c6b-8ab4-19c87d54117d",
+    "descripcion": "",
+    "alergenos": [],
+    "idCategoria": "cafeytes",
+    "disponible": true
+  },
+  "da7q6DzmGjzVBR1Gf2ga": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FEnsaladaQuesoCabra.png?alt=media&token=05e4e284-e984-466d-8db5-4fd1aa0e62ff",
+    "alergenos": [
+      "7"
+    ],
+    "idCategoria": "ensaladas",
+    "precio": 8.5,
+    "nombre": "Ensalada de queso de cabra",
+    "descripcion": "Ensalada, tomate cherry, zanahoria, queso de cabra",
+    "disponible": true
+  },
+  "dqirhiLDPn0EEjQ7R9YW": {
+    "alergenos": [
+      "6",
+      "4"
+    ],
+    "idCategoria": "niguiris",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FNigiriAnguila.png?alt=media&token=85f95d0a-e7e6-45d6-bc21-092044955f0b",
+    "descripcion": "Anguila con salsa de soja, arroz, vinagre, azúcar",
+    "disponible": true,
+    "nombre": "Nigiri anguila 2 uds",
+    "precio": 5.5
+  },
+  "e4gLrr9ExtEg9XUfWriC": {
+    "precio": 4.55,
+    "nombre": "Nigiri langostinos 2 uds",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FNigiriLangostino.png?alt=media&token=3c615a3d-9b1c-489e-b8b1-2a24b505aa39",
+    "idCategoria": "niguiris",
+    "alergenos": [
+      "2"
+    ],
+    "descripcion": "Langostinos, arroz, vinagre, azúcar",
+    "disponible": false
+  },
+  "e6yTp5Uyo9yrQmlUKEg0": {
+    "disponible": true,
+    "descripcion": "Carne de pollo, mantequilla de cerdo, levadura, almidón, azúcar",
+    "alergenos": [
+      "1"
+    ],
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FXiaolongbaoShanghai.png?alt=media&token=52c35ab7-0ce6-4f04-8359-5e29697b3207",
+    "idCategoria": "dimsum",
+    "nombre": "Xiaolongbao de shanghai 4 uds",
+    "precio": 6.5
+  },
+  "eIeqLA3AJipPqUbtcz1B": {
+    "alergenos": [
+      "7"
+    ],
+    "idCategoria": "cafeytes",
+    "nombre": "Café bombom",
+    "descripcion": "",
+    "precio": 2.5,
+    "disponible": true,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FCafeBombom.png?alt=media&token=e216e73e-07af-44fd-90f9-9521f31ea467"
+  },
+  "eTaE8aSanSTzTwpmwYR3": {
+    "idCategoria": "bandejas",
+    "alergenos": [
+      "4",
+      "2"
+    ],
+    "imagen": "",
+    "nombre": "Plato 16 uds = 4 maki atún, 4 maki salmón, 2 nigiri atún, 2 nigiri salmón, 2 nigiri pez mantequilla, 2 nigiri langostino",
+    "precio": 20.95,
+    "disponible": false,
+    "descripcion": "Alga nori, arroz, vinagre, salmón, atún, pez mantequilla, langostino"
+  },
+  "eUs4HQSpc9aDe7gE4a0a": {
+    "descripcion": "Gambas, ajo, pimiento rojo y verde, cebolla picante",
+    "precio": 15,
+    "disponible": true,
+    "nombre": "Langostinos al ajillo",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FLangostinoAjillo.png?alt=media&token=f44ff48e-7cd3-4ef5-8bef-f04765708aba",
+    "idCategoria": "mariscos",
+    "alergenos": [
+      "2"
+    ]
+  },
+  "eY4hywnMCy6jr2mOQT1S": {
+    "nombre": "Sashimi salmón 8 uds",
+    "idCategoria": "sashimi",
+    "precio": 15.95,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FSashimiSalmon.png?alt=media&token=34d6f17c-e7f0-4dc0-b49f-b6e92c7950be",
+    "alergenos": [
+      "4"
+    ],
+    "descripcion": "Salmón, alga nori, arroz, vinagre, azúcar",
+    "disponible": true
+  },
+  "fEhHZXji8Q3dRdAKYx8J": {
+    "idCategoria": "makis",
+    "alergenos": [
+      "1",
+      "2",
+      "4"
+    ],
+    "nombre": "Futomaki 12 uds",
+    "precio": 14.95,
+    "descripcion": "Salmón, pez mantequilla, atún, langostino, cangrejo, pepino, harina",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FFutomaki.png?alt=media&token=01689704-2fda-4c34-baa9-7949c5a78c01",
+    "disponible": false
+  },
+  "fFz6CEyqDbJ2ZxmS7XLg": {
+    "disponible": true,
+    "descripcion": "Salmón, atún, pez mantequilla",
+    "precio": 23.95,
+    "idCategoria": "sashimi",
+    "alergenos": [
+      "4"
+    ],
+    "nombre": "Sashimi salmón, atún y pez mantequilla 12 uds",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FSashimiSalmonAtunPezMantequilla.png?alt=media&token=713ef942-5ce7-4d34-9bbb-471c4e01933a"
+  },
+  "fKcWZabYSrPRT0BfRjoE": {
+    "alergenos": [
+      "1"
+    ],
+    "disponible": false,
+    "idCategoria": "postres",
+    "imagen": "",
+    "precio": 3.5,
+    "descripcion": "",
+    "nombre": "Plátano Frito (caramelo o miel)"
+  },
+  "fPTsOseIrIEKHgCBWMYa": {
+    "precio": 4,
+    "nombre": "Helado Haagen-Dazs",
+    "alergenos": [
+      "7"
+    ],
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FHeladoHaagenDazs.png?alt=media&token=4a239f2f-b0f2-4b9c-9556-ee354c686836",
+    "disponible": true,
+    "descripcion": "",
+    "idCategoria": "postres"
+  },
+  "g9awXt8UkO8FM85QgLy1": {
+    "alergenos": [
+      "1",
+      "2"
+    ],
+    "disponible": false,
+    "imagen": "",
+    "precio": 13.95,
+    "nombre": "Langostinos fritos",
+    "descripcion": "Langostinos, harina, almidón, aceite de palma, azúcar, sal, levadura",
+    "idCategoria": "mariscos"
+  },
+  "h115SLwYGohRoatBKhaA": {
+    "idCategoria": "bandejas",
+    "alergenos": [
+      "4",
+      "2"
+    ],
+    "nombre": "Plato 16 uds = 8 Roll Japan Arcoíris, 2 Nigiri salmón, 2 Nigiri atún, 2 Nigiri pez mantequilla, 2 Nigiri langostino",
+    "precio": 23.95,
+    "imagen": "",
+    "descripcion": "Alga nori, arroz, vinagre, salmón, atún, pez mantequilla, langostinos, aguacate",
+    "disponible": false
+  },
+  "hHdeC706ZxizaWffe2Mm": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FPokePezMantequilla.png?alt=media&token=c96a40f2-f214-420d-9b8e-6f708b68fc59",
+    "descripcion": "Arroz, vinagre, aguacate, cebolla frita, maíz, algas, tomate cherry, pez mantequilla, sésamo",
+    "precio": 14.95,
+    "nombre": "Poke pez mantequilla",
+    "alergenos": [
+      "4",
+      "11"
+    ],
+    "idCategoria": "poke",
+    "disponible": true
+  },
+  "hI9CW5rrFDk1OOAe531W": {
+    "precio": 9.95,
+    "nombre": "Roll salmón y aguacate 8 uds",
+    "imagen": "",
+    "descripcion": "Salmón, alga nori, aguacate, arroz, vinagre, azúcar",
+    "disponible": false,
+    "idCategoria": "rolls",
+    "alergenos": [
+      "4"
+    ]
+  },
+  "hOuGmompNHidK0g1nTlZ": {
+    "precio": 3.5,
+    "idCategoria": "cafeytes",
+    "nombre": "Té chino",
+    "disponible": true,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FTeChino.png?alt=media&token=371c5d93-8425-4d98-8f03-a0d68343d62a",
+    "descripcion": "",
+    "alergenos": []
+  },
+  "ifUJasGpSZ9IntlCZXzu": {
+    "idCategoria": "ternera",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FTerneraTeriyaki.png?alt=media&token=08c5e4f2-a526-478b-9408-ce77d365ab9e",
+    "nombre": "Ternera teriyaki",
+    "alergenos": [
+      "6"
+    ],
+    "precio": 12.5,
+    "disponible": true,
+    "descripcion": "Ternera, salsa soja, almidón"
+  },
+  "ijud5VGlxPiX1mPihxfV": {
+    "imagen": "",
+    "precio": 6.5,
+    "nombre": "Gyozas fritas estilo kioto 6 uds",
+    "alergenos": [
+      "9",
+      "1"
+    ],
+    "descripcion": "Harina, carne, verdura, apio",
+    "disponible": false,
+    "idCategoria": "dimsum"
+  },
+  "ipMCH3ff8aOtGgxXIkvU": {
+    "idCategoria": "sopas",
+    "alergenos": [
+      "3"
+    ],
+    "disponible": true,
+    "descripcion": "Huevo, pollo, pimiento rojo, pimiento verde",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FSopaAgripicante.png?alt=media&token=f5274404-1c46-43d9-990a-b5fa6cc7e80b",
+    "nombre": "Sopa agripicante",
+    "precio": 4.95
+  },
+  "j6JrE5p45tN9T9dFpC0i": {
+    "descripcion": "Arroz, vinagre, aguacate, cebolla frita, maíz, algas, tomate cherry, pollo, harina, salsa de anguila, sésamo",
+    "alergenos": [
+      "1",
+      "11"
+    ],
+    "disponible": true,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FPokePollo.png?alt=media&token=301f72b7-3386-4e7c-a7f5-de0462ff0364",
+    "precio": 13.95,
+    "nombre": "Poke pollo",
+    "idCategoria": "poke"
+  },
+  "jEMvJv47dzmGaUnt9VYU": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FBandeja327.png?alt=media&token=9b897406-76ff-4967-ae0c-59f44f5283bb",
+    "precio": 24.95,
+    "nombre": "Nigiri de atún y maki de atún 16 uds",
+    "idCategoria": "bandejas",
+    "descripcion": "Atún, arroz, vinagre, azúcar",
+    "disponible": true,
+    "alergenos": [
+      "4"
+    ]
+  },
+  "jZ1JUfI9AxAYQXoVDOW9": {
+    "disponible": false,
+    "idCategoria": "vinos",
+    "imagen": "",
+    "nombre": "Cune Blanco Rueda 75cl",
+    "precio": 13.95,
+    "alergenos": [
+      "12"
+    ],
+    "descripcion": ""
+  },
+  "jtus0Yp6FKmCYSBwWCVY": {
+    "precio": 14.95,
+    "alergenos": [
+      "4",
+      "11"
+    ],
+    "nombre": "Tartar salmón",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FTartarSalmonTrufa.png?alt=media&token=9ba5c631-bf0d-4a22-ac41-14cf8b211e61",
+    "idCategoria": "tartar",
+    "descripcion": "Salmón, aguacate, sésamo, algas, tobiko",
+    "disponible": true
+  },
+  "k5HCSZAqUnIgwbhmogc9": {
+    "descripcion": "Pollo, gambas, ternera, verduras, salsa de soja, huevo",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FArrozFritoQinghe.png?alt=media&token=4d94a701-b889-408d-950f-54c6f01e26a9",
+    "nombre": "Arroz frito qinghe",
+    "precio": 7.95,
+    "alergenos": [
+      "6",
+      "3",
+      "2"
+    ],
+    "disponible": true,
+    "idCategoria": "arroces"
+  },
+  "k6kV7Erz09HOv7jZphOF": {
+    "descripcion": "",
+    "precio": 16.95,
+    "disponible": true,
+    "nombre": "Albariño 75cl",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FAlbariño.jpg?alt=media&token=40cc4b48-f42d-462b-9a3a-4014e5252010",
+    "alergenos": [
+      "12"
+    ],
+    "idCategoria": "vinos"
+  },
+  "k9kTwSxv7pLBpeJcw10J": {
+    "alergenos": [
+      "4"
+    ],
+    "descripcion": "Salmón, aguacate, arroz, vinagre, azúcar",
+    "nombre": "Nigiri salmón con aguacate 2 uds",
+    "disponible": false,
+    "precio": 4.95,
+    "idCategoria": "niguiris",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FNigiriSalmonAguacate.png?alt=media&token=31f0063f-171d-4239-8f66-e35cf0515a15"
+  },
+  "kIA8obR5WnE4cJLpQvnu": {
+    "descripcion": "Salmón, alga nori, arroz, vinagre, azúcar",
+    "alergenos": [
+      "4"
+    ],
+    "precio": 5.7,
+    "nombre": "Maki salmón 8 uds",
+    "disponible": true,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FMakiSalmon.png?alt=media&token=248f9a92-ea70-4396-bebc-61427c227d47",
+    "idCategoria": "makis"
+  },
+  "kIdZo4dYJdRvTvBUPzdW": {
+    "descripcion": "",
+    "imagen": "",
+    "nombre": "Vino tinto Rioja Crianza 75cl",
+    "precio": 15.5,
+    "idCategoria": "vinos",
+    "disponible": false,
+    "alergenos": [
+      "12"
+    ]
+  },
+  "kWb3JTac4JOz5SCj7vRI": {
+    "descripcion": "Calabaza, arroz glutinoso, harina, mantequilla, azúcar",
+    "precio": 6.5,
+    "nombre": "Pastel de calabaza",
+    "idCategoria": "dimsum",
+    "disponible": true,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FPastelCalebaza.png?alt=media&token=1f46dac4-8a89-4049-b8a5-f5dcfd6061a0",
+    "alergenos": [
+      "1",
+      "7"
+    ]
+  },
+  "ksO63vPuhbpgRHZy8Boj": {
+    "disponible": false,
+    "idCategoria": "pollo",
+    "imagen": "",
+    "alergenos": [
+      "1",
+      "3",
+      "8"
+    ],
+    "nombre": "Pollo almendrado frito",
+    "precio": 12.95,
+    "descripcion": "Pollo, almendra, huevo, harina"
+  },
+  "kza7O921bP2k0nAdFeQD": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FGodello.jpg?alt=media&token=923648a3-c7ee-4dd4-b096-9248c7414a20",
+    "disponible": true,
+    "precio": 17.95,
+    "descripcion": "",
+    "nombre": "Godello 75cl",
+    "idCategoria": "vinos",
+    "alergenos": [
+      "12"
+    ]
+  },
+  "lTMHnuZXH4QVeeJ6i47b": {
+    "idCategoria": "postres",
+    "descripcion": "",
+    "precio": 4.95,
+    "nombre": "Coulant con helado",
+    "disponible": true,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FCoulantHelado.png?alt=media&token=d37f49f3-e579-4170-9c66-3b345a8fd565",
+    "alergenos": [
+      "1",
+      "3",
+      "7"
+    ]
+  },
+  "lYyvC97K8n9y7tOhrR4F": {
+    "imagen": "",
+    "nombre": "Roll langostinos fritos con queso, salmón y aguacate 8 uds",
+    "precio": 12.5,
+    "idCategoria": "rolls",
+    "alergenos": [
+      "1",
+      "2",
+      "4",
+      "7"
+    ],
+    "descripcion": "Langostinos fritos con queso, salmón, alga nori, aguacate, arroz, vinagre, azúcar",
+    "disponible": false
+  },
+  "lmR16jzpeKgnFNpXHs8y": {
+    "alergenos": [],
+    "idCategoria": "ternera",
+    "disponible": false,
+    "nombre": "Ternera con setas y bambú",
+    "descripcion": "Ternera setas y bambú",
+    "precio": 11.95,
+    "imagen": ""
+  },
+  "m2kOHDeI9lEkFyeXMO4W": {
+    "nombre": "Freixenet brut 75cl",
+    "precio": 14.5,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FFreixenetBrut.png?alt=media&token=e9ac326f-592b-4ddc-abc8-3690a2f07090",
+    "idCategoria": "vinos",
+    "descripcion": "",
+    "disponible": true,
+    "alergenos": [
+      "12"
+    ]
+  },
+  "mHJjx2qc7JLJN6COBWeF": {
+    "disponible": false,
+    "nombre": "Pollo al curry",
+    "precio": 10.95,
+    "descripcion": "Pollo, curry, pimiento, cebolla",
+    "imagen": "",
+    "idCategoria": "pollo",
+    "alergenos": []
+  },
+  "mJsv45qgxble3iK7VAxi": {
+    "idCategoria": "fideosytallarines",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FUdonSalteado.png?alt=media&token=2dfb1ee4-7f6b-4047-b506-4b257b1cef1f",
+    "alergenos": [
+      "1",
+      "2",
+      "3"
+    ],
+    "disponible": true,
+    "precio": 9.95,
+    "nombre": "Udon salteado",
+    "descripcion": "Harina, gambas, huevo, verdura"
+  },
+  "mQaHOaqhIxSqbWZSZQcF": {
+    "nombre": "Maki de atún y salmón, roll de atún y salmón 24 uds",
+    "precio": 25.75,
+    "idCategoria": "bandejas",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FBandeja325.png?alt=media&token=82f09b0d-78dc-41d9-b2cd-f82e0401b670",
+    "descripcion": "Salmón, atún, alga nori, arroz, vinagre, azúcar",
+    "disponible": true,
+    "alergenos": [
+      "4"
+    ]
+  },
+  "me7zWj0BreXSZ9m7TQqX": {
+    "nombre": "Maki salmón frito 8 uds",
+    "disponible": true,
+    "idCategoria": "makis",
+    "precio": 6.7,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FMakiSalmonFrito.png?alt=media&token=503bc83e-9986-405b-a386-15067428cf27",
+    "descripcion": "Salmón, alga nori, arroz, vinagre, azúcar, harina, mayonesa",
+    "alergenos": [
+      "4",
+      "3",
+      "1"
+    ]
+  },
+  "n8bQqqYkRDeKGqv2L4t7": {
+    "idCategoria": "niguiris",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FNigiriAtun.png?alt=media&token=2df3234d-1a34-4070-95ff-6f7f94f84fe8",
+    "disponible": true,
+    "nombre": "Nigiri atún 2 uds",
+    "precio": 5.75,
+    "descripcion": "Atún, arroz, vinagre, azúcar",
+    "alergenos": [
+      "4"
+    ]
+  },
+  "nRMXIX2y8HBFxnFY1Uwl": {
+    "alergenos": [
+      "3",
+      "2"
+    ],
+    "disponible": true,
+    "descripcion": "Palito de cangrejo, alga nori, arroz, vinagre, azúcar",
+    "precio": 5.25,
+    "idCategoria": "makis",
+    "nombre": "Maki cangrejo y mayonesa 8 uds",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FMakiCangrejoMayonesa.png?alt=media&token=1579c69e-a3a6-4867-aeaa-75263dc29051"
+  },
+  "oeY0R51WN5LY9TKUWtRs": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FPastaArrozFrito.png?alt=media&token=3dba551a-5910-4124-ae33-dd4c2f3ee761",
+    "precio": 8.5,
+    "nombre": "Pasta de arroz frito",
+    "idCategoria": "fideosytallarines",
+    "disponible": true,
+    "descripcion": "Pasta de arroz, huevo, pollo, gambas y verduras",
+    "alergenos": [
+      "3",
+      "2"
+    ]
+  },
+  "pVWGj2VK6zYAHAA2fuEb": {
+    "disponible": false,
+    "descripcion": "Gambas, cerdo y harina",
+    "idCategoria": "dimsum",
+    "alergenos": [
+      "2",
+      "1"
+    ],
+    "imagen": "",
+    "nombre": "Siu mai cantonés 4 uds",
+    "precio": 6.5
+  },
+  "pZzvJkchTDI4ABHJg6Bm": {
+    "nombre": "Roll atún y aguacate 8 uds",
+    "precio": 11.95,
+    "imagen": "",
+    "descripcion": "Atún, alga nori, aguacate, arroz, vinagre, azúcar",
+    "disponible": false,
+    "idCategoria": "rolls",
+    "alergenos": [
+      "4"
+    ]
+  },
+  "pyDRVLdMGkCfsBnhtBzX": {
+    "nombre": "Rollitos de pato",
+    "precio": 8.5,
+    "idCategoria": "pato",
+    "alergenos": [
+      "1",
+      "6"
+    ],
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FRollitosPato.jpeg?alt=media&token=463f3df4-8d1f-4ea8-acd0-88bfc0b643e5",
+    "descripcion": "Harina, pato, puerro, pepino, salsa teriyaki",
+    "disponible": true
+  },
+  "q5x41b0l6LCy8OcQcVkC": {
+    "descripcion": "arroz, vinagre, mayonesa, sésamo, queso cheddar",
+    "alergenos": [
+      "3",
+      "4",
+      "7",
+      "11"
+    ],
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FNigiriSalmonCheddar.png?alt=media&token=b0abd3d0-8393-4e8a-9cf5-df50c666e95e",
+    "idCategoria": "niguiris",
+    "nombre": "Nigiri salmón con cheddar 2 uds",
+    "precio": 6.95,
+    "disponible": false
+  },
+  "qEsraHfQSWree5P4Uz3E": {
+    "descripcion": "Cerdo, harina",
+    "precio": 6.5,
+    "nombre": "Wonton frito",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FWontonFrito.png?alt=media&token=851ac5be-ed2e-4849-80c3-90d428bcfdff",
+    "disponible": true,
+    "alergenos": [
+      "1"
+    ],
+    "idCategoria": "dimsum"
+  },
+  "qO0upXbHMtM57o2n6fva": {
+    "alergenos": [
+      "12"
+    ],
+    "idCategoria": "licores",
+    "precio": 6.5,
+    "descripcion": "Gaseosa, Aperal y prosecco",
+    "nombre": "Aperol Spritz",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FAperolSpritz.jpg?alt=media&token=0c3a9f24-ac54-4f80-b749-33bf9e29eec5",
+    "disponible": true
+  },
+  "qqCOc5C9Ho0rfVPVsrzU": {
+    "idCategoria": "temaki",
+    "nombre": "Temaki atún 1 ud",
+    "disponible": true,
+    "precio": 6.75,
+    "alergenos": [
+      "4"
+    ],
+    "descripcion": "Atún, alga nori, arroz, vinagre, azúcar",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FTemakiAtun.png?alt=media&token=cbd32beb-8151-4b5c-8f0b-2171f4acbf00"
+  },
+  "qtAZm2ErawfBDEDSSTlJ": {
+    "descripcion": "Langostinos fritos con aguacate y sésamo blanco y negro, alga nori, arroz, vinagre, azúcar",
+    "disponible": false,
+    "precio": 10.95,
+    "nombre": "Roll langostinos fritos con aguacate y sésamo blanco y negro 8 uds",
+    "imagen": "",
+    "alergenos": [
+      "1",
+      "2",
+      "11"
+    ],
+    "idCategoria": "rolls"
+  },
+  "r3yE6HNDm8IdeM1D01Lv": {
+    "idCategoria": "sashimi",
+    "disponible": true,
+    "nombre": "Sashimi salmón, atún, pez mantequilla y lubina 16 uds",
+    "alergenos": [
+      "4"
+    ],
+    "descripcion": "Salmón, atún, pez mantequilla, lubina",
+    "precio": 25.95,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FSashimiSalmonAtunPezMantequillaLubina.png?alt=media&token=67ab201e-1d0a-4007-b0b5-32b60561ac09"
+  },
+  "rXK2d4w5CWv2BpDrTU5R": {
+    "precio": 9.5,
+    "descripcion": "Verduras, zanahorias, champiñones y hongos, setas",
+    "nombre": "Verduras mixtas salteadas",
+    "imagen": "",
+    "disponible": false,
+    "alergenos": [],
+    "idCategoria": "verduras"
+  },
+  "rv2pU9PrAp3UVjqqZ9al": {
+    "imagen": "",
+    "idCategoria": "pollo",
+    "nombre": "Pollo salteado con champiñones",
+    "alergenos": [
+      "6"
+    ],
+    "precio": 10.5,
+    "descripcion": "Pollo, champiñones, cebolla, soja",
+    "disponible": false
+  },
+  "rwNfG0dnAKbRWvNlWGux": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FVinoMateusRose.jpg?alt=media&token=023602b0-a04a-45a5-96a3-de9831a3749f",
+    "precio": 13.5,
+    "alergenos": [
+      "12"
+    ],
+    "nombre": "Vino Mateus Rose 75cl",
+    "descripcion": "",
+    "disponible": true,
+    "idCategoria": "vinos"
+  },
+  "sevwVp7Pyr8ZTsMfE4pm": {
+    "descripcion": "Langostinos fritos con aguacate y sésamo blanco y negro, chile, alga nori, arroz, vinagre, azúcar",
+    "nombre": "Roll langostinos fritos con aguacate y sésamo blanco y negro picante 8 uds",
+    "idCategoria": "rolls",
+    "precio": 10.95,
+    "imagen": "",
+    "disponible": false,
+    "alergenos": [
+      "1",
+      "2",
+      "11"
+    ]
+  },
+  "sjGjvpEI4Rf8AR1wYqiX": {
+    "descripcion": "",
+    "imagen": "",
+    "nombre": "Tarta de Queso",
+    "precio": 4,
+    "disponible": false,
+    "alergenos": [
+      "1",
+      "3",
+      "7"
+    ],
+    "idCategoria": "postres"
+  },
+  "t4XmtXyPPkq0bdotOdjz": {
+    "alergenos": [
+      "1",
+      "4",
+      "11"
+    ],
+    "descripcion": "Salmón, alga nori, harina, sésamo blanco y negro, arroz, vinagre, azúcar",
+    "disponible": false,
+    "idCategoria": "rolls",
+    "imagen": "",
+    "nombre": "Roll salmón picado cubierto con sésamo blanco y negro 8 uds",
+    "precio": 10.5
+  },
+  "tBlZJudJGWLjSlBPpFj3": {
+    "nombre": "Pollo con almendras",
+    "precio": 10.5,
+    "idCategoria": "pollo",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FPolloAlmendras.png?alt=media&token=b93b431d-ecb5-4788-8fc0-d2ae8fecc630",
+    "alergenos": [
+      "8"
+    ],
+    "disponible": true,
+    "descripcion": "Pollo, verdura y almendra"
+  },
+  "tRPo09NkOjX1IpFCYzCX": {
+    "disponible": false,
+    "descripcion": "",
+    "alergenos": [
+      "3",
+      "7"
+    ],
+    "nombre": "Flan",
+    "precio": 2.5,
+    "imagen": "",
+    "idCategoria": "postres"
+  },
+  "u9s5eslOevUJOmkXIVEp": {
+    "nombre": "Cerdo asado y condimentado a la cantonesa",
+    "disponible": true,
+    "precio": 15.95,
+    "descripcion": "Cerdo asado, condimento de la cantonesa",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FCerdoAsadoCondimentadoCantonesa.png?alt=media&token=703be11a-0067-4303-8d22-0ba9b4f61db1",
+    "idCategoria": "cerdo",
+    "alergenos": []
+  },
+  "uDEwFxqNGgDghj69aBDM": {
+    "alergenos": [
+      "1",
+      "4",
+      "11"
+    ],
+    "idCategoria": "rolls",
+    "descripcion": "Atún, alga nori, harina, sésamo blanco y negro, arroz, vinagre, azúcar",
+    "imagen": "",
+    "nombre": "Roll atún y aguacate con sésamo blanco y negro 8 uds",
+    "precio": 11.5,
+    "disponible": false
+  },
+  "uEGHrq69qYMwN30Zz8Ye": {
+    "alergenos": [
+      "4"
+    ],
+    "descripcion": "Pez mantequilla, alga nori, arroz, vinagre, azúcar",
+    "disponible": true,
+    "precio": 15.95,
+    "idCategoria": "sashimi",
+    "nombre": "Sashimi pez mantequilla 8 uds",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FSashimiPezMantequilla.png?alt=media&token=d4833252-7eb3-4219-a08e-22d27f08cbc4"
+  },
+  "ulXMZiP20XbcZYtXQneW": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FTallarinesSalteadosTernera.png?alt=media&token=47d8a704-881d-4f78-8686-55dae0f32b2d",
+    "idCategoria": "fideosytallarines",
+    "alergenos": [
+      "1",
+      "3"
+    ],
+    "disponible": true,
+    "precio": 8.95,
+    "nombre": "Tallarines salteados con ternera",
+    "descripcion": "Tallarines, verdura, ternera, huevo"
+  },
+  "vDzJsK6SPgg1ePw6seV9": {
+    "disponible": false,
+    "idCategoria": "fideosytallarines",
+    "alergenos": [
+      "1",
+      "3"
+    ],
+    "imagen": "",
+    "nombre": "Tallarines fritos con verduras",
+    "descripcion": "Tallarines, verduras, huevo",
+    "precio": 6.75
+  },
+  "vIH37rse9eLPQ8JXXyzJ": {
+    "imagen": "",
+    "nombre": "Plato 16 uds = 4 Roll California picante, 4 Roll California con cebolla, 2 nigiri atún, 2 nigiri salmón, 2 nigiri pez mantequilla, 2 nigiri lubina",
+    "precio": 27.5,
+    "disponible": false,
+    "idCategoria": "bandejas",
+    "descripcion": "Alga nori, arroz, vinagre, aguacate, cebolla, atún, salmón, pez mantequilla, lubina, salsa de mayonesa",
+    "alergenos": [
+      "3",
+      "4"
+    ]
+  },
+  "vqEVXY6vzmx0Kl1hKN6R": {
+    "idCategoria": "pollo",
+    "disponible": false,
+    "precio": 10.95,
+    "nombre": "Pollo con chiles picantes",
+    "imagen": "",
+    "alergenos": [
+      "6"
+    ],
+    "descripcion": "Pollo y chile, salsa soja"
+  },
+  "wBktFpOvLrzaLD4Bpe1t": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FNigiriPulpo.png?alt=media&token=547698d7-5f9e-4835-8777-0ec171cb7193",
+    "precio": 5.5,
+    "nombre": "Nigiri pulpo 2 uds",
+    "alergenos": [
+      "14"
+    ],
+    "descripcion": "Pulpo, aguacate, arroz, vinagre, azúcar",
+    "disponible": true,
+    "idCategoria": "niguiris"
+  },
+  "wzVAPpY5mBgfDOU8ocQo": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FRollAtunSalmonAguacate.png?alt=media&token=813163a8-aba0-45aa-9667-15b3673dcb8f",
+    "idCategoria": "rolls",
+    "precio": 10.95,
+    "alergenos": [
+      "4"
+    ],
+    "nombre": "Roll atún, salmón y aguacate",
+    "disponible": true,
+    "descripcion": "Atún, salmón, aguacate, arroz"
+  },
+  "xOwgsdTzY8SD0be6yADN": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FEnsaladaAlgasSesamo.png?alt=media&token=22e2eae0-a969-4ff6-94a3-4f31532f8f9f",
+    "alergenos": [
+      "11"
+    ],
+    "disponible": true,
+    "nombre": "Ensalada de algas con sésamo",
+    "descripcion": "Algas, semilla de sésamo",
+    "precio": 8.5,
+    "idCategoria": "ensaladas"
+  },
+  "y0SY0KT5oi9jwn8nLwY5": {
+    "disponible": true,
+    "precio": 5.5,
+    "nombre": "Nigiri pez mantequilla 2 uds",
+    "descripcion": "Pez mantequilla, arroz, vinagre, azúcar",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FNigiriPezMantequilla.png?alt=media&token=8ba98118-ffec-4a3d-a766-8a613dbda5a2",
+    "alergenos": [
+      "4"
+    ],
+    "idCategoria": "niguiris"
+  },
+  "y3iJeXZPVUtuz7joSwkH": {
+    "idCategoria": "vinos",
+    "imagen": "",
+    "precio": 14.5,
+    "nombre": "Freixenet semiseco 75cl",
+    "alergenos": [
+      "12"
+    ],
+    "disponible": false,
+    "descripcion": ""
+  },
+  "y7LfyxL52sk5pjYu1Qu3": {
+    "disponible": true,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/plate%2FPokeSalmon.png?alt=media&token=c7a57db1-0611-4fa6-b54e-4403b7a1b87f",
+    "idCategoria": "poke",
+    "nombre": "Poke salmón",
+    "precio": 14.45,
+    "alergenos": [
+      "4",
+      "11"
+    ],
+    "descripcion": "Arroz, vinagre, aguacate, cebolla frita, maíz, algas, tomate cherry, salmón, salsa de anguila, sésamo"
+  },
+  "ySn2kTJKTP2wxy4j3Zw6": {
+    "imagen": "",
+    "nombre": "Plato 20 uds = 8 Roll salmón, 4 Roll atún picante, 4 Roll salmón picante, 2 nigiri salmón, 2 sashimi salmón",
+    "precio": 27.95,
+    "descripcion": "Alga nori, arroz, vinagre, salmón, atún, salsa picante, sésamo, salsa de mayonesa, algas, aguacate",
+    "idCategoria": "bandejas",
+    "disponible": false,
+    "alergenos": [
+      "4",
+      "11",
+      "3"
+    ]
+  },
+  "yaNuXcjp2BSGzZRhlKmO": {
+    "nombre": "Roll dragón atún 8 uds",
+    "precio": 13.95,
+    "imagen": "",
+    "disponible": false,
+    "idCategoria": "rolls",
+    "alergenos": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "descripcion": "Alga nori, arroz, vinagre, langostinos fritos, salsa mayonesa, salsa de anguila"
+  },
+  "ysruu48BDvfV8ysR0s7x": {
+    "idCategoria": "dimsum",
+    "precio": 5.95,
+    "nombre": "Globo Real del Cangrejo 6 uds",
+    "disponible": false,
+    "imagen": "",
+    "descripcion": "Pescado, azúcar, huevo, harina, cangrejo, soja",
+    "alergenos": [
+      "4",
+      "3",
+      "1",
+      "2",
+      "6"
+    ]
+  },
+  "yyaiqWcJIeghHma7hZtR": {
+    "descripcion": "Gambas, pimiento rojo y verde, cebolla picante",
+    "imagen": "",
+    "idCategoria": "mariscos",
+    "alergenos": [
+      "2"
+    ],
+    "nombre": "Langostinos salteados con verduras mixtas",
+    "precio": 12.5,
+    "disponible": false
+  },
+  "zcFuUcsthiaBdHXMSAqB": {
+    "descripcion": "Gambas, huevo y palito de cangrejo",
+    "nombre": "Sopa de mariscos",
+    "alergenos": [
+      "3",
+      "2",
+      "4"
+    ],
+    "precio": 6.5,
+    "idCategoria": "sopas",
+    "imagen": "",
+    "disponible": false
+  }
+}

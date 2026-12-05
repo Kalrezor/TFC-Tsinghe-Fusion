@@ -1,0 +1,22 @@
+{
+  "0J7REkrPKJTDFk5QwFGC": {
+    "description": "¡Descubre nuestro buffet asiático a un precio irresistible!\nDe martes a jueves por solo 16,95 €, y fines de semana y festivos a 21,95 €.\nSushi, wok, tempura y mucho más… ¡Tu apetito manda!",
+    "title": "🥢 Nuevo Menú Buffet – Come todo lo que quieras",
+    "startDate": "2026-05-25T20:46",
+    "active": true,
+    "discount": 1,
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/offers%2F1779918229356_Copilot_20260527_234335.png?alt=media&token=56e2c2a1-8706-4497-95a6-35e2478fb9cf",
+    "dishIds": [],
+    "endDate": "2030-12-31T20:47"
+  },
+  "Qk9iPVsSbveT085TxRFN": {
+    "startDate": "2026-05-21T21:33",
+    "discount": 5,
+    "imageUrl": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/offers%2F1779918370995_Copilot_20260527_234606.png?alt=media&token=ec363e13-e327-4573-a474-a75989c95c9d",
+    "title": "🍱 Oferta Take Away – Descuento de 5 €",
+    "endDate": "2030-10-25T21:34",
+    "dishIds": [],
+    "description": "¡Sabores asiáticos para llevar!\nHaz tu pedido de más de 50€ para recoger y disfruta 5 € de descuento en tu comida favorita.\nRápido, delicioso y con el auténtico toque oriental",
+    "active": true
+  }
+}

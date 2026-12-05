@@ -10,6 +10,9 @@ dist/
 .env
 .env.*
 !.env.example
+# Configuración del modo demo (sin secretos)
+!.env.demo
+!functions/.env.demo-tsinghe
 
 # Firebase
 .firebase/

@@ -29,7 +29,7 @@ export default defineConfig([
   },
   // Functions de Firebase: código CommonJS de Node, no ESM del navegador.
   {
-    files: ["functions/**/*.js"],
+    files: ["functions/**/*.js", "demo/**/*.cjs"],
     languageOptions: {
       ecmaVersion: 2020,
       sourceType: "commonjs",

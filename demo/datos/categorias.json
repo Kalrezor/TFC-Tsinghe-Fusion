@@ -1,0 +1,158 @@
+{
+  "arroces": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/categoria%2Farroces.png?alt=media&token=623eea73-f8c2-43de-aafa-93a1ef0a861a",
+    "descripcion": "variedad de arroz salteado",
+    "orden": 0,
+    "nombre": "arroces"
+  },
+  "bandejas": {
+    "nombre": "bandejas",
+    "orden": 20,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/categoria%2Fbandejas.png?alt=media&token=8a5aa864-67d7-4ba8-b750-03df4f8e3f32",
+    "descripcion": "variedad de sushis"
+  },
+  "bebidas": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/categoria%2Fbebidas.png?alt=media&token=f832d74f-ba2b-421a-addd-dd519457ea4e",
+    "descripcion": "refrescos y mas",
+    "orden": 22,
+    "nombre": "bebidas"
+  },
+  "cafeytes": {
+    "orden": 24,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/categoria%2Fcafeytes.png?alt=media&token=cb1f2109-f1ec-4977-bb4d-9bab3d458ef5",
+    "descripcion": "bebidas calientes",
+    "nombre": "cafés y tés"
+  },
+  "cerdo": {
+    "nombre": "cerdo",
+    "orden": 9,
+    "descripcion": "contenida a base de cerdo",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/categoria%2Fcerdo.png?alt=media&token=5f1d81b5-4180-40de-9e8f-6ef64c3384d4"
+  },
+  "dimsum": {
+    "descripcion": "dimsum, dumplies, gyozas y mas",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/categoria%2Fdimsum.png?alt=media&token=02cc7e97-e291-4ff2-acdb-2255294e13cc",
+    "orden": 4,
+    "nombre": "dimsum"
+  },
+  "ensaladas": {
+    "nombre": "ensaladas",
+    "orden": 2,
+    "descripcion": "platos frescos",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/categoria%2Fensaladas.png?alt=media&token=706eb514-c898-463d-8ffd-d2e0ded804fb"
+  },
+  "fideosytallarines": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/categoria%2Ffideosytallarines.png?alt=media&token=30882d31-e0fa-4758-8144-7fc7cfc46297",
+    "descripcion": "fideos y tallarines salteados",
+    "nombre": "fideos y tallarines",
+    "orden": 3
+  },
+  "gunkan": {
+    "descripcion": "gunkan de todo tipo",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/categoria%2Fgunkan.png?alt=media&token=0a7a21cb-b3f3-413a-bd23-39abf6c35f4a",
+    "orden": 12,
+    "nombre": "gunkan"
+  },
+  "licores": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/categoria%2Flicores.png?alt=media&token=e5891698-d58d-4fb2-9bcd-2de2d537c4b1",
+    "orden": 23,
+    "descripcion": "todo tipo de licores",
+    "nombre": "licores"
+  },
+  "makis": {
+    "nombre": "makis",
+    "descripcion": "tipo de sushi, arroz dentro alga fuera",
+    "orden": 13,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/categoria%2Fmaki.png?alt=media&token=bc548385-70fe-4a37-8e22-4854e70e3857"
+  },
+  "mariscos": {
+    "descripcion": "contenga mariscos",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/categoria%2Fmariscos.png?alt=media&token=2721a990-5c20-489f-8bf6-54404e296d9f",
+    "orden": 10,
+    "nombre": "mariscos"
+  },
+  "niguiris": {
+    "descripcion": "bolita de arroz con rodaja de pescado encima",
+    "nombre": "niguiris",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/categoria%2Fniguiris.png?alt=media&token=615b5b8d-e41b-4789-bf73-443649f500ea",
+    "orden": 11
+  },
+  "pato": {
+    "nombre": "pato",
+    "orden": 8,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/categoria%2Fpato.png?alt=media&token=18ffb382-fb0a-4617-a7b2-133ce35f036c",
+    "descripcion": "platos a base de pato"
+  },
+  "poke": {
+    "descripcion": "plato con arroz, pescados, y ingredientes de sushi",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/categoria%2Fpoke.png?alt=media&token=d73ba17d-58e3-416a-b2e6-f0b5c6b674d7",
+    "orden": 19,
+    "nombre": "poke"
+  },
+  "pollo": {
+    "nombre": "pollo",
+    "orden": 7,
+    "descripcion": "platos a base de pollo",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/categoria%2Fpollo.png?alt=media&token=a1a1caf4-6160-4ec0-8722-1a512cd47b2e"
+  },
+  "postres": {
+    "orden": 21,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/categoria%2Fpostres.png?alt=media&token=2249c1af-f307-49be-a9a7-5624172c74cd",
+    "nombre": "postres",
+    "descripcion": "todo tipo de postres"
+  },
+  "rolls": {
+    "orden": 14,
+    "descripcion": "tipo de sushi alga y pescado dentro y arroz fuera",
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/categoria%2Frol.png?alt=media&token=197e528e-e59a-4c93-93dd-269cd8515661",
+    "nombre": "rolls"
+  },
+  "sashimi": {
+    "nombre": "sashimi",
+    "descripcion": "lonchas finas de pescado",
+    "orden": 16,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/categoria%2Fsashimi.png?alt=media&token=25f81bc4-3771-4817-a525-21d26a42935f"
+  },
+  "sopas": {
+    "nombre": "sopas",
+    "descripcion": "platos calientes",
+    "orden": 1,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/categoria%2Fsopas.png?alt=media&token=28261007-bfe4-4b32-a746-d9f3fa3557c3"
+  },
+  "tartar": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/categoria%2Ftartar.png?alt=media&token=a5ecbaab-86f0-4d17-adab-6fd6256151a4",
+    "orden": 18,
+    "descripcion": "bloque grande de arroz envuelto de alga con pescado o huevas encima",
+    "nombre": "tartar"
+  },
+  "tataki": {
+    "orden": 17,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/categoria%2Ftataki.png?alt=media&token=364ba2d2-d859-4f37-93cc-f295128e5a02",
+    "nombre": "tataki",
+    "descripcion": "finas lonchas de pescado flambeadas y con salsa"
+  },
+  "temaki": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/categoria%2Ftemaki.png?alt=media&token=c319136f-cdcc-48b1-ac6f-956bf3207638",
+    "descripcion": "cucurucho de alga con contenido de arroz sushi y pescado",
+    "orden": 15,
+    "nombre": "temaki"
+  },
+  "ternera": {
+    "nombre": "ternera",
+    "orden": 6,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/categoria%2Fternera.png?alt=media&token=398470b2-cdab-44dd-9241-6a5ab28a3752",
+    "descripcion": "platos a base de ternera"
+  },
+  "verduras": {
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/categoria%2Fverduras.png?alt=media&token=4d5ca6fd-5dee-4652-9046-31d0aab121cf",
+    "orden": 5,
+    "nombre": "verduras",
+    "descripcion": "platos a base de verduras"
+  },
+  "vinos": {
+    "orden": 25,
+    "imagen": "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/categoria%2Fvinos.png?alt=media&token=61aefa01-3bd1-4529-9905-f6f32607c1e0",
+    "nombre": "vinos",
+    "descripcion": "todo tipo de vinos"
+  }
+}

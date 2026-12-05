@@ -20,8 +20,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "emulators": "firebase emulators:start --only firestore,functions",
-    "emulators:ui": "firebase emulators:start"
+    "demo": "firebase emulators:exec --project demo-tsinghe --only auth,firestore,functions,storage --ui \"node demo/seed.cjs && vite --mode demo\""
   },
   "browserslist": {
     "production": [
