@@ -117,6 +117,22 @@ const MONTHS = {
 
 const formatDate = toLocalDateString;
 
+// Fecha escrita que no existe ("31 de febrero", "99/99")
+const INVALID_DATE = "fecha-no-valida";
+const INVALID_DATE_MESSAGE =
+  'No reconozco esa fecha. Escríbela, por ejemplo, como "24/12", "24 de diciembre" o "mañana".';
+
+// "AAAA-MM-DD" si la fecha existe; si no, INVALID_DATE
+const buildDate = (year, month, day) => {
+  const [y, m, d] = [Number(year), Number(month), Number(day)];
+  const date = new Date(y, m - 1, d);
+  const exists =
+    date.getFullYear() === y &&
+    date.getMonth() === m - 1 &&
+    date.getDate() === d;
+  return exists ? formatDate(date) : INVALID_DATE;
+};
+
 const addDays = (date, days) => {
   const nextDate = new Date(date);
   nextDate.setDate(nextDate.getDate() + days);
@@ -144,35 +160,40 @@ const getExplicitRequestedDate = (message = "", fallbackDate = new Date()) => {
     return todayString();
   }
 
-  const isoMatch = normalized.match(/\b(20\d{2})[-/](\d{1,2})[-/](\d{1,2})\b/);
+  const isoMatch = normalized.match(/\b(\d{4})[-/](\d{1,2})[-/](\d{1,2})\b/);
   if (isoMatch) {
     const [, year, month, day] = isoMatch;
-    return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
+    return buildDate(year, month, day);
   }
 
   const numericMatch = normalized.match(
-    /\b(\d{1,2})[-/](\d{1,2})(?:[-/](20\d{2}))?\b/,
+    /\b(\d{1,2})[-/](\d{1,2})(?:[-/](\d{4}))?\b/,
   );
   if (numericMatch) {
     const [, day, month, year] = numericMatch;
-    return `${year || fallbackDate.getFullYear()}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
+    return buildDate(year || fallbackDate.getFullYear(), month, day);
   }
 
   const spanishDateMatch = normalized.match(
-    /\b(\d{1,2})\s*(?:de)?\s*(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)(?:\s*(?:de)?\s*(20\d{2}))?\b/,
+    /\b(\d{1,2})\s*(?:de)?\s*(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)(?:\s*(?:de)?\s*(\d{4}))?\b/,
   );
   if (spanishDateMatch) {
     const [, day, monthName, year] = spanishDateMatch;
-    return `${year || fallbackDate.getFullYear()}-${String(MONTHS[monthName] + 1).padStart(2, "0")}-${day.padStart(2, "0")}`;
+    return buildDate(
+      year || fallbackDate.getFullYear(),
+      MONTHS[monthName] + 1,
+      day,
+    );
   }
 
   // "el 12" o "dia 12". Un número suelto ("mesa para 4") son personas.
   const dayOnlyMatch = normalized.match(/\b(?:el|dia)\s+(\d{1,2})\b/);
   if (dayOnlyMatch) {
-    const day = Number(dayOnlyMatch[1]);
-    if (day >= 1 && day <= 31) {
-      return `${fallbackDate.getFullYear()}-${String(fallbackDate.getMonth() + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-    }
+    return buildDate(
+      fallbackDate.getFullYear(),
+      fallbackDate.getMonth() + 1,
+      dayOnlyMatch[1],
+    );
   }
 
   return null;
@@ -189,7 +210,7 @@ const getRequestedDate = (message = "", history = []) => {
       previousMessage,
       fallbackDate,
     );
-    if (previousDate) {
+    if (previousDate && previousDate !== INVALID_DATE) {
       fallbackDate = new Date(`${previousDate}T12:00:00`);
       break;
     }
@@ -231,6 +252,7 @@ const getRequestedPeriod = (message = "", history = []) => {
   }
 
   const date = getRequestedDate(message, history);
+  if (date === INVALID_DATE) return { type: "invalid" };
   return {
     type: "day",
     label: date === todayString() ? "hoy" : date,
@@ -399,6 +421,7 @@ class ChatbotContextService {
     const result = await reservationService.getUserReservations(userId);
     if (!result.success) return "No pude consultar tus reservas ahora mismo.";
     const period = getRequestedPeriod(message, history);
+    if (period.type === "invalid") return INVALID_DATE_MESSAGE;
     const reservations = this.filterReservationsByPeriod(
       result.reservations,
       period,
@@ -420,6 +443,7 @@ class ChatbotContextService {
 
   async answerAdminReservations(message = "", history = []) {
     const period = getRequestedPeriod(message, history);
+    if (period.type === "invalid") return INVALID_DATE_MESSAGE;
     const shift = getRequestedShift(message, history);
     const result =
       period.type === "day"
@@ -449,6 +473,7 @@ class ChatbotContextService {
 
   async answerAdminTables(message = "", history = []) {
     const requestedDate = getRequestedDate(message, history);
+    if (requestedDate === INVALID_DATE) return INVALID_DATE_MESSAGE;
     const shift =
       getRequestedShift(message, history) ||
       (new Date().getHours() >= 18 ? "cena" : "comida");
