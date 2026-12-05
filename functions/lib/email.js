@@ -230,8 +230,8 @@ const buildReservationStatusEmailHtml = ({
 }) => {
   const title =
     status === "confirmada"
-      ? "✅ Tu reserva ha sido confirmada"
-      : "❌ Tu reserva ha sido cancelada";
+      ? "Tu reserva ha sido confirmada"
+      : "Tu reserva ha sido cancelada";
 
   const statusCopy =
     status === "confirmada"

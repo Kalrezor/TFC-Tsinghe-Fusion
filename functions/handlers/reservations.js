@@ -140,8 +140,8 @@ const sendReservationStatusNotification = onRequest(
         to: email,
         subject:
           status === "confirmada"
-            ? "✅ Tu reserva ha sido confirmada"
-            : "❌ Tu reserva ha sido cancelada",
+            ? "Tu reserva ha sido confirmada"
+            : "Tu reserva ha sido cancelada",
         html: buildReservationStatusEmailHtml({
           name: details.userName,
           status,
