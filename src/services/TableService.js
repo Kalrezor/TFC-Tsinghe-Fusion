@@ -16,6 +16,11 @@ import { db } from "../firebase";
 import { occupiesTable } from "./reservationConstants";
 import { todayLocalDateString } from "./dateUtils";
 
+// Firestore devuelve las mesas por id del documento; se muestran por número
+const byTableNumber = (a, b) =>
+  Number(a.number ?? a.tableNumber ?? Infinity) -
+  Number(b.number ?? b.tableNumber ?? Infinity);
+
 class TableService {
   // Obtener todas las mesas
   async getAllTables() {
@@ -25,7 +30,7 @@ class TableService {
       querySnapshot.forEach((doc) => {
         tables.push({ id: doc.id, ...doc.data() });
       });
-      return { success: true, tables };
+      return { success: true, tables: tables.sort(byTableNumber) };
     } catch (error) {
       console.error("Error obteniendo mesas:", error);
       return { success: false, error: error.message };
@@ -56,7 +61,7 @@ class TableService {
           tables.push({ id: doc.id, ...data });
         }
       });
-      return { success: true, tables };
+      return { success: true, tables: tables.sort(byTableNumber) };
     } catch (error) {
       console.error("Error obteniendo mesas disponibles:", error);
       return { success: false, error: error.message };
@@ -106,7 +111,7 @@ class TableService {
           querySnapshot.forEach((doc) => {
             tables.push({ id: doc.id, ...doc.data() });
           });
-          callback({ success: true, tables });
+          callback({ success: true, tables: tables.sort(byTableNumber) });
         },
         (error) => {
           console.error("Error en listener de mesas:", error);
