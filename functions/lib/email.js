@@ -200,12 +200,12 @@ const buildWelcomeEmailHtml = (name) => `
         <body style="${EMAIL_INLINE.body}">
           <div class="container" style="${EMAIL_INLINE.container}">
             <div class="header" style="${EMAIL_INLINE.header}">
-              <p style="margin: 0 0 14px; color: #050505; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;">Cocina fusion · Madrid</p>
-              <h1 style="${EMAIL_INLINE.title}">Tsinghe Cocina Fusion</h1>
+              <p style="margin: 0 0 14px; color: #050505; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;">Cocina fusión · Madrid</p>
+              <h1 style="${EMAIL_INLINE.title}">Tsinghe Cocina Fusión</h1>
             </div>
             <div class="content" style="${EMAIL_INLINE.content}">
               <h2 style="${EMAIL_INLINE.subtitle}">Hola ${escapeHtml(name)}</h2>
-              <p style="${EMAIL_INLINE.paragraph}">Gracias por registrarte en <strong style="color: #050505;">Tsinghe Cocina Fusion</strong>.</p>
+              <p style="${EMAIL_INLINE.paragraph}">Gracias por registrarte en <strong style="color: #050505;">Tsinghe Cocina Fusión</strong>.</p>
               <p style="${EMAIL_INLINE.paragraph}">Estamos muy felices de tenerte con nosotros. Ahora puedes:</p>
               <ul style="${EMAIL_INLINE.paragraph} padding-left: 22px;">
                 <li style="margin-bottom: 8px;">Explorar nuestro menú</li>
@@ -250,7 +250,7 @@ const buildReservationStatusEmailHtml = ({
         <body style="${EMAIL_INLINE.body}">
           <div class="container" style="${EMAIL_INLINE.container}">
             <div class="header" style="${EMAIL_INLINE.header}">
-              <p style="margin: 0 0 14px; color: #050505; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;">Cocina fusion · Madrid</p>
+              <p style="margin: 0 0 14px; color: #050505; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;">Cocina fusión · Madrid</p>
               <h1 style="${EMAIL_INLINE.title}">${title}</h1>
             </div>
             <div class="content" style="${EMAIL_INLINE.content}">
