@@ -141,7 +141,8 @@
 }
 .reservations-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  /* minmax(0, ...) evita que el contenido ensanche la columna en móvil */
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
 }
 .reservations-panel {
@@ -357,7 +358,7 @@
 }
 .my-reservations-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   align-items: stretch;
   gap: 22px;
 }
@@ -377,6 +378,23 @@
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 12px;
+}
+/* En móvil los tres márgenes anidados (página, panel y formulario) dejaban
+   muy poco ancho para el contenido */
+@media (max-width: 600px) {
+  .reservations-page {
+    padding: 12px;
+  }
+  .reservations-panel {
+    padding: 16px;
+  }
+  .comensal-reservation-form,
+  .my-reservations-page {
+    padding: 8px 0 100px;
+  }
+  .my-reservation-title-row {
+    flex-wrap: wrap;
+  }
 }
 .my-reservation-card-title {
   margin: 0;
