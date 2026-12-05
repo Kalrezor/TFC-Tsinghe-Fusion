@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import useReservations from "../../hooks/useReservations";
 import ReservationTableService from "../../services/ReservationTableService";
+import TableService from "../../services/TableService";
 import {
   RESERVATION_STATUS,
   getStatusLabel,
@@ -26,6 +27,18 @@ const MyReservationsView = ({ userId }) => {
   const { reservations, loading, error } = useReservations(userId);
   const [cancelingId, setCancelingId] = useState(null);
   const [cancelError, setCancelError] = useState(null);
+  const [tableNumbers, setTableNumbers] = useState({});
+
+  // Números de mesa para no enseñar el id interno ("m1")
+  useEffect(() => {
+    let active = true;
+    TableService.getTableNumberMap().then((map) => {
+      if (active) setTableNumbers(map);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // La lista se actualiza sola al cambiar el estado (escucha en tiempo real).
   const handleCancel = async (reservation) => {
@@ -104,9 +117,13 @@ const MyReservationsView = ({ userId }) => {
                       {reservation.peopleCount || reservation.numberOfPeople}
                     </p>
                     <p className="my-reservation-meta">
-                      <strong>Mesas:</strong>{" "}
+                      <strong>
+                        {assignedTables.length > 1 ? "Mesas:" : "Mesa:"}
+                      </strong>{" "}
                       {assignedTables.length > 0
-                        ? assignedTables.join(", ")
+                        ? assignedTables
+                            .map((id) => tableNumbers[id] || id)
+                            .join(", ")
                         : "Pendiente"}
                     </p>
                     {reservation.specialRequests && (

@@ -32,6 +32,19 @@ class TableService {
     }
   }
 
+  // { idInterno: númeroDeMesa } para mostrar "Mesa 3" en vez del id.
+  // Si falla, devuelve un mapa vacío y se muestra el id como antes.
+  async getTableNumberMap() {
+    const result = await this.getAllTables();
+    const map = {};
+    if (result.success) {
+      result.tables.forEach((table) => {
+        map[table.id] = table.tableNumber || table.number || table.id;
+      });
+    }
+    return map;
+  }
+
   // Obtener mesas disponibles
   async getAvailableTables() {
     try {

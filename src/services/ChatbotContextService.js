@@ -1,9 +1,11 @@
 import plateService from "./PlateService";
 import offerService from "./OfferService";
 import reservationService from "./ReservationService";
+import tableService from "./TableService";
 import tableAvailabilityService from "./TableAvailabilityService";
 import reservationTableService from "./ReservationTableService";
 import { toLocalDateString, todayLocalDateString } from "./dateUtils";
+import { getStatusLabel } from "./reservationConstants";
 
 const normalizeText = (value = "") =>
   value
@@ -435,7 +437,7 @@ class ChatbotContextService {
       compactList(
         reservations,
         (reservation) =>
-          `- ${reservation.reservationDate || reservation.date || "sin fecha"} ${reservation.reservationTime || reservation.time || ""}: ${reservation.numberOfPeople || reservation.peopleCount || "?"} personas, estado ${reservation.status || "sin estado"}.`,
+          `- ${reservation.reservationDate || reservation.date || "sin fecha"} ${reservation.reservationTime || reservation.time || ""}: ${reservation.numberOfPeople || reservation.peopleCount || "?"} personas, estado ${getStatusLabel(reservation.status)}.`,
         8,
       ),
     ].join("\n");
@@ -456,6 +458,17 @@ class ChatbotContextService {
     if (!result.success)
       return `No pude consultar las reservas para ${period.label}.`;
     const reservations = filterReservationsByShift(result.reservations, shift);
+    const tableNumbers = await tableService.getTableNumberMap();
+    const tablesLabel = (reservation) => {
+      const ids = reservation.tableIds?.length
+        ? reservation.tableIds
+        : reservation.tableId
+          ? [reservation.tableId]
+          : [];
+      return ids.length
+        ? `mesa ${ids.map((id) => tableNumbers[id] || id).join(", ")}`
+        : "mesa sin asignar";
+    };
     if (!reservations.length) {
       return `No hay reservas${shift ? ` de ${shift}` : ""} registradas para ${period.label} (${period.from}${period.from !== period.to ? ` a ${period.to}` : ""}).`;
     }
@@ -465,7 +478,7 @@ class ChatbotContextService {
       compactList(
         reservations,
         (reservation) =>
-          `- ${reservation.time || reservation.reservationTime || ""}: ${reservation.userName || "Sin nombre"}, ${reservation.peopleCount || reservation.numberOfPeople || "?"} personas, estado ${reservation.status || "sin estado"}, mesas ${(reservation.tableIds || []).join(", ") || reservation.tableId || "sin asignar"}.`,
+          `- ${reservation.time || reservation.reservationTime || ""}: ${reservation.userName || "Sin nombre"}, ${reservation.peopleCount || reservation.numberOfPeople || "?"} personas, estado ${getStatusLabel(reservation.status)}, ${tablesLabel(reservation)}.`,
         12,
       ),
     ].join("\n");
