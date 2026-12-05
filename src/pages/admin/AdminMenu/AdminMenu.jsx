@@ -1,8 +1,13 @@
 // Vista: AdminMenu.js (Fragmento de la Tabla optimizado para legibilidad y holgura)
 
 import React, { useState, useEffect, useRef } from "react";
-import { toastSuccess, toastError } from "../../../services/ToastService/ToastService";
+import {
+  toastSuccess,
+  toastError,
+} from "../../../services/ToastService/ToastService";
 import plateService from "../../../services/PlateService";
+import { uploadCompressedImage } from "../../../services/imageCompression";
+import { callFunction } from "../../../services/cloudFunctions";
 import styles from "./AdminMenu.module.css";
 
 const DEFAULT_PLATE_IMAGE =
@@ -32,6 +37,8 @@ const AdminMenu = () => {
   const [editingId, setEditingId] = useState(null);
   const [formData, setFormData] = useState(EMPTY_FORM);
   const [imagePreview, setImagePreview] = useState(null);
+  const [uploadingImage, setUploadingImage] = useState(false);
+  const [optimizing, setOptimizing] = useState(false);
   const [isOpenCat, setIsOpenCat] = useState(false);
   const [isOpenFilter, setIsOpenFilter] = useState(false);
   const catRef = useRef(null);
@@ -134,6 +141,45 @@ const AdminMenu = () => {
   };
 
   const handleCancelDelete = () => setConfirmDeletePlate(null);
+  // Recomprime en Storage las fotos de platos y ofertas que pesan mucho
+  const handleOptimizeImages = async () => {
+    if (
+      !window.confirm(
+        "Se van a reducir las fotos de platos y ofertas que pesan mucho. " +
+          "Se guarda una copia de cada original. Puede tardar un par de minutos. ¿Continuar?",
+      )
+    ) {
+      return;
+    }
+    setOptimizing(true);
+    const { ok, data } = await callFunction("optimizeStorageImages");
+    setOptimizing(false);
+    if (!ok || !data?.success) {
+      toastError(data?.error || "No se pudieron optimizar las imágenes.");
+      return;
+    }
+    const mb = (bytes) => (bytes / 1024 / 1024).toFixed(1);
+    toastSuccess(
+      `Fotos optimizadas: ${data.optimized} de ${data.total} ` +
+        `(${mb(data.bytesBefore)} MB → ${mb(data.bytesAfter)} MB).` +
+        (data.errors ? ` ${data.errors} con error.` : ""),
+    );
+  };
+  const handleImageChange = async (e) => {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+
+    setUploadingImage(true);
+    const result = await uploadCompressedImage(file, "plate");
+    setUploadingImage(false);
+    if (!result.success) {
+      toastError(result.error);
+      return;
+    }
+    setImagePreview(result.url);
+    setFormData((p) => ({ ...p, imagen: result.url }));
+  };
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
     if (name === "precio") {
@@ -204,13 +250,23 @@ const AdminMenu = () => {
             Gestiona los platos del menú, categoría, alérgenos e imagen desde un
             panel editorial.
           </p>
-          <button
-            onClick={openNew}
-            disabled={loading}
-            className="btn btn-primary"
-          >
-            + Nuevo Plato
-          </button>
+          <div className={styles.toolbarActions}>
+            <button
+              onClick={handleOptimizeImages}
+              disabled={optimizing}
+              className="btn btn-secondary"
+              title="Reduce las fotos pesadas de platos y ofertas"
+            >
+              {optimizing ? "Optimizando fotos..." : "Optimizar fotos"}
+            </button>
+            <button
+              onClick={openNew}
+              disabled={loading}
+              className="btn btn-primary"
+            >
+              + Nuevo Plato
+            </button>
+          </div>
         </div>
       </div>
 
@@ -326,26 +382,14 @@ const AdminMenu = () => {
                         id="img-upload"
                         accept="image/*"
                         className={styles.hiddenInput}
-                        onChange={(e) => {
-                          const file = e.target.files[0];
-                          if (file) {
-                            const reader = new FileReader();
-                            reader.onloadend = () => {
-                              setImagePreview(reader.result);
-                              setFormData((p) => ({
-                                ...p,
-                                imagen: reader.result,
-                              }));
-                            };
-                            reader.readAsDataURL(file);
-                          }
-                        }}
+                        onChange={handleImageChange}
+                        disabled={uploadingImage}
                       />
                       <label
                         htmlFor="img-upload"
                         className={`btn btn-secondary ${styles.uploadLabel}`}
                       >
-                        Subir Imagen
+                        {uploadingImage ? "Subiendo..." : "Subir Imagen"}
                       </label>
                       {imagePreview ? (
                         <img
@@ -379,7 +423,11 @@ const AdminMenu = () => {
                 </div>
               </div>
               <div className={styles.formActions}>
-                <button type="submit" className="btn btn-primary">
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled={uploadingImage}
+                >
                   Guardar Plato
                 </button>
                 <button

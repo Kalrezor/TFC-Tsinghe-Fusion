@@ -6,6 +6,7 @@
  *   - handlers/users.js         (bienvenida y listado admin)
  *   - handlers/passwords.js     (recuperación y reseteo de contraseña)
  *   - handlers/reservations.js  (avisos de estado de la reserva)
+ *   - handlers/images.js        (recomprimir las fotos de la carta)
  *   - lib/firebase.js           (admin/db/logger y setGlobalOptions)
  *   - lib/email.js              (transporter y plantillas de correo)
  *   - lib/http.js               (CORS, sesión y errores de las funciones HTTP)
@@ -22,6 +23,7 @@ require("./lib/firebase");
 const users = require("./handlers/users");
 const passwords = require("./handlers/passwords");
 const reservations = require("./handlers/reservations");
+const images = require("./handlers/images");
 
 // Usuarios
 exports.onUserCreated = users.onUserCreated;
@@ -34,3 +36,6 @@ exports.resetPasswordWithToken = passwords.resetPasswordWithToken;
 // Reservas
 exports.sendReservationStatusNotification =
   reservations.sendReservationStatusNotification;
+
+// Imágenes
+exports.optimizeStorageImages = images.optimizeStorageImages;

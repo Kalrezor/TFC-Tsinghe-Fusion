@@ -23,7 +23,7 @@
   border-radius: 6px;
   object-fit: cover;
   border: 1px solid var(--gold);
-}           
+}
 
 .defaultPreviewImage {
   width: 45px;
@@ -39,8 +39,8 @@
   gap: 12px;
   background: #ffffff;
   padding: 12px;
-  border-radius: 0;  
-  border: 1px solid #050505;   
+  border-radius: 0;
+  border: 1px solid #050505;
   width: fit-content;
 }
 
@@ -164,4 +164,10 @@
   background: #ffffff;
   border: 1px solid #050505;
   margin-top: 16px;
+}
+
+.toolbarActions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
 }

@@ -347,7 +347,12 @@ const Menu = ({ role: propsRole }) => {
                       onClick={() => handlePlateClick(plate)}
                     >
                       <div className="plate-card-img">
-                        <img src={currentImg} alt="" />
+                        <img
+                          src={currentImg}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                        />
                         {plate.disponible === false && (
                           <div className="overlay-sold-out">AGOTADO</div>
                         )}
@@ -383,7 +388,10 @@ const Menu = ({ role: propsRole }) => {
       {!editMode && getFilteredPlatesList().length === 0 && (
         <div className="menu-empty-state">
           <p>No se encontraron platos visibles en este momento.</p>
-          <p>Verifica que las categorías y los datos de los platos estén correctamente configurados.</p>
+          <p>
+            Verifica que las categorías y los datos de los platos estén
+            correctamente configurados.
+          </p>
         </div>
       )}
 

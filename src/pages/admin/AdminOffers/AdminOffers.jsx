@@ -8,6 +8,7 @@ import {
   toastConfirm,
 } from "../../../services/ToastService/ToastService";
 import offerService from "../../../services/OfferService";
+import { uploadCompressedImage } from "../../../services/imageCompression";
 import menuService from "../../../services/MenuService";
 import styles from "./AdminOffers.module.css";
 
@@ -25,6 +26,7 @@ const AdminOffers = () => {
   const [offers, setOffers] = useState([]);
   const [dishes, setDishes] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [filterStatus, setFilter] = useState("all");
   const [showForm, setShowForm] = useState(false);
@@ -82,20 +84,19 @@ const AdminOffers = () => {
     }));
   };
 
-  const handleFileChange = (e) => {
+  const handleFileChange = async (e) => {
     const file = e.target.files[0];
+    e.target.value = "";
     if (!file) return;
 
-    if (file.size > 2 * 1024 * 1024) {
-      toastError("La imagen supera el límite permitido de 2MB.");
+    setUploadingImage(true);
+    const result = await uploadCompressedImage(file, "offers");
+    setUploadingImage(false);
+    if (!result.success) {
+      toastError(result.error);
       return;
     }
-
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      setFormData((prev) => ({ ...prev, imageUrl: reader.result }));
-    };
-    reader.readAsDataURL(file);
+    setFormData((prev) => ({ ...prev, imageUrl: result.url }));
   };
 
   const handleRemoveImage = () => {
@@ -226,9 +227,7 @@ const AdminOffers = () => {
     <div className={styles.page}>
       {/* Cabecera Principal */}
       <div className={styles.header}>
-        <h1 className={styles.headerTitle}>
-          Administración de Ofertas
-        </h1>
+        <h1 className={styles.headerTitle}>Administración de Ofertas</h1>
         <button
           onClick={openNew}
           disabled={loading}
@@ -342,11 +341,12 @@ const AdminOffers = () => {
                   </label>
 
                   <label className="admin-offers-upload-button">
-                    Subir Imagen
+                    {uploadingImage ? "Subiendo..." : "Subir Imagen"}
                     <input
                       type="file"
                       accept="image/*"
                       onChange={handleFileChange}
+                      disabled={uploadingImage}
                       className={styles.hiddenInput}
                     />
                   </label>
@@ -424,7 +424,7 @@ const AdminOffers = () => {
               </button>
               <button
                 type="submit"
-                disabled={loading}
+                disabled={loading || uploadingImage}
                 className="admin-offers-submit-button"
               >
                 {loading ? "Guardando..." : "Guardar Oferta"}

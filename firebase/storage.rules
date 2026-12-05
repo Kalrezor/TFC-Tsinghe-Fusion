@@ -3,16 +3,35 @@ rules_version = '2';
 // ============================================================
 // Tsinghe Cocina Fusión - Reglas de seguridad de Storage
 // Las imágenes (carta, alérgenos, carrusel, vídeos) son públicas.
-// La web no sube archivos: se gestionan desde la consola de Firebase,
-// que no pasa por estas reglas. Por eso se bloquea cualquier escritura
-// desde el navegador.
+// El admin sube desde el panel las fotos de platos y ofertas, ya
+// comprimidas en el navegador. Todo lo demás se gestiona desde la
+// consola de Firebase, que no pasa por estas reglas.
 // ============================================================
 
 service firebase.storage {
   match /b/{bucket}/o {
+    function isAdmin() {
+      return request.auth != null &&
+             firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == "admin";
+    }
+
+    function isSmallImage() {
+      return request.resource.size < 1024 * 1024 &&
+             request.resource.contentType.matches('image/.*');
+    }
+
     match /{allPaths=**} {
       allow read: if true;
       allow write: if false;
+    }
+
+    // Fotos de platos y ofertas subidas desde el panel de admin
+    match /plate/{fileName} {
+      allow create, update: if isAdmin() && isSmallImage();
+    }
+
+    match /offers/{fileName} {
+      allow create, update: if isAdmin() && isSmallImage();
     }
   }
 }
