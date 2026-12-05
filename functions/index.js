@@ -3,9 +3,9 @@
  * Punto de entrada que reexporta las funciones modularizadas por dominio.
  *
  * La lógica vive en:
- *   - handlers/users.js         (bienvenida, alta por el admin, listado admin)
+ *   - handlers/users.js         (bienvenida y listado admin)
  *   - handlers/passwords.js     (recuperación y reseteo de contraseña)
- *   - handlers/reservations.js  (notificaciones, triggers, confirmación, no-shows)
+ *   - handlers/reservations.js  (avisos de estado, contador por mesa, no-shows)
  *   - lib/firebase.js           (admin/db/logger y setGlobalOptions)
  *   - lib/email.js              (transporter y plantillas de correo)
  *   - lib/http.js               (CORS, sesión y errores de las funciones HTTP)
@@ -26,7 +26,6 @@ const reservations = require("./handlers/reservations");
 // Usuarios
 exports.onUserCreated = users.onUserCreated;
 exports.listUsersAdmin = users.listUsersAdmin;
-exports.sendVerificationEmail = users.sendVerificationEmail;
 
 // Contraseñas
 exports.sendPasswordResetEmail = passwords.sendPasswordResetEmail;
@@ -36,6 +35,4 @@ exports.resetPasswordWithToken = passwords.resetPasswordWithToken;
 exports.sendReservationStatusNotification =
   reservations.sendReservationStatusNotification;
 exports.onReservationWrite = reservations.onReservationWrite;
-exports.sendReservationConfirmation = reservations.sendReservationConfirmation;
-exports.confirmReservationToken = reservations.confirmReservationToken;
 exports.checkNoShows = reservations.checkNoShows;

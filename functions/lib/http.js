@@ -71,7 +71,6 @@ function requireMethod(req, res, method) {
 }
 
 module.exports = {
-  APP_URL,
   HTTP_OPTIONS,
   getRequestUser,
   isAdmin,

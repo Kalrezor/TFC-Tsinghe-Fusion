@@ -14,9 +14,6 @@ import Menu from "../public/Menu";
 import styles from "./Dashboard.module.css";
 
 // Secciones del panel, cargadas al abrirlas
-const AdminReservationForm = lazy(
-  () => import("../admin/AdminReservationForm/AdminReservationForm"),
-);
 const Reservations = lazy(() => import("../comensal/Reservations"));
 const AdminReservationsView = lazy(
   () => import("../admin/reservations/AdminReservationsView"),
@@ -168,8 +165,6 @@ const renderContent = (
       return <AdminOffers />;
     case "admin-reservas":
       return <AdminReservationsView />;
-    case "admin-crear-reserva":
-      return <AdminReservationForm onReservationCreated={() => {}} />;
 
     default:
       return <div className={styles.notFound}>Seccion no encontrada.</div>;

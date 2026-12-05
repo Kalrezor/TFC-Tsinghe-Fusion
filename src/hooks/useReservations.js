@@ -64,37 +64,10 @@ const useReservations = (userId = null) => {
     };
   }, [userId]);
 
-  // Crear reserva
-  const createReservation = async (reservationData) => {
-    const result = await ReservationService.createReservation(reservationData);
-    // No necesitamos llamar a loadReservations, el listener actualizará automáticamente
-    return result;
-  };
-
-  // Actualizar reserva
-  const updateReservation = async (id, reservationData) => {
-    const result = await ReservationService.updateReservation(
-      id,
-      reservationData,
-    );
-    // No necesitamos llamar a loadReservations, el listener actualizará automáticamente
-    return result;
-  };
-
-  // Eliminar/cancelar reserva
-  const deleteReservation = async (id) => {
-    const result = await ReservationService.cancelReservation(id);
-    // No necesitamos llamar a loadReservations, el listener actualizará automáticamente
-    return result;
-  };
-
   return {
     reservations,
     loading,
     error,
-    createReservation,
-    updateReservation,
-    deleteReservation,
     loadReservations,
   };
 };

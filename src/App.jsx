@@ -21,7 +21,6 @@ import Menu from "./pages/public/Menu";
 import Login from "./pages/public/Login";
 import Register from "./pages/public/Register";
 import ForgotPassword from "./pages/public/ForgotPassword/ForgotPassword";
-import ConfirmReservation from "./pages/public/ConfirmReservation";
 import AvisoLegal from "./pages/legal/AvisoLegal/AvisoLegal";
 import PoliticaPrivacidad from "./pages/legal/PoliticaPrivacidad/PoliticaPrivacidad";
 import PoliticaCookies from "./pages/legal/PoliticaCookies/PoliticaCookies";
@@ -29,20 +28,10 @@ import PoliticaCookies from "./pages/legal/PoliticaCookies/PoliticaCookies";
 import { Toaster } from "react-hot-toast";
 import "./styles/index.css";
 
-// Vistas de usuario autenticado y de administración: se cargan bajo demanda
-// para que la web pública no descargue su código
-const Reservations = lazy(() => import("./pages/comensal/Reservations"));
+// El panel y el chatbot se cargan bajo demanda para que la web pública no
+// descargue su código
 const RestaurantChatbot = lazy(() => import("./components/RestaurantChatbot"));
 const Dashboard = lazy(() => import("./pages/dashboard/Dashboard"));
-const MyReservationsView = lazy(
-  () => import("./pages/comensal/MyReservationsView"),
-);
-const AdminReservationsView = lazy(
-  () => import("./pages/admin/reservations/AdminReservationsView"),
-);
-const AdminMenu = lazy(() => import("./pages/admin/AdminMenu/AdminMenu"));
-const AdminTables = lazy(() => import("./pages/admin/AdminTables/AdminTables"));
-const AdminOffers = lazy(() => import("./pages/admin/AdminOffers/AdminOffers"));
 
 const normalizeChatbotRole = (role) =>
   role === "admin" ? "admin" : "comensal";
@@ -99,12 +88,6 @@ const LoginRoute = ({ isAuthenticated, loading, needsGooglePasswordSetup }) => {
 const ProtectedRoute = ({ children, isAuthenticated, loading }) => {
   if (loading) return <LoadingScreen />;
   return isAuthenticated ? children : <Navigate to="/login" replace />;
-};
-
-const AdminRoute = ({ children, isAuthenticated, loading, role }) => {
-  if (loading) return <LoadingScreen />;
-  if (!isAuthenticated) return <Navigate to="/login" replace />;
-  return role === "admin" ? children : <Navigate to="/dashboard" replace />;
 };
 
 // ── App Principal ───────────────────────────────────────────────────────────
@@ -177,10 +160,6 @@ function App() {
               <Route path="/" element={<Home />} />
               <Route path="/menu" element={<Menu />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
-              <Route
-                path="/confirm-reservation"
-                element={<ConfirmReservation />}
-              />
               <Route path="/aviso-legal" element={<AvisoLegal />} />
               <Route
                 path="/politica-privacidad"
@@ -229,57 +208,6 @@ function App() {
                       onToggleChatbot={toggleChatbot}
                     />
                   </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/reservations"
-                element={
-                  <ProtectedRoute
-                    isAuthenticated={isAuthenticated}
-                    loading={loading}
-                  >
-                    <Reservations userId={user?.uid} />
-                  </ProtectedRoute>
-                }
-              />
-
-              {/* Rutas protegidas (Admin) */}
-              <Route
-                path="/admin/menu"
-                element={
-                  <AdminRoute
-                    isAuthenticated={isAuthenticated}
-                    loading={loading}
-                    role={role}
-                  >
-                    <AdminMenu />
-                  </AdminRoute>
-                }
-              />
-
-              <Route
-                path="/admin/tables"
-                element={
-                  <AdminRoute
-                    isAuthenticated={isAuthenticated}
-                    loading={loading}
-                    role={role}
-                  >
-                    <AdminTables userId={user?.uid} userRole={role} />
-                  </AdminRoute>
-                }
-              />
-
-              <Route
-                path="/admin/offers"
-                element={
-                  <AdminRoute
-                    isAuthenticated={isAuthenticated}
-                    loading={loading}
-                    role={role}
-                  >
-                    <AdminOffers />
-                  </AdminRoute>
                 }
               />
 
