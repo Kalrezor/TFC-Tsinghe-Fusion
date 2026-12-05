@@ -114,27 +114,27 @@ const Home = () => {
 
   const carouselSlides = [
     {
-      src: "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/multimediaDesing%2Fcarrusel1.jpg?alt=media&token=377a5544-b0f2-489a-af29-41c6fb0542d7",
+      src: "/media/carrusel1.webp",
       alt: "Imagen 1",
     },
     {
-      src: "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/multimediaDesing%2Fcarrusel2.jpg?alt=media&token=5023391c-893d-4325-bd55-5723ef8dd37d",
+      src: "/media/carrusel2.webp",
       alt: "Imagen 2",
     },
     {
-      src: "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/multimediaDesing%2Fcarrusel3.jpg?alt=media&token=19d625f6-d629-4ccc-810a-9049d90aa47d",
+      src: "/media/carrusel3.webp",
       alt: "Imagen 3",
     },
     {
-      src: "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/multimediaDesing%2Fcarrusel4.jpg?alt=media&token=bf132fdb-2cb1-4da0-be78-098b4feb0248",
+      src: "/media/carrusel4.webp",
       alt: "Imagen 4",
     },
     {
-      src: "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/multimediaDesing%2Fcarrusel5.jpg?alt=media&token=816ccb9c-4224-404c-8e8a-a1f31f5211fe",
+      src: "/media/carrusel5.webp",
       alt: "Imagen 5",
     },
     {
-      src: "https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/multimediaDesing%2Fcarrusel6.jpg?alt=media&token=048fd638-e39a-43c2-ab6a-5403b07ffc98",
+      src: "/media/carrusel6.webp",
       alt: "Imagen 6",
     },
   ];
@@ -221,27 +221,23 @@ const Home = () => {
             <video
               className="home-hero-video-bg"
               autoPlay
+              poster="/media/hero-vertical.webp"
               muted
               loop
               playsInline
             >
-              <source
-                src="https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/multimediaDesing%2Fcorte%20vertic.mp4?alt=media&token=5081065f-00a2-40d1-9fbe-9511f9acca3c"
-                type="video/mp4"
-              />
+              <source src="/media/hero-vertical.mp4" type="video/mp4" />
             </video>
             <div className="editorial-photo">
               <video
                 className="home-hero-video-fg"
                 autoPlay
+                poster="/media/hero-vertical.webp"
                 muted
                 loop
                 playsInline
               >
-                <source
-                  src="https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/multimediaDesing%2Fcorte%20vertic.mp4?alt=media&token=5081065f-00a2-40d1-9fbe-9511f9acca3c"
-                  type="video/mp4"
-                />
+                <source src="/media/hero-vertical.mp4" type="video/mp4" />
               </video>
             </div>
           </div>
@@ -298,6 +294,8 @@ const Home = () => {
                     <img
                       src={slide.src}
                       alt={slide.alt}
+                      loading="lazy"
+                      decoding="async"
                       onLoad={(e) => handleCarouselImageLoad(index, e)}
                       className={styles.carouselImage}
                       style={{
@@ -377,14 +375,12 @@ const Home = () => {
           <video
             className="home-access-video-bg"
             autoPlay
+            poster="/media/sentados.webp"
             muted
             loop
             playsInline
           >
-            <source
-              src="https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/multimediaDesing%2FSENTADOS_2.mp4?alt=media&token=53af7f03-87ae-409e-a93a-a56052200db8"
-              type="video/mp4"
-            />
+            <source src="/media/sentados.mp4" type="video/mp4" />
           </video>
           <div className="home-access-video-overlay" />
         </div>
@@ -418,7 +414,10 @@ const Home = () => {
 
       {/* POP-UP / MODAL DETALLE DE OFERTA */}
       {selectedOffer && (
-        <div onClick={() => setSelectedOffer(null)} className={styles.modalOverlay}>
+        <div
+          onClick={() => setSelectedOffer(null)}
+          className={styles.modalOverlay}
+        >
           <div
             onClick={(e) => e.stopPropagation()}
             className={styles.modalCard}

@@ -121,11 +121,15 @@ const Register = () => {
 
   return (
     <div className="editorial-auth-page login-video-page">
-      <video className="login-background-video" autoPlay muted loop playsInline>
-        <source
-          src="https://firebasestorage.googleapis.com/v0/b/digitalizacion-tsinge-fusion.firebasestorage.app/o/multimediaDesing%2Fcorte.mp4?alt=media&token=788bcf2e-c93c-4801-aae5-457d729030a0"
-          type="video/mp4"
-        />
+      <video
+        className="login-background-video"
+        poster="/media/login.webp"
+        autoPlay
+        muted
+        loop
+        playsInline
+      >
+        <source src="/media/login.mp4" type="video/mp4" />
       </video>
       <div className="login-background-overlay" />
       <div className="editorial-auth-card">
