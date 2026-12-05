@@ -1,8 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import chatbotService from "../services/ChatbotService";
-
-const SUPPORT_PHONE =
-  import.meta.env.VITE_RESTAURANT_SUPPORT_PHONE || "+34 600 123 456";
+import { CONTACT_RESTAURANT } from "../services/reservationConstants";
 
 const getWelcomeMessage = (role) => {
   if (normalizeRole(role) === "admin") {
@@ -80,7 +78,7 @@ const RestaurantChatbot = ({ user, role, enabled = true }) => {
       addMessage(
         "bot",
         error.message ||
-          `Ahora mismo no puedo completar la consulta. Contacta con soporte del restaurante: ${SUPPORT_PHONE}.`,
+          `Ahora mismo no puedo completar la consulta. Si lo necesitas, ${CONTACT_RESTAURANT}.`,
       );
     } finally {
       setLoading(false);

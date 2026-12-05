@@ -4,9 +4,7 @@ import reservationService from "./ReservationService";
 import tableService from "./TableService";
 import tableAvailabilityService from "./TableAvailabilityService";
 import reservationTableService from "./ReservationTableService";
-
-const SUPPORT_PHONE =
-  import.meta.env.VITE_RESTAURANT_SUPPORT_PHONE || "+34 600 123 456";
+import { CONTACT_RESTAURANT } from "./reservationConstants";
 
 const normalizeText = (value = "") =>
   value
@@ -420,7 +418,7 @@ class ChatbotContextService {
       .map((result) =>
         result.status === "fulfilled"
           ? result.value
-          : `No se pudo recuperar parte de la información. Si el problema persiste, contacta con soporte del restaurante: ${SUPPORT_PHONE}.`,
+          : `No se pudo recuperar parte de la información. Si el problema persiste, ${CONTACT_RESTAURANT}.`,
       )
       .filter(Boolean)
       .join("\n\n");

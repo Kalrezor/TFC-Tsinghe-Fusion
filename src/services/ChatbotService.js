@@ -1,7 +1,5 @@
 import chatbotContextService from "./ChatbotContextService";
-
-const SUPPORT_PHONE =
-  import.meta.env.VITE_RESTAURANT_SUPPORT_PHONE || "+34 600 123 456";
+import { CONTACT_RESTAURANT } from "./reservationConstants";
 
 const RESTAURANT_KEYWORDS = [
   "alergeno",
@@ -84,7 +82,7 @@ const COURTESY_KEYWORDS = [
   "genial",
 ];
 
-const UNCLEAR_MESSAGE = `No he entendido bien la consulta. ¿Podrías hacer la pregunta nuevamente? Por ejemplo: "qué reservas hay hoy?", "qué ofertas hay?" o "qué platos tienen alérgenos?". Si necesitas ayuda directa, contacta con soporte del restaurante: ${SUPPORT_PHONE}.`;
+const UNCLEAR_MESSAGE = `No he entendido bien la consulta. ¿Podrías hacer la pregunta nuevamente? Por ejemplo: "qué reservas hay hoy?", "qué ofertas hay?" o "qué platos tienen alérgenos?". Si necesitas ayuda directa, ${CONTACT_RESTAURANT}.`;
 
 const normalizeRole = (role) => {
   const normalized = normalizeText(role || "");

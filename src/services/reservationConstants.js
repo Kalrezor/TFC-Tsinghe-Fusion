@@ -44,6 +44,11 @@ export const MAX_ONLINE_PEOPLE = 20;
 // Teléfono que se muestra para reservas de grupo (vacío si no está configurado)
 export const RESTAURANT_PHONE =
   import.meta.env.VITE_RESTAURANT_SUPPORT_PHONE || "";
+// Texto para remitir al restaurante. Es una demo: si no hay teléfono
+// configurado no se inventa uno.
+export const CONTACT_RESTAURANT = RESTAURANT_PHONE
+  ? `contacta con el restaurante en el ${RESTAURANT_PHONE}`
+  : "contacta con el restaurante";
 
 export const RESERVATION_STATUS = {
   PENDING: "pendiente",

@@ -13,13 +13,11 @@ import ReservationTableService, {
   isValidReservationTime,
 } from "../../services/ReservationTableService";
 import {
+  CONTACT_RESTAURANT,
   MAX_ONLINE_PEOPLE,
-  RESTAURANT_PHONE,
 } from "../../services/reservationConstants";
 
-const GROUP_MESSAGE = `Para grupos de más de ${MAX_ONLINE_PEOPLE} personas, contacta con el restaurante${
-  RESTAURANT_PHONE ? ` en el ${RESTAURANT_PHONE}` : ""
-}.`;
+const GROUP_MESSAGE = `Para grupos de más de ${MAX_ONLINE_PEOPLE} personas, ${CONTACT_RESTAURANT}.`;
 
 const ReservationFormComensal = () => {
   const { user, userName, userEmail, role } = useAuth();
