@@ -36,7 +36,7 @@ const onUserCreated = onDocumentCreated(
 
       const info = await transporter.sendMail({
         to: email,
-        subject: "Bienvenido a Tsinghe Cocina Fusion",
+        subject: "Bienvenido a Tsinghe Cocina Fusión",
         html: buildWelcomeEmailHtml(name),
       });
 
