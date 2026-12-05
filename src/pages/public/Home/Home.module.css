@@ -106,12 +106,37 @@
   overflow: hidden;
 }
 
-/* Base estatica de la imagen del carrusel; object-fit se aplica inline (dinamico). */
 .carouselImage {
   width: 100%;
   height: 100%;
+  object-fit: cover;
   object-position: center center;
   display: block;
+}
+
+/* Tablet (2 imágenes) y móvil (1 imagen): menos altura y todo el ancho de la
+   diapositiva, para que no queden tiras estrechas de 620px de alto */
+@media (max-width: 1024px) {
+  .carouselSlide.carouselSlide {
+    min-height: 0;
+  }
+
+  .carouselSlide.carouselSlide > div {
+    height: auto;
+    min-height: 0;
+  }
+
+  .carouselImageFrame {
+    width: 100%;
+    height: 520px;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .carouselImageFrame {
+    height: 440px;
+  }
 }
 
 .offersSection.offersSection {

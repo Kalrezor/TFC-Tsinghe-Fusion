@@ -52,6 +52,13 @@ const OfferCard = ({ offer, onSelect }) => {
   );
 };
 
+// 1 imagen en móvil, 2 en tablet y 3 en escritorio
+const getCarouselSlidesToShow = () => {
+  if (window.matchMedia("(max-width: 600px)").matches) return 1;
+  if (window.matchMedia("(max-width: 1024px)").matches) return 2;
+  return 3;
+};
+
 const Home = () => {
   const navigate = useNavigate();
   const { user, role, logout } = useAuth();
@@ -59,16 +66,25 @@ const Home = () => {
   const [offers, setOffers] = useState([]);
   const [loadingOffers, setLoadingOffers] = useState(true);
   const [selectedOffer, setSelectedOffer] = useState(null);
-  const [stretchCarouselSlides, setStretchCarouselSlides] = useState({});
+  // Si el sistema pide reducir el movimiento, el carrusel no avanza solo
+  const [reduceMotion] = useState(
+    () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
+  );
 
-  const handleCarouselImageLoad = (index, event) => {
-    const { naturalHeight } = event.target;
-    if (!naturalHeight) return;
+  // Imágenes visibles según el ancho. Se calcula aquí porque la opción
+  // "responsive" de react-slick 0.31 solo reacciona al redimensionar y no
+  // al cargar la página, así que en un móvil nunca se aplicaba.
+  const [slidesToShow, setSlidesToShow] = useState(getCarouselSlidesToShow);
 
-    if (naturalHeight < 620) {
-      setStretchCarouselSlides((prev) => ({ ...prev, [index]: true }));
-    }
-  };
+  useEffect(() => {
+    const queries = ["(max-width: 600px)", "(max-width: 1024px)"].map((q) =>
+      window.matchMedia(q),
+    );
+    const update = () => setSlidesToShow(getCarouselSlidesToShow());
+    queries.forEach((mq) => mq.addEventListener("change", update));
+    return () =>
+      queries.forEach((mq) => mq.removeEventListener("change", update));
+  }, []);
 
   // Lógica de validación temporal exacta sanitizada para evitar fallos de zona horaria
   const isEnVigor = (offer) => {
@@ -115,47 +131,44 @@ const Home = () => {
   const carouselSlides = [
     {
       src: "/media/carrusel1.webp",
-      alt: "Imagen 1",
+      alt: "Carne estofada y glaseada en una cazuela de barro",
     },
     {
       src: "/media/carrusel2.webp",
-      alt: "Imagen 2",
+      alt: "Fideos salteados con cebollino en un cuenco verde",
     },
     {
       src: "/media/carrusel3.webp",
-      alt: "Imagen 3",
+      alt: "Empanadillas recién hechas espolvoreadas con harina",
     },
     {
       src: "/media/carrusel4.webp",
-      alt: "Imagen 4",
+      alt: "Ostra en tempura sobre fideos crujientes",
     },
     {
       src: "/media/carrusel5.webp",
-      alt: "Imagen 5",
+      alt: "Lonchas de cerdo ahumado en una vaporera de bambú",
     },
     {
       src: "/media/carrusel6.webp",
-      alt: "Imagen 6",
+      alt: "Huevo al vapor con almejas",
     },
   ];
 
+  // Tira continua y sin flechas (se salían de la pantalla)
   const sliderSettings = {
+    arrows: false,
     dots: false,
     infinite: true,
     speed: 5000,
     cssEase: "linear",
-    slidesToShow: 3,
+    slidesToShow,
     slidesToScroll: 1,
-    autoplay: true,
+    autoplay: !reduceMotion,
     autoplaySpeed: 100,
     pauseOnHover: false,
     pauseOnFocus: false,
     pauseOnDotsHover: false,
-    responsive: [
-      { breakpoint: 1200, settings: { slidesToShow: 3 } },
-      { breakpoint: 768, settings: { slidesToShow: 2 } },
-      { breakpoint: 0, settings: { slidesToShow: 1 } },
-    ],
   };
 
   const goToMenu = () => {
@@ -288,21 +301,13 @@ const Home = () => {
                 className={`home-carousel-slide ${styles.carouselSlide}`}
               >
                 <div className={styles.carouselSlideInner}>
-                  {/* Volvemos al ancho de antes para recuperar el formato vertical,
-                      pero forzamos el centrado horizontal con margin: 0 auto */}
                   <div className={styles.carouselImageFrame}>
                     <img
                       src={slide.src}
                       alt={slide.alt}
                       loading="lazy"
                       decoding="async"
-                      onLoad={(e) => handleCarouselImageLoad(index, e)}
                       className={styles.carouselImage}
-                      style={{
-                        objectFit: stretchCarouselSlides[index]
-                          ? "fill"
-                          : "cover",
-                      }}
                     />
                   </div>
                 </div>
