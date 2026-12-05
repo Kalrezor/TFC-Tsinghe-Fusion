@@ -216,7 +216,7 @@ const buildWelcomeEmailHtml = (name) => `
               <a href="https://digitalizacion-tsinge-fusion.web.app/" style="${EMAIL_INLINE.button}">Visitar restaurante</a>
             </div>
             <div class="footer" style="${EMAIL_INLINE.footer}">
-              <p style="${EMAIL_INLINE.footerText}">© 2026 Tsinghe Cocina Fusion. Todos los derechos reservados.</p>
+              <p style="${EMAIL_INLINE.footerText}">Tsinghe Cocina Fusión · Proyecto de demostración (TFC). No es un restaurante real en servicio.</p>
             </div>
           </div>
         </body>
@@ -270,7 +270,7 @@ const buildReservationStatusEmailHtml = ({
               <a href="https://digitalizacion-tsinge-fusion.web.app/" style="${EMAIL_INLINE.button}">Visitar restaurante</a>
             </div>
             <div class="footer" style="${EMAIL_INLINE.footer}">
-              <p style="${EMAIL_INLINE.footerText}">© 2026 Tsinghe Cocina Fusion. Todos los derechos reservados.</p>
+              <p style="${EMAIL_INLINE.footerText}">Tsinghe Cocina Fusión · Proyecto de demostración (TFC). No es un restaurante real en servicio.</p>
             </div>
           </div>
         </body>

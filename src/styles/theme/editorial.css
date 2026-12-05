@@ -466,6 +466,18 @@ select {
 .editorial-legal-copy {
   font-size: 0.95rem;
 }
+/* Aviso fijo de que la web es una demo (encima de la barra de navegación) */
+.demo-banner {
+  margin: 0;
+  padding: 6px 16px;
+  background: var(--editorial-black);
+  color: var(--editorial-white);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+}
 .cookie-banner {
   position: fixed;
   inset: auto 0 0 0;

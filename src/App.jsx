@@ -148,6 +148,10 @@ function App() {
     <Router>
       <ScrollToTop />
       <div className="app-shell">
+        <p className="demo-banner" role="note">
+          Demo de un TFC · No es la web oficial del restaurante · Las reservas
+          no son reales
+        </p>
         <NavigationBar
           isAuthenticated={isAuthenticated}
           user={user}

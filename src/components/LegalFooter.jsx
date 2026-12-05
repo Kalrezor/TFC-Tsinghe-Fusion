@@ -9,8 +9,8 @@ const LegalFooter = () => (
       <Link to="/politica-cookies">Política de Cookies</Link>
     </div>
     <div className="editorial-legal-copy">
-      © {new Date().getFullYear()} Tsinghe Cocina Fusión. Todos los derechos
-      reservados.
+      Proyecto de demostración (Trabajo de Fin de Ciclo de DAM). No es la web
+      oficial de ningún restaurante.
     </div>
   </footer>
 );
