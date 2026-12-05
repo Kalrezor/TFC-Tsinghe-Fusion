@@ -21,10 +21,7 @@
 @import "./global/forms.css";
 @import "./global/cards.css";
 @import "./global/navigation.css";
-@import "./global/grid.css";
 @import "./global/utilities.css";
-@import "./global/accents.css";
-@import "./global/alerts.css";
 
 /* Breakpoints globales */
 @import "./base/responsive.css";

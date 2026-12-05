@@ -449,11 +449,6 @@
   letter-spacing: 0.2em;
   white-space: nowrap;
 }
-.item-description {
-  color: #71717a;
-  font-size: 14px;
-  line-height: 1.65;
-}
 .footer-allergens {
   margin: 96px clamp(24px, 5vw, 96px) 20px !important;
   background: #ffffff;
@@ -480,12 +475,6 @@
 }
 .cta-main-button,
 .btn-toggle-edit,
-.btn-add,
-.btn-edit,
-.btn-delete,
-.btn-save,
-.btn-cancel,
-.btn-google,
 .btn-secondary,
 .btn-primary {
   background: #ffffff;
@@ -504,12 +493,6 @@
 }
 .cta-main-button:hover,
 .btn-toggle-edit:hover,
-.btn-add:hover,
-.btn-edit:hover,
-.btn-delete:hover,
-.btn-save:hover,
-.btn-cancel:hover,
-.btn-google:hover:not(:disabled),
 .btn-secondary:hover,
 .btn-primary:hover:not(:disabled) {
   background: #050505;
@@ -525,18 +508,7 @@
   background: #ffffff;
   border-bottom: 1px solid #050505;
 }
-.dashboard-container,
-.main-content,
-.reservation-form-container,
-.confirm-reservation-container {
-  background: #ffffff;
-}
-.form-container,
-.reservation-form-card,
-.login-container,
-table,
-.confirm-card,
-.modal-content {
+table {
   background: #ffffff;
   border: 1px solid #050505;
   border-radius: 0;
@@ -558,17 +530,6 @@ table td {
 }
 table tr:hover td {
   background: #f6f6f3;
-}
-.main-content h2,
-.main-content h3,
-.form-container h3,
-.reservation-form-card h2,
-.confirm-card h2,
-.modal-header h2 {
-  color: #050505;
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 400;
-  border-bottom-color: #050505;
 }
 @media (max-width: 900px) {
   .plates-grid {
@@ -599,27 +560,6 @@ table tr:hover td {
     border-right: 0;
     border-bottom: 1px solid #050505;
   }
-}
-.admin-edit-toolbar {
-  background: #1a1a1a;
-  color: white;
-  padding: 15px 30px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  border-bottom: 3px solid #ffd700;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-}
-.admin-badge {
-  background: #dc143c;
-  padding: 4px 12px;
-  border-radius: 4px;
-  font-weight: bold;
-  font-size: 11px;
-  color: white;
 }
 .btn-toggle-edit {
   background: #ffd700;
@@ -655,10 +595,6 @@ table tr:hover td {
 }
 .draggable-anchor:active {
   cursor: grabbing;
-}
-.drag-icon {
-  margin-right: 5px;
-  color: #888;
 }
 .allergen-filter-wrapper {
   margin: 20px auto;
@@ -712,15 +648,6 @@ table tr:hover td {
 .allergen-filter-btn.active img {
   filter: grayscale(0%);
   opacity: 1;
-}
-.clear-filters {
-  margin-top: 15px;
-  background: none;
-  border: none;
-  color: #d32f2f;
-  text-decoration: underline;
-  cursor: pointer;
-  font-size: 0.85rem;
 }
 /* T├¡tulo centrado al medio */
 .header-content,
@@ -776,18 +703,6 @@ table tr:hover td {
   height: 4px;
   background: #ffd700;
 }
-.draggable-cursor {
-  cursor: grab;
-}
-.draggable-cursor:active {
-  cursor: grabbing;
-}
-.drag-handle {
-  color: #ffd700;
-  margin-right: 15px;
-  cursor: grab;
-  font-size: 1.5rem;
-}
 /* 4. TARJETAS DE PLATOS */
 .plates-grid {
   display: grid;
@@ -841,11 +756,6 @@ table tr:hover td {
   color: #dc143c;
   font-weight: bold;
   font-size: 1.2rem;
-}
-.item-description {
-  color: #666;
-  font-size: 0.9rem;
-  margin-bottom: 12px;
 }
 .plate-allergens-icons-row {
   display: flex;
@@ -949,9 +859,6 @@ table tr:hover td {
   }
 }
 @media (max-width: 768px) {
-  .dashboard-container {
-    flex-direction: column;
-  }
   .sidebar {
     width: 100%;
     height: auto;
@@ -960,82 +867,16 @@ table tr:hover td {
   .sidebar h3 {
     font-size: 18px;
   }
-  .main-content {
-    padding: 20px;
-  }
-  .login-container {
-    margin: 20px;
-    padding: 20px;
-  }
-  .btn-add,
-  .btn-edit,
-  .btn-delete,
-  .btn-save,
-  .btn-cancel {
-    margin-right: 4px;
-    padding: 8px 12px;
-    font-size: 12px;
-  }
   /* Home page responsive */
   .header-content {
     flex-direction: column;
     padding: 0 15px;
     gap: 15px;
   }
-  .restaurant-logo h1 {
-    font-size: 22px;
-  }
-  .header-nav {
-    justify-content: center;
-    width: 100%;
-  }
-  .nav-btn {
-    padding: 8px 12px;
-    font-size: 12px;
-  }
-  .hero-content h2 {
-    font-size: 32px;
-  }
-  .hero-subtitle {
-    font-size: 16px;
-  }
-  .hero-buttons {
-    flex-direction: column;
-    gap: 12px;
-  }
-  .btn-large {
-    min-width: 100% !important;
-  }
-  .featured-section h2 {
-    font-size: 28px;
-  }
-  .cta-section h2 {
-    font-size: 24px;
-  }
 }
 @media (max-width: 480px) {
   .header-content {
     padding: 0 10px;
-  }
-  .restaurant-logo h1 {
-    font-size: 18px;
-  }
-  .nav-btn {
-    padding: 6px 10px;
-    font-size: 11px;
-  }
-  .hero-section {
-    padding: 40px 15px;
-  }
-  .hero-content h2 {
-    font-size: 24px;
-  }
-  .info-cards {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .featured-items {
-    grid-template-columns: 1fr;
   }
 }
 /* Final editorial cascade guard: kept after legacy duplicated rules. */

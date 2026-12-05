@@ -781,46 +781,6 @@
   background: #059669;
   color: #ffffff;
 }
-.admin-tables-pin-settings {
-  margin-bottom: 20px;
-  padding: 15px;
-  border: 1px solid #dddddd;
-  border-radius: 8px;
-  background: #f9f9f9;
-}
-.admin-tables-input {
-  width: 100%;
-  margin: 8px 0;
-  padding: 8px;
-  border: 1px solid #cccccc;
-  border-radius: 4px;
-  box-sizing: border-box;
-}
-.admin-tables-button {
-  margin-right: 10px;
-  padding: 10px 20px;
-  border: 0;
-  border-radius: 5px;
-  background: #2e7d32;
-  color: #ffffff;
-  cursor: pointer;
-}
-.admin-tables-button:disabled {
-  opacity: 0.6;
-}
-.admin-tables-button-blue {
-  background: #1976d2;
-}
-.admin-tables-button-muted {
-  background: #757575;
-}
-.admin-tables-fusion-code {
-  margin: 12px 0 6px;
-  font-size: 42px;
-  font-weight: 900;
-  letter-spacing: 0;
-  line-height: 1;
-}
 .table-list {
   padding: 20px;
   background: #ffffff;

@@ -83,9 +83,6 @@ select {
   line-height: 0.92;
   font-weight: 400;
 }
-.editorial-line {
-  border-color: var(--editorial-line);
-}
 .editorial-button,
 .btn,
 .btn-primary,
@@ -134,8 +131,7 @@ select {
   transform: none;
   box-shadow: none;
 }
-.form-group label,
-.form-group-container label {
+.form-group label {
   color: var(--editorial-black);
   text-transform: uppercase;
   letter-spacing: 0.2em;
@@ -144,10 +140,7 @@ select {
 }
 .form-group input,
 .form-group textarea,
-.form-group select,
-.form-group-container input,
-.form-group-container textarea,
-.form-group-container select {
+.form-group select {
   border: 1px solid var(--editorial-black);
   border-radius: 0;
   background: var(--editorial-white);
@@ -156,10 +149,7 @@ select {
 }
 .form-group input:focus,
 .form-group textarea:focus,
-.form-group select:focus,
-.form-group-container input:focus,
-.form-group-container textarea:focus,
-.form-group-container select:focus {
+.form-group select:focus {
   outline: none;
   border-color: var(--editorial-black);
   background: var(--editorial-white);
@@ -386,17 +376,6 @@ select {
   font-size: clamp(34px, 5vw, 74px);
   line-height: 0.86;
   color: var(--editorial-black);
-}
-.home-hero-meta {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-top: 1px solid var(--editorial-black);
-}
-.home-hero-meta > div {
-  padding: 22px;
-}
-.home-hero-meta > div + div {
-  border-left: 1px solid var(--editorial-black);
 }
 .home-actions {
   display: flex;
