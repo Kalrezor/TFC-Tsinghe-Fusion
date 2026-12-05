@@ -19,6 +19,7 @@ import {
   serverTimestamp,
 } from "firebase/firestore";
 import { auth, db } from "../firebase";
+import { callFunction } from "./cloudFunctions";
 
 // Crea la ficha de Firestore si la cuenta no la tiene (por ejemplo, cuentas
 // creadas desde la consola de Firebase). Devuelve los datos de la ficha.
@@ -313,17 +314,10 @@ class AuthService {
   // Cloud Function; el navegador solo envía el email.
   async requestPasswordReset(email) {
     try {
-      const response = await fetch(
-        "https://us-central1-digitalizacion-tsinge-fusion.cloudfunctions.net/sendPasswordResetEmail",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email }),
-        },
-      );
-
-      const data = await response.json().catch(() => null);
-      if (!response.ok) {
+      const { ok, data } = await callFunction("sendPasswordResetEmail", {
+        body: { email },
+      });
+      if (!ok) {
         return {
           success: false,
           error: data?.error || "Error al enviar el email de recuperación",
@@ -344,39 +338,25 @@ class AuthService {
   async resetPasswordWithToken(email, token, newPassword) {
     try {
       // La Cloud Function valida el token y cambia la contraseña con Admin SDK.
-      const response = await fetch(
-        "https://us-central1-digitalizacion-tsinge-fusion.cloudfunctions.net/resetPasswordWithToken",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            email: email,
-            newPassword: newPassword,
-            token: token.toUpperCase(),
-          }),
-        },
+      const { ok, status, data } = await callFunction(
+        "resetPasswordWithToken",
+        { body: { email, newPassword, token: token.toUpperCase() } },
       );
 
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => null);
-        console.error(
-          "Error reseteando contraseña:",
-          errorData || response.statusText,
-        );
+      if (!ok) {
+        console.error("Error reseteando contraseña:", data || status);
         return {
           success: false,
-          error: errorData?.error || "Error al resetear la contraseña",
+          error: data?.error || "Error al resetear la contraseña",
         };
       }
-
-      const data = await response.json().catch(() => ({}));
 
       // El Cloud Function se encarga de eliminar el documento de reset
       // No necesitamos eliminarlo desde el cliente
 
       return {
         success: true,
-        message: data.message || "Contraseña actualizada exitosamente",
+        message: data?.message || "Contraseña actualizada exitosamente",
       };
     } catch (error) {
       console.error("Error validando token:", error.message);

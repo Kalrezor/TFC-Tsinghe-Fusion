@@ -2,10 +2,7 @@
 // Si hay sesión iniciada se envía el ID token para que la función sepa
 // quién hace la petición.
 
-import { auth } from "../firebase";
-
-const FUNCTIONS_BASE_URL =
-  "https://us-central1-digitalizacion-tsinge-fusion.cloudfunctions.net";
+import { auth, functionsBaseUrl } from "../firebase";
 
 export async function callFunction(name, { method = "POST", body } = {}) {
   const headers = {};
@@ -14,7 +11,7 @@ export async function callFunction(name, { method = "POST", body } = {}) {
   const user = auth.currentUser;
   if (user) headers.Authorization = `Bearer ${await user.getIdToken()}`;
 
-  const response = await fetch(`${FUNCTIONS_BASE_URL}/${name}`, {
+  const response = await fetch(`${functionsBaseUrl}/${name}`, {
     method,
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),
