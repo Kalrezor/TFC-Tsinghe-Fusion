@@ -424,16 +424,33 @@ class ChatbotContextService {
     if (!result.success) return "No pude consultar tus reservas ahora mismo.";
     const period = getRequestedPeriod(message, history);
     if (period.type === "invalid") return INVALID_DATE_MESSAGE;
-    const reservations = this.filterReservationsByPeriod(
-      result.reservations,
-      period,
-    );
+    // "¿Cuáles son mis reservas?" sin fecha: las de hoy en adelante, no solo
+    // las de hoy
+    const upcoming =
+      period.type === "day" && !getExplicitRequestedDate(message);
+    const reservations = upcoming
+      ? result.reservations
+          .filter(
+            (reservation) =>
+              (reservation.reservationDate || reservation.date || "") >=
+              todayString(),
+          )
+          .sort((a, b) =>
+            `${a.reservationDate || a.date} ${a.reservationTime || a.time}`.localeCompare(
+              `${b.reservationDate || b.date} ${b.reservationTime || b.time}`,
+            ),
+          )
+      : this.filterReservationsByPeriod(result.reservations, period);
     if (!reservations.length) {
-      return `No tienes reservas propias registradas para ${period.label} (${period.from}${period.from !== period.to ? ` a ${period.to}` : ""}).`;
+      return upcoming
+        ? "No tienes reservas a partir de hoy."
+        : `No tienes reservas propias registradas para ${period.label} (${period.from}${period.from !== period.to ? ` a ${period.to}` : ""}).`;
     }
 
     return [
-      `Tus reservas para ${period.label} (${period.from}${period.from !== period.to ? ` a ${period.to}` : ""}):`,
+      upcoming
+        ? "Tus próximas reservas:"
+        : `Tus reservas para ${period.label} (${period.from}${period.from !== period.to ? ` a ${period.to}` : ""}):`,
       compactList(
         reservations,
         (reservation) =>
