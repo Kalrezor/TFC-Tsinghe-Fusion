@@ -3,7 +3,10 @@
 
 import React, { useState } from "react";
 import { useNavigate, Link, useSearchParams } from "react-router-dom";
-import { toastSuccess, toastError } from "../../services/ToastService/ToastService";
+import {
+  toastSuccess,
+  toastError,
+} from "../../services/ToastService/ToastService";
 import AuthService from "../../services/AuthService";
 
 const Login = () => {
@@ -32,7 +35,7 @@ const Login = () => {
       toastSuccess("Sesión iniciada correctamente");
       setEmail("");
       setPassword("");
-      navigate(nextPath ? nextPath : "/home", { replace: true });
+      navigate(nextPath || "/", { replace: true });
     } else {
       toastError(result.error || "Error al iniciar sesión");
     }
@@ -47,8 +50,8 @@ const Login = () => {
 
       if (result.success) {
         toastSuccess("Inicio de sesión con Google exitoso");
-        if (result.requiresPassword) {
-          sessionStorage.setItem("googlePasswordSetupPending", "true");
+        if (result.needsProfile) {
+          sessionStorage.setItem("profileSetupPending", "true");
           navigate(
             `/forgot-password?email=${encodeURIComponent(
               result.user.email,
@@ -56,7 +59,7 @@ const Login = () => {
             { replace: true },
           );
         } else {
-          navigate(nextPath ? nextPath : "/home", { replace: true });
+          navigate(nextPath || "/", { replace: true });
         }
       } else if (result.canceledByUser) {
         // El usuario cerró la ventana de Google sin elegir cuenta.

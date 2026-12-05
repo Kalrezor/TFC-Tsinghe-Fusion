@@ -1,10 +1,15 @@
 // Vista: ForgotPassword.js
 // Recuperación de contraseña con código
-// También se usa para usuarios Google que crean contraseña local
+// También se usa para completar el perfil tras entrar con Google:
+// teléfono obligatorio y contraseña opcional
 
 import React, { useEffect, useState } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
-import { toastSuccess, toastError, toastInfo } from "../../../services/ToastService/ToastService";
+import {
+  toastSuccess,
+  toastError,
+  toastInfo,
+} from "../../../services/ToastService/ToastService";
 import AuthService from "../../../services/AuthService";
 import styles from "./ForgotPassword.module.css";
 
@@ -110,36 +115,44 @@ const ForgotPassword = () => {
       }
     }
 
-    if (!newPassword) {
-      toastError("Ingresa una nueva contraseña");
-      return;
-    }
+    // Al completar el perfil de Google la contraseña es opcional
+    const passwordRequired = !isGoogleSetup || newPassword || confirmPassword;
+    if (passwordRequired) {
+      if (!newPassword) {
+        toastError("Ingresa una nueva contraseña");
+        return;
+      }
 
-    if (newPassword.length < 6) {
-      toastError("La contraseña debe tener al menos 6 caracteres");
-      return;
-    }
+      if (newPassword.length < 6) {
+        toastError("La contraseña debe tener al menos 6 caracteres");
+        return;
+      }
 
-    if (!confirmPassword) {
-      toastError("Confirma tu nueva contraseña");
-      return;
-    }
+      if (!confirmPassword) {
+        toastError("Confirma tu nueva contraseña");
+        return;
+      }
 
-    if (newPassword !== confirmPassword) {
-      toastError("Las contraseñas no coinciden");
-      return;
+      if (newPassword !== confirmPassword) {
+        toastError("Las contraseñas no coinciden");
+        return;
+      }
     }
 
     setLoading(true);
 
     try {
       const result = isGoogleSetup
-        ? await AuthService.completeProfile(phone.trim(), newPassword)
+        ? await AuthService.completeProfile(phone.trim(), newPassword || null)
         : await AuthService.resetPasswordWithToken(email, token, newPassword);
 
       if (result.success) {
-        sessionStorage.removeItem("googlePasswordSetupPending");
-        toastSuccess("Contraseña actualizada exitosamente");
+        sessionStorage.removeItem("profileSetupPending");
+        toastSuccess(
+          isGoogleSetup
+            ? "Perfil completado"
+            : "Contraseña actualizada exitosamente",
+        );
         setTimeout(() => {
           navigate(isGoogleSetup ? "/dashboard" : "/login");
         }, 2000);
@@ -162,7 +175,7 @@ const ForgotPassword = () => {
           </h1>
           <p>
             {isGoogleSetup
-              ? "Proporciona tu número de teléfono y crea una contraseña"
+              ? "Añade tu teléfono para poder reservar. La contraseña es opcional: sirve para entrar también con tu email."
               : step === 1
                 ? "Introduce tu email para recibir un código"
                 : "Introduce el código y tu nueva contraseña"}
@@ -240,7 +253,9 @@ const ForgotPassword = () => {
             )}
 
             <div className="form-group">
-              <label>Nueva Contraseña</label>
+              <label>
+                {isGoogleSetup ? "Contraseña (opcional)" : "Nueva Contraseña"}
+              </label>
               <input
                 type="password"
                 placeholder="Mínimo 6 caracteres"
@@ -264,13 +279,17 @@ const ForgotPassword = () => {
               disabled={loading}
               className={`btn btn-primary ${styles.fullWidthButton}`}
             >
-              {loading ? "Actualizando..." : "Actualizar Contraseña"}
+              {loading
+                ? "Guardando..."
+                : isGoogleSetup
+                  ? "Guardar y continuar"
+                  : "Actualizar Contraseña"}
             </button>
           </form>
         )}
 
         <div className="editorial-auth-links">
-          {step === 1 ? (
+          {isGoogleSetup ? null : step === 1 ? (
             <>
               ¿Recuerdas tu contraseña? <Link to="/login">Inicia sesión</Link>
             </>

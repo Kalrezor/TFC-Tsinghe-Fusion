@@ -1,7 +1,6 @@
 // Modelo: AuthService.js
-// Este archivo contiene la lógica de negocio para la autenticación usando Firebase Auth.
-// Maneja el login de usuarios, incluyendo soporte para autenticación de doble factor (MFA).
-// Ahora extendido para incluir Firestore y gestión de roles de usuario.
+// Registro, inicio de sesión (email o Google) y ficha del usuario en
+// Firestore (users/{uid}).
 
 import {
   signInWithEmailAndPassword,
@@ -20,6 +19,25 @@ import {
 } from "firebase/firestore";
 import { auth, db } from "../firebase";
 
+// Crea la ficha de Firestore si la cuenta no la tiene (por ejemplo, cuentas
+// creadas desde la consola de Firebase). Devuelve los datos de la ficha.
+const ensureUserDoc = async (user, extra = {}) => {
+  const userDocRef = doc(db, "users", user.uid);
+  const snap = await getDoc(userDocRef);
+  if (snap.exists()) return snap.data();
+
+  const data = {
+    email: user.email,
+    name: user.displayName || "",
+    role: "comensal",
+    status: "active",
+    createdAt: serverTimestamp(),
+    ...extra,
+  };
+  await setDoc(userDocRef, data);
+  return data;
+};
+
 class AuthService {
   // Método para login con email y contraseña
   async loginWithEmail(email, password) {
@@ -30,6 +48,7 @@ class AuthService {
         password,
       );
       const user = userCredential.user;
+      await ensureUserDoc(user);
       return { success: true, user };
     } catch (error) {
       // Si el usuario no tiene contraseña pero existe con Google
@@ -110,33 +129,19 @@ class AuthService {
         await updateProfile(user, { displayName: name.trim() });
       }
 
-      // 2. Verificar si ya existe documento en Firestore (creado por admin)
-      // Si existe, actualizar; si no, crear nuevo
-      const userDocRef = doc(db, "users", user.uid);
-      const existingDoc = await getDoc(userDocRef);
-
-      if (existingDoc.exists()) {
-        // El usuario ya existía (creado por admin), actualizar como verificado
-        await updateDoc(userDocRef, {
-          name: name.trim(),
-          phone: phone.trim(),
-          status: "active",
-          emailVerified: true, // El usuario verificó su correo
-          role: existingDoc.data().role || "comensal", // Mantener rol original
-        });
-      } else {
-        // Nuevo usuario, crear documento
-        const userData = {
+      // 2. Crear su ficha en Firestore. Se usa merge por si ya existiera.
+      await setDoc(
+        doc(db, "users", user.uid),
+        {
           email: user.email,
           name: name.trim(),
           phone: phone.trim(),
           role: "comensal",
           status: "active",
           createdAt: serverTimestamp(),
-          emailVerified: true, // Usuario verificado al registrarse personalmente
-        };
-        await setDoc(userDocRef, userData);
-      }
+        },
+        { merge: true },
+      );
 
       return { success: true, user };
     } catch (error) {
@@ -188,31 +193,8 @@ class AuthService {
     return auth.currentUser;
   }
 
-  // Nuevo: Método para obtener el rol del usuario desde Firestore
-  async getUserRole(uid) {
-    try {
-      const userDoc = await getDoc(doc(db, "users", uid));
-      if (userDoc.exists()) {
-        return userDoc.data().role; // 'admin' o 'comensal'
-      } else {
-        // Si no existe, crear con valores por defecto
-        const currentUser = auth.currentUser;
-        await setDoc(doc(db, "users", uid), {
-          email: currentUser.email,
-          name: currentUser.displayName || "Usuario",
-          role: "comensal",
-          status: "active",
-          createdAt: serverTimestamp(),
-        });
-        return "comensal";
-      }
-    } catch (error) {
-      console.error("Error obteniendo rol de usuario:", error);
-      return "comensal"; // Fallback
-    }
-  }
-
-  // Nuevo: Método para completar perfil (teléfono y contraseña opcional)
+  // Completa la ficha tras entrar con Google: teléfono obligatorio y
+  // contraseña opcional (para poder entrar también con email).
   async completeProfile(phone, password = null) {
     try {
       const currentUser = auth.currentUser;
@@ -221,17 +203,12 @@ class AuthService {
       }
 
       const userDocRef = doc(db, "users", currentUser.uid);
-      const updateData = {
-        phone: phone.trim(),
-        profileCompleted: true,
-      };
+      // Primero el teléfono, para no perderlo si falla la contraseña
+      await updateDoc(userDocRef, { phone: phone.trim() });
 
       if (password) {
         await updatePassword(currentUser, password);
-        updateData.passwordConfigured = true;
       }
-
-      await updateDoc(userDocRef, updateData);
 
       return { success: true };
     } catch (error) {
@@ -247,38 +224,17 @@ class AuthService {
       const userCredential = await signInWithPopup(auth, googleProvider);
       const user = userCredential.user;
 
-      // Verificar si el usuario existe en Firestore
-      const userDoc = await getDoc(doc(db, "users", user.uid));
-      let isNewUser = false;
+      const profile = await ensureUserDoc(user, {
+        name: user.displayName || "",
+        photoURL: user.photoURL || null,
+      });
 
-      if (!userDoc.exists()) {
-        isNewUser = true;
-        // Crear documento del usuario con rol 'comensal' por defecto
-        await setDoc(doc(db, "users", user.uid), {
-          email: user.email,
-          name: user.displayName,
-          role: "comensal",
-          status: "active",
-          photoURL: user.photoURL,
-          createdAt: serverTimestamp(),
-        });
-      }
-
-      // Verificar si el usuario ya configuró su contraseña
-      const passwordConfigured = userDoc.exists()
-        ? userDoc.data().passwordConfigured
-        : false;
-
-      // Requerir contraseña solo si es nuevo usuario
-      // o si es un usuario existente que aún no ha configurado contraseña
-      const requiresPassword = isNewUser || !passwordConfigured;
-
+      // Solo hay que completar datos si falta el teléfono, que es lo que
+      // se necesita para reservar.
       return {
         success: true,
         user,
-        isNewUser,
-        requiresPassword,
-        passwordConfigured,
+        needsProfile: !profile.phone,
       };
     } catch (error) {
       console.error("Error en login con Google:", error);

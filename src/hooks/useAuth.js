@@ -1,98 +1,65 @@
 // Controlador: useAuth.js
-// Este hook personalizado maneja la lógica de control para la autenticación.
-// Gestiona el estado del login, errores, y llamadas al modelo AuthService.
-// Ahora extendido para incluir el rol del usuario, su nombre y email desde Firestore.
+// Sesión del usuario y su ficha de Firestore (users/{uid}): rol y nombre.
+// La ficha se escucha en tiempo real, así que los cambios (por ejemplo, la
+// ficha que se crea justo después del registro) se ven sin recargar.
 
 import { useState, useEffect } from "react";
+import { doc, onSnapshot } from "firebase/firestore";
 import { auth, db } from "../firebase";
-import { doc, getDoc } from "firebase/firestore";
 import AuthService from "../services/AuthService";
 
 const useAuth = () => {
-  // Estado para el usuario actual
   const [user, setUser] = useState(null);
-  // Estado para el nombre del usuario desde Firestore
-  const [userName, setUserName] = useState(null);
-  // Estado para el email del usuario
-  const [userEmail, setUserEmail] = useState(null);
-  // Estado para el rol del usuario
-  const [role, setRole] = useState(null);
-  // Estado para indicar si está cargando
-  const [loading, setLoading] = useState(true);
-  // Estado para errores
+  const [authReady, setAuthReady] = useState(false);
+  // Ficha de Firestore junto al uid al que pertenece, para no mezclar la
+  // de una sesión anterior con la actual.
+  const [profile, setProfile] = useState({ uid: null, data: null });
   const [error, setError] = useState(null);
 
-  // Efecto para escuchar cambios en el estado de autenticación
   useEffect(() => {
-    const unsubscribe = auth.onAuthStateChanged(async (currentUser) => {
+    const unsubscribe = auth.onAuthStateChanged((currentUser) => {
       setUser(currentUser);
-      if (currentUser) {
-        // Guardar el email
-        setUserEmail(currentUser.email);
-
-        // Obtener el rol desde Firestore
-        const userRole = await AuthService.getUserRole(currentUser.uid);
-        setRole(userRole);
-
-        // Obtener el nombre desde Firestore
-        try {
-          const userDoc = await getDoc(doc(db, "users", currentUser.uid));
-          if (userDoc.exists()) {
-            setUserName(userDoc.data().name);
-          }
-        } catch (err) {
-          console.error("Error obteniendo nombre del usuario:", err);
-        }
-      } else {
-        setRole(null);
-        setUserName(null);
-        setUserEmail(null);
-      }
-      setLoading(false);
+      setAuthReady(true);
     });
-
-    // Cleanup: desuscribirse cuando el componente se desmonte
     return () => unsubscribe();
   }, []);
 
-  // Función para manejar el login
-  const login = async (email, password) => {
-    setLoading(true);
-    setError(null);
-    const result = await AuthService.loginWithEmail(email, password);
-    setLoading(false);
+  const uid = user?.uid || null;
 
-    if (result.success) {
-      setUser(result.user);
-      // El rol y nombre se establecen en el useEffect
-      return { success: true };
-    } else {
-      setError(result.error);
-      return { success: false, error: result.error };
+  useEffect(() => {
+    if (!uid) {
+      setProfile({ uid: null, data: null });
+      return undefined;
     }
-  };
 
-  // Función para logout
+    return onSnapshot(
+      doc(db, "users", uid),
+      (snap) => setProfile({ uid, data: snap.exists() ? snap.data() : null }),
+      (err) => {
+        console.error("Error leyendo la ficha del usuario:", err);
+        setProfile({ uid, data: null });
+      },
+    );
+  }, [uid]);
+
+  const profileLoaded = !uid || profile.uid === uid;
+  const data = profileLoaded ? profile.data : null;
+
   const logout = async () => {
     const result = await AuthService.logout();
-    if (result.success) {
-      setUser(null);
-      setRole(null);
-      setUserName(null);
-      setUserEmail(null);
-    } else {
-      setError(result.error);
-    }
+    if (!result.success) setError(result.error);
   };
 
   return {
     user,
-    userName,
-    userEmail,
-    role,
-    loading,
+    userName: data?.name || user?.displayName || null,
+    userEmail: user?.email || null,
+    role: uid ? (data?.role === "admin" ? "admin" : "comensal") : null,
+    // initializing: aún no se sabe si hay sesión (solo al arrancar la app).
+    // loading: además se está leyendo la ficha del usuario.
+    initializing: !authReady,
+    loading: !authReady || !profileLoaded,
     error,
-    login,
     logout,
   };
 };

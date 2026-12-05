@@ -92,14 +92,15 @@ const ProtectedRoute = ({ children, isAuthenticated, loading }) => {
 
 // ── App Principal ───────────────────────────────────────────────────────────
 function App() {
-  const { user, userName, userEmail, role, loading, logout } = useAuth();
+  const { user, userName, userEmail, role, loading, initializing, logout } =
+    useAuth();
   const [chatbotSettings, setChatbotSettings] = useState(
     DEFAULT_CHATBOT_SETTINGS,
   );
 
   const isAuthenticated = !!user;
   const needsGooglePasswordSetup =
-    sessionStorage.getItem("googlePasswordSetupPending") === "true";
+    sessionStorage.getItem("profileSetupPending") === "true";
   const chatbotRole = normalizeChatbotRole(role);
   const isChatbotEnabled = chatbotSettings[chatbotRole] !== false;
 
@@ -136,8 +137,10 @@ function App() {
     });
   };
 
-  // IMPORTANTE: El chequeo de loading debe ir AQUÍ dentro
-  if (loading) {
+  // Solo al arrancar. Mientras se lee la ficha del usuario el router sigue
+  // montado (las rutas muestran su propia pantalla de carga); si se
+  // desmontara, se perderían las navegaciones hechas en ese momento.
+  if (initializing) {
     return <LoadingScreen />;
   }
 

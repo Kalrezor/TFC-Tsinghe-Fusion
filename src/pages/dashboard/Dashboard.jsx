@@ -217,12 +217,9 @@ const Dashboard = ({
     }
   }, [location.search, availableOptions, selectOption]);
 
-  // Proteger acceso si el usuario tiene cambio de contrasena pendiente (Google)
+  // Si entró con Google y aún le falta el teléfono, completar antes el perfil
   useEffect(() => {
-    const hasPasswordPending = sessionStorage.getItem(
-      "googlePasswordSetupPending",
-    );
-    if (hasPasswordPending) {
+    if (sessionStorage.getItem("profileSetupPending")) {
       // Obtener el email del usuario actual
       const email = userEmail || "";
       navigate(
