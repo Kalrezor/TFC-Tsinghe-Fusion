@@ -340,6 +340,25 @@
   color: #555555;
   font-size: 14px;
 }
+.my-reservation-cancel {
+  align-self: flex-start;
+  margin-top: 12px;
+  padding: 8px 14px;
+  border: 1px solid #721c24;
+  border-radius: 8px;
+  background: transparent;
+  color: #721c24;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+.my-reservation-cancel:hover:not(:disabled) {
+  background: #f8d7da;
+}
+.my-reservation-cancel:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
 .tables-management {
   max-width: 1200px;
   min-height: 100vh;
