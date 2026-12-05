@@ -9,6 +9,7 @@ import {
   GoogleAuthProvider,
   updatePassword,
   updateProfile,
+  sendEmailVerification,
 } from "firebase/auth";
 import {
   doc,
@@ -37,6 +38,10 @@ const ensureUserDoc = async (user, extra = {}) => {
   await setDoc(userDocRef, data);
   return data;
 };
+
+// Página a la que vuelve el usuario tras pulsar el enlace de verificación
+const getVerificationContinueUrl = () =>
+  `${window.location.origin}/dashboard?section=reservas`;
 
 class AuthService {
   // Método para login con email y contraseña
@@ -143,6 +148,17 @@ class AuthService {
         { merge: true },
       );
 
+      // 3. Correo de verificación (lo envía Firebase). Si falla, el registro
+      // sigue siendo válido y se puede reenviar desde el formulario de reserva.
+      try {
+        await this.sendVerificationEmail();
+      } catch (verificationError) {
+        console.warn(
+          "No se pudo enviar el correo de verificación:",
+          verificationError,
+        );
+      }
+
       return { success: true, user };
     } catch (error) {
       console.error("❌ Error en registro:", error.code, error.message);
@@ -186,6 +202,29 @@ class AuthService {
       console.error("Error en logout:", error);
       return { success: false, error: error.message };
     }
+  }
+
+  // Envía (o reenvía) el correo para confirmar el email de la cuenta.
+  async sendVerificationEmail() {
+    const currentUser = auth.currentUser;
+    if (!currentUser) throw new Error("Usuario no autenticado");
+    auth.languageCode = "es";
+    await sendEmailVerification(currentUser, {
+      url: getVerificationContinueUrl(),
+    });
+  }
+
+  // Vuelve a leer la cuenta para saber si ya confirmó el email. Si lo ha
+  // hecho, renueva el token para que las reglas de Firestore lo vean.
+  async refreshEmailVerified() {
+    const currentUser = auth.currentUser;
+    if (!currentUser) return false;
+    await currentUser.reload();
+    if (auth.currentUser?.emailVerified) {
+      await auth.currentUser.getIdToken(true);
+      return true;
+    }
+    return false;
   }
 
   // Método para obtener el usuario actual

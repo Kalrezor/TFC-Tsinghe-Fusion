@@ -2,7 +2,11 @@ import React, { useEffect, useState } from "react";
 import { doc, getDoc } from "firebase/firestore";
 import { db } from "../../firebase";
 import useAuth from "../../hooks/useAuth";
-import { toastError, toastSuccess } from "../../services/ToastService/ToastService";
+import AuthService from "../../services/AuthService";
+import {
+  toastError,
+  toastSuccess,
+} from "../../services/ToastService/ToastService";
 import ReservationTableService, {
   RESERVATION_TIMES,
   getShiftFromTime,
@@ -19,6 +23,57 @@ const ReservationFormComensal = () => {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(null);
   const [error, setError] = useState(null);
+  const [emailVerified, setEmailVerified] = useState(!!user?.emailVerified);
+  const [verifyBusy, setVerifyBusy] = useState(false);
+
+  // El estado de verificación que guarda el navegador puede estar
+  // desactualizado (por ejemplo, si confirmó el email en otra pestaña), así
+  // que se comprueba una vez al abrir el formulario.
+  useEffect(() => {
+    if (!user) return;
+    if (user.emailVerified) {
+      setEmailVerified(true);
+      return;
+    }
+    AuthService.refreshEmailVerified()
+      .then(setEmailVerified)
+      .catch(() => {});
+  }, [user]);
+
+  const handleResendVerification = async () => {
+    setVerifyBusy(true);
+    try {
+      await AuthService.sendVerificationEmail();
+      toastSuccess(`Te hemos enviado el correo a ${userEmail}.`);
+    } catch (err) {
+      toastError(
+        err?.code === "auth/too-many-requests"
+          ? "Has pedido varios correos seguidos. Espera unos minutos."
+          : "No se pudo enviar el correo. Inténtalo más tarde.",
+      );
+    } finally {
+      setVerifyBusy(false);
+    }
+  };
+
+  const handleCheckVerification = async () => {
+    setVerifyBusy(true);
+    try {
+      const verified = await AuthService.refreshEmailVerified();
+      setEmailVerified(verified);
+      if (verified) {
+        toastSuccess("Email confirmado. Ya puedes reservar.");
+      } else {
+        toastError(
+          "Tu email aún no aparece como confirmado. Pulsa el enlace del correo.",
+        );
+      }
+    } catch {
+      toastError("No se pudo comprobar. Inténtalo de nuevo.");
+    } finally {
+      setVerifyBusy(false);
+    }
+  };
 
   useEffect(() => {
     const loadPhone = async () => {
@@ -61,6 +116,10 @@ const ReservationFormComensal = () => {
     }
     if (!user) {
       setError("Usuario no autenticado.");
+      return;
+    }
+    if (!emailVerified) {
+      setError("Confirma tu email para poder reservar.");
       return;
     }
     if (!date) {
@@ -122,6 +181,34 @@ const ReservationFormComensal = () => {
   return (
     <div className="comensal-reservation-form">
       <h2 className="comensal-reservation-title">Crear reserva</h2>
+
+      {!emailVerified && (
+        <div className="comensal-verify-banner" role="status">
+          <p className="comensal-verify-text">
+            <strong>Confirma tu email para poder reservar.</strong> Te enviamos
+            un enlace a {userEmail}. Si no lo encuentras, revisa la carpeta de
+            spam o pide otro.
+          </p>
+          <div className="comensal-verify-actions">
+            <button
+              type="button"
+              onClick={handleResendVerification}
+              disabled={verifyBusy}
+              className="comensal-verify-button"
+            >
+              Reenviar correo
+            </button>
+            <button
+              type="button"
+              onClick={handleCheckVerification}
+              disabled={verifyBusy}
+              className="comensal-verify-button"
+            >
+              Ya lo he confirmado
+            </button>
+          </div>
+        </div>
+      )}
 
       <div className="comensal-reservation-card">
         <form noValidate onSubmit={handleSubmit}>
@@ -206,7 +293,7 @@ const ReservationFormComensal = () => {
               </div>
               <button
                 type="submit"
-                disabled={loading}
+                disabled={loading || !emailVerified}
                 className="comensal-reservation-submit"
               >
                 {loading ? "Creando reserva..." : "Solicitar reserva"}

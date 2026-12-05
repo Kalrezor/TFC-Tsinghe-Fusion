@@ -285,6 +285,45 @@
   cursor: pointer;
   font-weight: 700;
 }
+.comensal-reservation-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.comensal-verify-banner {
+  margin-bottom: 20px;
+  padding: 16px 18px;
+  border: 1px solid #ffeeba;
+  border-radius: 12px;
+  background: #fff9e6;
+}
+.comensal-verify-text {
+  margin: 0 0 12px;
+  color: #5c4500;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.comensal-verify-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.comensal-verify-button {
+  padding: 8px 14px;
+  border: 1px solid #5c4500;
+  border-radius: 8px;
+  background: transparent;
+  color: #5c4500;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+.comensal-verify-button:hover:not(:disabled) {
+  background: #ffeeba;
+}
+.comensal-verify-button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
 .my-reservations-loading {
   padding: 24px;
   text-align: center;

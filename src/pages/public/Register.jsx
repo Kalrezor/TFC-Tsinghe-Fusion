@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
-import { toastSuccess, toastError } from "../../services/ToastService/ToastService";
+import {
+  toastSuccess,
+  toastError,
+} from "../../services/ToastService/ToastService";
 import AuthService from "../../services/AuthService";
 
 const Register = () => {
@@ -102,7 +105,9 @@ const Register = () => {
       );
 
       if (result.success) {
-        toastSuccess("Registro completado correctamente");
+        toastSuccess(
+          "Registro completado. Te hemos enviado un correo para confirmar tu email.",
+        );
         setTimeout(() => navigate("/login"), 2000);
       } else {
         toastError(getRegisterErrorMessage(result));

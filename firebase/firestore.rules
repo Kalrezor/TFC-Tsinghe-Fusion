@@ -118,8 +118,10 @@ service cloud.firestore {
       allow read:   if isAdmin() ||
                        isLoggedIn() && resource.data.userId == request.auth.uid;
 
+      // El comensal necesita el email confirmado para reservar
       allow create: if isAdmin() ||
                        isLoggedIn() &&
+                       request.auth.token.email_verified == true &&
                        request.resource.data.userId == request.auth.uid &&
                        request.resource.data.status == "pendiente";
 
