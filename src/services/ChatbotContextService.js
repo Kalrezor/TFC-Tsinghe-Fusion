@@ -1,10 +1,8 @@
 import plateService from "./PlateService";
 import offerService from "./OfferService";
 import reservationService from "./ReservationService";
-import tableService from "./TableService";
 import tableAvailabilityService from "./TableAvailabilityService";
 import reservationTableService from "./ReservationTableService";
-import { CONTACT_RESTAURANT } from "./reservationConstants";
 import { toLocalDateString, todayLocalDateString } from "./dateUtils";
 
 const normalizeText = (value = "") =>
@@ -48,6 +46,9 @@ const isSimilarWord = (word, target) => {
   const normalizedTarget = normalizeText(target);
 
   if (normalizedWord === normalizedTarget) return true;
+  // Las palabras cortas ("de", "la", "mes") solo valen si son exactas: con
+  // las reglas de abajo "de" pasaba por "descuento" y "la" por "libre".
+  if (normalizedWord.length < 4 || normalizedTarget.length < 4) return false;
   if (
     normalizedWord.includes(normalizedTarget) ||
     normalizedTarget.includes(normalizedWord)
@@ -59,6 +60,7 @@ const isSimilarWord = (word, target) => {
   const compactTarget = normalizedTarget.replace(/[aeiou]/g, "");
   if (
     compactTarget.length >= 3 &&
+    compactWord.length >= 3 &&
     (compactWord.includes(compactTarget) || compactTarget.includes(compactWord))
   ) {
     return true;
@@ -164,9 +166,8 @@ const getExplicitRequestedDate = (message = "", fallbackDate = new Date()) => {
     return `${year || fallbackDate.getFullYear()}-${String(MONTHS[monthName] + 1).padStart(2, "0")}-${day.padStart(2, "0")}`;
   }
 
-  const dayOnlyMatch = normalized.match(
-    /\b(?:el|dia|para|del|al)?\s*(\d{1,2})\b/,
-  );
+  // "el 12" o "dia 12". Un número suelto ("mesa para 4") son personas.
+  const dayOnlyMatch = normalized.match(/\b(?:el|dia)\s+(\d{1,2})\b/);
   if (dayOnlyMatch) {
     const day = Number(dayOnlyMatch[1]);
     if (day >= 1 && day <= 31) {
@@ -269,7 +270,64 @@ const compactList = (items, formatter, limit = 8) => {
   return `${visibleItems.join("\n")}${remaining > 0 ? `\n...y ${remaining} más.` : ""}`;
 };
 
+const RESERVATION_WORDS = [
+  "reserva",
+  "reservas",
+  "reservar",
+  "reseva",
+  "resevas",
+];
+const TABLE_WORDS = ["mesa", "mesas", "libre", "libres", "disponible"];
+const OFFER_WORDS = ["oferta", "ofertas", "descuento"];
+const MENU_TERMS = [
+  "postre",
+  "postres",
+  "bebida",
+  "bebidas",
+  "entrante",
+  "entrantes",
+  "arroz",
+  "arroces",
+  "sopa",
+  "sopas",
+  "ensalada",
+  "ensaladas",
+  "fideo",
+  "fideos",
+  "tallarines",
+  "pato",
+  "pollo",
+  "ternera",
+  "cerdo",
+  "marisco",
+  "mariscos",
+  "vegano",
+  "vegetariano",
+];
+const MENU_WORDS = [
+  "menu",
+  "carta",
+  "plato",
+  "platos",
+  "alergeno",
+  "alergenos",
+  "alergia",
+  "alergias",
+  "recomienda",
+  ...MENU_TERMS,
+];
+
+// Tema de un mensaje, en el orden en que se comprueba
+const getIntent = (message = "") => {
+  if (fuzzyIncludes(message, OFFER_WORDS)) return "offers";
+  if (fuzzyIncludes(message, RESERVATION_WORDS)) return "reservations";
+  if (fuzzyIncludes(message, TABLE_WORDS)) return "tables";
+  if (fuzzyIncludes(message, MENU_WORDS)) return "menu";
+  return null;
+};
+
 class ChatbotContextService {
+  // Tema de la última pregunta, para entender "¿y mañana?" o "¿y de cena?"
   getLastUserIntent(history = []) {
     const lastUserMessages = history
       .filter((item) => item.sender === "user")
@@ -278,204 +336,10 @@ class ChatbotContextService {
       .reverse();
 
     for (const previousMessage of lastUserMessages) {
-      if (
-        fuzzyIncludes(previousMessage, [
-          "reserva",
-          "reservas",
-          "reseva",
-          "resevas",
-        ])
-      ) {
-        return "reservations";
-      }
-      if (
-        fuzzyIncludes(previousMessage, [
-          "mesa",
-          "mesas",
-          "libre",
-          "libres",
-          "disponible",
-        ])
-      ) {
-        return "tables";
-      }
-      if (fuzzyIncludes(previousMessage, ["oferta", "ofertas", "descuento"])) {
-        return "offers";
-      }
-      if (
-        fuzzyIncludes(previousMessage, [
-          "menu",
-          "carta",
-          "plato",
-          "platos",
-          "postre",
-          "postres",
-          "bebida",
-          "bebidas",
-          "alergeno",
-          "alergenos",
-        ])
-      ) {
-        return "menu";
-      }
+      const intent = getIntent(previousMessage);
+      if (intent) return intent;
     }
-
     return null;
-  }
-
-  async buildContext({ message, role, user, history = [] }) {
-    const tasks = [];
-    const cleanMessage = normalizeText(message);
-    const effectiveRole = normalizeRole(role);
-    const isAdmin = effectiveRole === "admin";
-    const lastIntent = this.getLastUserIntent(history);
-
-    if (
-      fuzzyIncludes(cleanMessage, [
-        "menu",
-        "carta",
-        "plato",
-        "platos",
-        "postre",
-        "postres",
-        "bebida",
-        "bebidas",
-        "entrante",
-        "entrantes",
-        "arroz",
-        "arroces",
-        "sopa",
-        "sopas",
-        "ensalada",
-        "ensaladas",
-        "fideo",
-        "fideos",
-        "tallarines",
-        "pato",
-        "pollo",
-        "ternera",
-        "cerdo",
-        "marisco",
-        "mariscos",
-        "vegano",
-        "vegetariano",
-        "alergeno",
-        "alergenos",
-        "recomienda",
-        "recomendacion",
-      ]) ||
-      lastIntent === "menu"
-    ) {
-      tasks.push(this.getMenuContext());
-    }
-
-    if (
-      fuzzyIncludes(cleanMessage, ["oferta", "ofertas", "descuento"]) ||
-      lastIntent === "offers"
-    ) {
-      tasks.push(this.getOffersContext());
-    }
-
-    if (
-      fuzzyIncludes(cleanMessage, [
-        "reserva",
-        "reservas",
-        "reseva",
-        "resevas",
-      ]) ||
-      lastIntent === "reservations"
-    ) {
-      tasks.push(
-        isAdmin
-          ? this.getAdminReservationsContext(cleanMessage, history)
-          : this.getComensalReservationsContext(
-              user?.uid,
-              cleanMessage,
-              history,
-            ),
-      );
-    }
-
-    if (
-      isAdmin &&
-      (fuzzyIncludes(cleanMessage, [
-        "mesa",
-        "mesas",
-        "libre",
-        "libres",
-        "disponible",
-      ]) ||
-        lastIntent === "tables")
-    ) {
-      tasks.push(this.getAdminTablesContext(cleanMessage, history));
-    }
-
-    if (!tasks.length) {
-      tasks.push(this.getBasicNavigationContext(effectiveRole));
-    }
-
-    const results = await Promise.allSettled(tasks);
-    return results
-      .map((result) =>
-        result.status === "fulfilled"
-          ? result.value
-          : `No se pudo recuperar parte de la información. Si el problema persiste, ${CONTACT_RESTAURANT}.`,
-      )
-      .filter(Boolean)
-      .join("\n\n");
-  }
-
-  async getMenuContext() {
-    const [platesResult, categoriesResult, allergensResult] = await Promise.all(
-      [
-        plateService.getAllPlates(),
-        plateService.getAllCategories(),
-        plateService.getAllAllergens(),
-      ],
-    );
-
-    if (!platesResult.success)
-      return "Carta: no se pudo consultar ahora mismo.";
-
-    const categories = categoriesResult.success ? categoriesResult.data : [];
-    const allergens = allergensResult.success ? allergensResult.data : {};
-    const availablePlates = platesResult.data.filter(
-      (plate) => plate.disponible !== false,
-    );
-
-    return [
-      "CONTEXTO CARTA:",
-      `Categorías: ${categories.map((category) => category.nombre).join(", ") || "Sin categorías."}`,
-      "Platos disponibles destacados:",
-      compactList(
-        availablePlates,
-        (plate) => {
-          const allergenNames =
-            plate.alergenos
-              ?.map((id) => allergens[id]?.nombre)
-              .filter(Boolean)
-              .join(", ") || "sin alérgenos indicados";
-          return `- ${plate.nombre}: ${plate.descripcion || "Sin descripción"} (${plate.precio || "sin precio"} EUR). Alérgenos: ${allergenNames}`;
-        },
-        12,
-      ),
-    ].join("\n");
-  }
-
-  async getOffersContext() {
-    const result = await offerService.getActiveOffers();
-    if (!result.success)
-      return "Ofertas: no se pudieron consultar ahora mismo.";
-
-    return [
-      "CONTEXTO OFERTAS ACTIVAS:",
-      compactList(
-        result.offers,
-        (offer) =>
-          `- ${offer.title || offer.name || "Oferta"}: ${offer.description || "Sin descripción"}${offer.discount ? ` (${offer.discount}% descuento)` : ""}`,
-        10,
-      ),
-    ].join("\n");
   }
 
   filterReservationsByPeriod(reservations = [], period) {
@@ -486,182 +350,29 @@ class ChatbotContextService {
     });
   }
 
-  async getComensalReservationsContext(userId, message = "", history = []) {
-    if (!userId) return "Reservas del comensal: usuario no identificado.";
-    const result = await reservationService.getUserReservations(userId);
-    if (!result.success)
-      return "Reservas del comensal: no se pudieron consultar.";
-    const period = getRequestedPeriod(message, history);
-    const reservations = this.filterReservationsByPeriod(
-      result.reservations,
-      period,
-    );
-
-    return [
-      `CONTEXTO RESERVAS PROPIAS DEL COMENSAL (${period.label}: ${period.from} a ${period.to}):`,
-      `Total reservas propias: ${reservations.length}.`,
-      compactList(
-        reservations,
-        (reservation) =>
-          `- ${reservation.reservationDate || reservation.date || "sin fecha"} ${reservation.reservationTime || reservation.time || ""}: ${reservation.numberOfPeople || reservation.peopleCount || "?"} personas, estado ${reservation.status || "sin estado"}.`,
-        8,
-      ),
-    ].join("\n");
-  }
-
-  async getAdminReservationsContext(message = "", history = []) {
-    const period = getRequestedPeriod(message, history);
-    const shift = getRequestedShift(message, history);
-    const result =
-      period.type === "day"
-        ? await reservationTableService.getReservationsByDate(period.from, true)
-        : await reservationTableService.getReservationsByDateRange(
-            period.from,
-            period.to,
-            true,
-          );
-    if (!result.success) return "Reservas admin: no se pudieron consultar.";
-    const reservations = filterReservationsByShift(result.reservations, shift);
-
-    return [
-      `CONTEXTO ADMIN RESERVAS (${period.label}: ${period.from} a ${period.to}${shift ? `, turno ${shift}` : ""}):`,
-      `Total reservas: ${reservations.length}.`,
-      compactList(
-        reservations,
-        (reservation) =>
-          `- ${reservation.time || reservation.reservationTime || ""}: ${reservation.userName || "Sin nombre"}, ${reservation.peopleCount || reservation.numberOfPeople || "?"} personas, estado ${reservation.status || "sin estado"}, mesas ${(reservation.tableIds || []).join(", ") || reservation.tableId || "sin asignar"}.`,
-        12,
-      ),
-    ].join("\n");
-  }
-
-  async getAdminTablesContext(message = "", history = []) {
-    const requestedDate = getRequestedDate(message, history);
-    const currentHour = new Date().getHours();
-    const shift = currentHour >= 18 ? "cena" : "comida";
-    const [statsResult, statusResult] = await Promise.all([
-      tableService.getTableStats(),
-      tableAvailabilityService.getTableStatusByDateAndShift(
-        requestedDate,
-        shift,
-      ),
-    ]);
-
-    if (!statsResult.success && !statusResult.success) {
-      return "Mesas admin: no se pudieron consultar.";
-    }
-
-    const stats = statsResult.stats;
-    const tables = statusResult.tables;
-
-    return [
-      `CONTEXTO ADMIN MESAS (${requestedDate}, turno ${shift}):`,
-      stats
-        ? `Resumen: ${stats.total} mesas, ${stats.active} activas, ${stats.inactive} inactivas.`
-        : "",
-      tables
-        ? `Libres: ${tables.active.length}. Ocupadas: ${tables.reserved.length}. Inactivas: ${tables.inactive.length}.`
-        : "",
-      tables
-        ? `Mesas libres: ${tables.active.map((table) => table.number || table.tableNumber || table.id).join(", ") || "ninguna"}.`
-        : "",
-    ]
-      .filter(Boolean)
-      .join("\n");
-  }
-
-  getBasicNavigationContext(role) {
-    return [
-      "CONTEXTO NAVEGACIÓN:",
-      "- /menu muestra la carta pública con platos y alérgenos.",
-      "- /dashboard?section=reservas permite gestionar reservas del comensal.",
-      "- /dashboard?section=preview-menu permite ver carta desde el panel.",
-      role === "admin"
-        ? "- Admin: /dashboard permite acceder a menú, mesas, ofertas y reservas internas."
-        : "- Comensal: puede consultar sus reservas y crear nuevas desde su panel.",
-    ].join("\n");
-  }
-
   async buildLocalAnswer({ message, role, user, history = [] }) {
     const cleanMessage = normalizeText(message);
     const isAdmin = normalizeRole(role) === "admin";
-    const lastIntent = this.getLastUserIntent(history);
+    // El tema de la pregunta actual manda; el anterior solo se usa si esta
+    // no tiene tema propio ("¿y mañana?").
+    const intent = getIntent(cleanMessage) || this.getLastUserIntent(history);
 
-    if (
-      fuzzyIncludes(cleanMessage, ["oferta", "ofertas", "descuento"]) ||
-      lastIntent === "offers"
-    ) {
-      return this.answerOffers();
+    switch (intent) {
+      case "offers":
+        return this.answerOffers();
+      case "reservations":
+        return isAdmin
+          ? this.answerAdminReservations(cleanMessage, history)
+          : this.answerComensalReservations(user?.uid, cleanMessage, history);
+      case "tables":
+        return isAdmin
+          ? this.answerAdminTables(cleanMessage, history)
+          : "Para consultar disponibilidad concreta, entra en tu panel y crea una reserva indicando fecha, hora y número de personas.";
+      case "menu":
+        return this.answerMenu(cleanMessage);
+      default:
+        return "Puedo ayudarte con carta, platos, alérgenos, reservas, mesas, ofertas y navegación del restaurante.";
     }
-
-    if (
-      fuzzyIncludes(cleanMessage, [
-        "reserva",
-        "reservas",
-        "reseva",
-        "resevas",
-      ]) ||
-      lastIntent === "reservations"
-    ) {
-      return isAdmin
-        ? this.answerAdminReservations(cleanMessage, history)
-        : this.answerComensalReservations(user?.uid, cleanMessage, history);
-    }
-
-    if (
-      fuzzyIncludes(cleanMessage, [
-        "mesa",
-        "mesas",
-        "libre",
-        "libres",
-        "disponible",
-      ]) ||
-      lastIntent === "tables"
-    ) {
-      return isAdmin
-        ? this.answerAdminTables(cleanMessage, history)
-        : "Para consultar disponibilidad concreta, entra en tu panel y crea una reserva indicando fecha, hora y número de personas.";
-    }
-
-    if (
-      fuzzyIncludes(cleanMessage, [
-        "menu",
-        "carta",
-        "plato",
-        "platos",
-        "postre",
-        "postres",
-        "bebida",
-        "bebidas",
-        "entrante",
-        "entrantes",
-        "arroz",
-        "arroces",
-        "sopa",
-        "sopas",
-        "ensalada",
-        "ensaladas",
-        "fideo",
-        "fideos",
-        "tallarines",
-        "pato",
-        "pollo",
-        "ternera",
-        "cerdo",
-        "marisco",
-        "mariscos",
-        "vegano",
-        "vegetariano",
-        "alergeno",
-        "alergenos",
-        "recomienda",
-      ]) ||
-      lastIntent === "menu"
-    ) {
-      return this.answerMenu(cleanMessage);
-    }
-
-    return "Puedo ayudarte con carta, platos, alérgenos, reservas, mesas, ofertas y navegación del restaurante.";
   }
 
   async answerOffers() {
@@ -738,8 +449,9 @@ class ChatbotContextService {
 
   async answerAdminTables(message = "", history = []) {
     const requestedDate = getRequestedDate(message, history);
-    const currentHour = new Date().getHours();
-    const shift = currentHour >= 18 ? "cena" : "comida";
+    const shift =
+      getRequestedShift(message, history) ||
+      (new Date().getHours() >= 18 ? "cena" : "comida");
     const result = await tableAvailabilityService.getTableStatusByDateAndShift(
       requestedDate,
       shift,
@@ -768,34 +480,18 @@ class ChatbotContextService {
     const categoryById = new Map(
       categories.map((category) => [category.id, category]),
     );
-    const menuTerms = [
-      "postre",
-      "postres",
-      "bebida",
-      "bebidas",
-      "entrante",
-      "entrantes",
-      "arroz",
-      "arroces",
-      "sopa",
-      "sopas",
-      "ensalada",
-      "ensaladas",
-      "fideo",
-      "fideos",
-      "tallarines",
-      "pato",
-      "pollo",
-      "ternera",
-      "cerdo",
-      "marisco",
-      "mariscos",
-      "vegano",
-      "vegetariano",
-    ];
-    const requestedTerms = menuTerms.filter((term) =>
+    const requestedTerms = MENU_TERMS.filter((term) =>
       cleanMessage.includes(term),
     );
+    // Para el texto, sin repetir singular y plural ("postre, postres")
+    const requestedLabel = requestedTerms
+      .filter(
+        (term) =>
+          !requestedTerms.some(
+            (other) => other !== term && other.startsWith(term),
+          ),
+      )
+      .join(", ");
 
     let availablePlates = platesResult.data.filter(
       (plate) => plate.disponible !== false,
@@ -813,7 +509,7 @@ class ChatbotContextService {
     }
 
     if (!availablePlates.length && requestedTerms.length) {
-      return `No encontré ${requestedTerms.join(", ")} disponibles en la carta ahora mismo. Puedes revisar la carta completa en /menu o consultar con el restaurante.`;
+      return `No encontré ${requestedLabel} disponibles en la carta ahora mismo. Puedes revisar la carta completa en /menu o consultar con el restaurante.`;
     }
     if (!availablePlates.length)
       return "No hay platos disponibles registrados ahora mismo.";

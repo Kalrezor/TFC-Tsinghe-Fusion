@@ -87,6 +87,9 @@
   border: 1px solid var(--editorial-black);
   font-size: 13px;
   line-height: 1.5;
+  /* Las listas de platos o reservas van una por línea */
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 .chatbot-message.is-user {
   align-self: flex-end;

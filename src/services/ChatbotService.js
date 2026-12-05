@@ -4,7 +4,10 @@ import { CONTACT_RESTAURANT } from "./reservationConstants";
 const RESTAURANT_KEYWORDS = [
   "alergeno",
   "alergenos",
+  "alergia",
+  "alergias",
   "carta",
+  "cena",
   "comida",
   "menu",
   "mesa",
@@ -40,6 +43,7 @@ const RESTAURANT_KEYWORDS = [
   "precios",
   "reserva",
   "reservas",
+  "reservar",
   "reseva",
   "resevas",
   "restaurante",
@@ -82,22 +86,33 @@ const COURTESY_KEYWORDS = [
   "genial",
 ];
 
+// Límites para que nadie cuelgue la pestaña con un texto enorme ni dispare
+// lecturas de Firestore sin parar pulsando "Enviar".
+export const MAX_MESSAGE_LENGTH = 300;
+const MIN_INTERVAL_MS = 1000;
+const MAX_MESSAGES_PER_MINUTE = 15;
+
 const UNCLEAR_MESSAGE = `No he entendido bien la consulta. ¿Podrías hacer la pregunta nuevamente? Por ejemplo: "qué reservas hay hoy?", "qué ofertas hay?" o "qué platos tienen alérgenos?". Si necesitas ayuda directa, ${CONTACT_RESTAURANT}.`;
 
 const normalizeRole = (role) => {
-  const normalized = normalizeText(role || "");
+  const normalized = normalizeText(role || "").trim();
   if (["admin", "administrador", "administrator"].includes(normalized)) {
     return "admin";
   }
   return "comensal";
 };
 
+// Minúsculas, sin tildes y sin signos: "¡Hola, Vale!" -> " hola vale "
 const normalizeText = (value) =>
-  value
+  ` ${value
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()} `;
 
+// Busca palabras o frases completas: "ok" no debe saltar con "poke" ni
+// "bd" con "subdirector".
 const containsAny = (message, keywords) => {
   const normalized = normalizeText(message);
   return keywords.some((keyword) =>
@@ -106,22 +121,54 @@ const containsAny = (message, keywords) => {
 };
 
 class ChatbotService {
+  constructor() {
+    this.sentAt = [];
+  }
+
+  // Frena los envíos muy seguidos. Devuelve un aviso o null si se puede enviar.
+  checkRateLimit(now = Date.now()) {
+    this.sentAt = this.sentAt.filter((time) => now - time < 60000);
+    const last = this.sentAt[this.sentAt.length - 1];
+    if (
+      (last && now - last < MIN_INTERVAL_MS) ||
+      this.sentAt.length >= MAX_MESSAGES_PER_MINUTE
+    ) {
+      return "Has enviado muchos mensajes seguidos. Espera un momento y vuelve a preguntar.";
+    }
+    this.sentAt.push(now);
+    return null;
+  }
+
   validateMessage(message, role) {
     const cleanMessage = message.trim();
     const effectiveRole = normalizeRole(role);
 
-    if (!cleanMessage) {
+    if (cleanMessage.length <= 2) {
+      return { allowed: false, reason: UNCLEAR_MESSAGE };
+    }
+
+    if (cleanMessage.length > MAX_MESSAGE_LENGTH) {
       return {
         allowed: false,
-        reason: UNCLEAR_MESSAGE,
+        reason: `El mensaje es demasiado largo. Escribe la pregunta en menos de ${MAX_MESSAGE_LENGTH} caracteres.`,
       };
     }
 
-    if (cleanMessage.length <= 2) {
+    if (
+      effectiveRole !== "admin" &&
+      containsAny(cleanMessage, ADMIN_KEYWORDS)
+    ) {
       return {
         allowed: false,
-        reason: UNCLEAR_MESSAGE,
+        reason:
+          "Esa consulta contiene información interna. Desde un perfil de comensal puedo ayudarte con carta, reservas, ofertas y alérgenos.",
       };
+    }
+
+    // Si pregunta algo del restaurante se responde, aunque empiece con
+    // "hola", "vale" o lleve palabras como "tiempo".
+    if (containsAny(cleanMessage, RESTAURANT_KEYWORDS)) {
+      return { allowed: true };
     }
 
     if (containsAny(cleanMessage, GREETING_KEYWORDS)) {
@@ -150,30 +197,20 @@ class ChatbotService {
       };
     }
 
-    if (
-      effectiveRole !== "admin" &&
-      containsAny(cleanMessage, ADMIN_KEYWORDS)
-    ) {
-      return {
-        allowed: false,
-        reason:
-          "Esa consulta contiene información interna. Desde un perfil de comensal puedo ayudarte con carta, reservas, ofertas y alérgenos.",
-      };
-    }
-
-    if (!containsAny(cleanMessage, RESTAURANT_KEYWORDS)) {
-      return { allowed: true };
-    }
-
     return { allowed: true };
   }
 
-  // Respuestas con los datos de Firestore, sin IA. El asistente con IA se
-  // conectará más adelante a través de una Cloud Function.
+  // Respuestas con los datos de Firestore, sin IA. Lo que cada usuario puede
+  // leer lo deciden las reglas de Firestore, no este archivo.
   async sendMessage({ message, user, role, history = [] }) {
     const validation = this.validateMessage(message, role);
     if (!validation.allowed) {
       return { success: true, answer: validation.reason, blocked: true };
+    }
+
+    const rateLimitMessage = this.checkRateLimit();
+    if (rateLimitMessage) {
+      return { success: true, answer: rateLimitMessage, blocked: true };
     }
 
     const answer = await chatbotContextService.buildLocalAnswer({

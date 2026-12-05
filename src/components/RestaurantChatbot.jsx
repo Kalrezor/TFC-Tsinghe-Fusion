@@ -1,6 +1,10 @@
 import React, { useEffect, useMemo, useState } from "react";
-import chatbotService from "../services/ChatbotService";
+import chatbotService, { MAX_MESSAGE_LENGTH } from "../services/ChatbotService";
 import { CONTACT_RESTAURANT } from "../services/reservationConstants";
+
+// Mensajes que se guardan en pantalla y los que se usan como contexto
+const MAX_VISIBLE_MESSAGES = 50;
+const HISTORY_FOR_CONTEXT = 10;
 
 const getWelcomeMessage = (role) => {
   if (normalizeRole(role) === "admin") {
@@ -51,10 +55,16 @@ const RestaurantChatbot = ({ user, role, enabled = true }) => {
   if (!user || !role || !enabled) return null;
 
   const addMessage = (sender, text) => {
-    setMessages((prev) => [
-      ...prev,
-      { id: `${sender}-${Date.now()}-${prev.length}`, sender, text },
-    ]);
+    setMessages((prev) => {
+      const next = [
+        ...prev,
+        { id: `${sender}-${Date.now()}-${prev.length}`, sender, text },
+      ];
+      // Se conserva el saludo y los últimos mensajes
+      return next.length > MAX_VISIBLE_MESSAGES
+        ? [next[0], ...next.slice(-(MAX_VISIBLE_MESSAGES - 1))]
+        : next;
+    });
   };
 
   const handleSubmit = async (event) => {
@@ -71,7 +81,7 @@ const RestaurantChatbot = ({ user, role, enabled = true }) => {
         message,
         user,
         role: effectiveRole,
-        history: messages,
+        history: messages.slice(-HISTORY_FOR_CONTEXT),
       });
       addMessage("bot", result.answer);
     } catch (error) {
@@ -135,6 +145,7 @@ const RestaurantChatbot = ({ user, role, enabled = true }) => {
                   : "Platos, alérgenos, reservas..."
               }
               aria-label="Mensaje para el chatbot"
+              maxLength={MAX_MESSAGE_LENGTH}
             />
             <button type="submit" disabled={loading || !input.trim()}>
               Enviar
