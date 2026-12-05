@@ -293,3 +293,35 @@
   display: flex;
   gap: 8px;
 }
+
+/* Móvil: el título de 42px no cabía y empujaba "+ Nueva Oferta" fuera de
+   la pantalla */
+@media (max-width: 600px) {
+  .page {
+    padding: 20px 16px;
+  }
+
+  .header {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .headerTitle {
+    font-size: 32px;
+  }
+
+  .formPanel {
+    padding: 20px 16px;
+  }
+
+  /* Las etiquetas pasan arriba de la tarjeta y el texto recupera los 140px
+     que les reservaba a la derecha */
+  .cardBadges {
+    position: static;
+    margin-bottom: 12px;
+  }
+
+  .cardInfo {
+    padding-right: 0;
+  }
+}
