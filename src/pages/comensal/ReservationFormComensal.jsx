@@ -192,8 +192,6 @@ const ReservationFormComensal = () => {
 
   return (
     <div className="comensal-reservation-form">
-      <h2 className="comensal-reservation-title">Crear reserva</h2>
-
       {!emailVerified && (
         <div className="comensal-verify-banner" role="status">
           <p className="comensal-verify-text">
