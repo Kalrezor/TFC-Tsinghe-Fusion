@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { useLocation } from "react-router-dom";
 import chatbotService from "../services/ChatbotService";
 
 const SUPPORT_PHONE =
@@ -24,8 +23,7 @@ const normalizeRole = (role) => {
   return "comensal";
 };
 
-const RestaurantChatbot = ({ user, role, userName, enabled = true }) => {
-  const location = useLocation();
+const RestaurantChatbot = ({ user, role, enabled = true }) => {
   const effectiveRole = useMemo(() => normalizeRole(role), [role]);
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
@@ -75,8 +73,6 @@ const RestaurantChatbot = ({ user, role, userName, enabled = true }) => {
         message,
         user,
         role: effectiveRole,
-        userName,
-        locationPath: location.pathname,
         history: messages,
       });
       addMessage("bot", result.answer);
@@ -125,7 +121,7 @@ const RestaurantChatbot = ({ user, role, userName, enabled = true }) => {
             ))}
             {loading && (
               <div className="chatbot-message is-bot">
-                Consultando Gemini...
+                Buscando la respuesta...
               </div>
             )}
           </div>

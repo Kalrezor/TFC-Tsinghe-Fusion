@@ -225,7 +225,6 @@ function App() {
           <RestaurantChatbot
             user={user}
             role={role}
-            userName={userName}
             enabled={isChatbotEnabled}
           />
         </Suspense>

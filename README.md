@@ -15,7 +15,7 @@ Trabajo de Fin de Ciclo (TFC) del ciclo de **Desarrollo de Aplicaciones Multipla
 - Reserva de mesa y consulta de sus reservas, con confirmación por correo.
 - Perfil de usuario.
 - Calculadora para dividir la cuenta.
-- Chatbot con IA (Google Gemini) que responde sobre la carta y las reservas.
+- Chatbot que responde sobre la carta, las ofertas y las reservas con los datos de Firestore.
 
 **Administrador**
 - Gestión de la carta: platos, categorías, alérgenos e imágenes.
@@ -33,7 +33,6 @@ Trabajo de Fin de Ciclo (TFC) del ciclo de **Desarrollo de Aplicaciones Multipla
 | Base de datos | Cloud Firestore |
 | Autenticación | Firebase Authentication (email y Google) |
 | Correo | Nodemailer (Gmail) |
-| IA | Google Gemini |
 | Despliegue | Firebase Hosting y GitHub Actions |
 
 ## Estructura
@@ -75,8 +74,6 @@ npm run dev
 | Variable | Descripción |
 | --- | --- |
 | `VITE_FIREBASE_API_KEY` | API key de la app web de Firebase |
-| `VITE_GEMINI_API_KEY` | API key de Google AI Studio para el chatbot |
-| `VITE_GEMINI_MODEL` | Modelo de Gemini que usa el chatbot |
 | `VITE_RESTAURANT_SUPPORT_PHONE` | Teléfono de contacto que muestra el chatbot |
 
 Las Cloud Functions envían los correos con una cuenta de Gmail:
@@ -97,7 +94,7 @@ Las Cloud Functions envían los correos con una cuenta de Gmail:
 ## Despliegue
 
 Cada push a `main` compila y despliega la web en Firebase Hosting con GitHub Actions. Hay que configurar estos *secrets* en el repositorio:
-`FIREBASE_SERVICE_ACCOUNT`, `VITE_FIREBASE_API_KEY` y `VITE_GEMINI_API_KEY`.
+`FIREBASE_SERVICE_ACCOUNT` y `VITE_FIREBASE_API_KEY`.
 
 Las Cloud Functions se despliegan aparte. Las que se llaman desde la web solo aceptan peticiones de la propia web, comprueban la sesión del usuario y leen los datos de Firestore en vez de fiarse de lo que envía el navegador:
 
