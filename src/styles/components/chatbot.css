@@ -976,7 +976,9 @@
 }
 .admin-reservations-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  /* Sin minmax(0, ...) la tabla ensanchaba la columna y se cortaba en móvil;
+     así la tabla se desplaza dentro de su propio contenedor */
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
 }
 .admin-reservations-panel {
