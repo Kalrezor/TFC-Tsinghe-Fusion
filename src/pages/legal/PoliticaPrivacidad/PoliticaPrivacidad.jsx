@@ -10,93 +10,83 @@ const PoliticaPrivacidad = () => {
       <div className="editorial-legal-card">
         <h1>Política de Privacidad</h1>
 
+        <div className={styles.academicNotice}>
+          <strong>Proyecto de demostración.</strong> Esta web es la demo de un
+          Trabajo de Fin de Ciclo y no presta servicios reales. Te recomendamos
+          usar datos de prueba (por ejemplo, un nombre inventado y un teléfono
+          que no sea el tuyo); solo hace falta un correo real para verificar la
+          cuenta.
+        </div>
+
         <p>
-          <strong>1. RESPONSABLE DEL TRATAMIENTO</strong>
+          <strong>1. RESPONSABLE</strong>
           <br />
-          El responsable del tratamiento de los datos recogidos en este sitio
-          web es <strong>TSINGHE Cocina Fusión, S.L.</strong>, con domicilio
-          simulado en Zona Vicálvaro, 28032, Madrid, España, y correo
-          electrónico de contacto contacto@tsinghefusion.com. Todo ello en el
-          marco exclusivo de un proyecto de simulación académica.
+          Los datos los gestionan los autores del proyecto (Alejandro Caloto,
+          Angel Castillo y Juan Carlos Martínez Zevallos), a título personal y
+          sin ninguna empresa detrás. Contacto: tsinghe.fusion.demo@gmail.com
         </p>
 
         <p>
-          <strong>2. DATOS QUE SE RECOGEN Y FINALIDAD</strong>
-          <br />A través del formulario de reservas de la página web, se
-          solicitan únicamente los datos estrictamente necesarios para la
-          gestión de la reserva de mesa en el restaurante:
+          <strong>2. QUÉ DATOS SE GUARDAN Y PARA QUÉ</strong>
         </p>
         <ul>
           <li>
-            <strong>Datos recogidos:</strong> Nombre, número de teléfono, correo
-            electrónico, fecha, hora de la reserva y número de comensales.
+            <strong>Cuenta:</strong> nombre, correo electrónico y teléfono.
+            Sirven para iniciar sesión, verificar el correo y recuperar la
+            contraseña. La contraseña la guarda Firebase Authentication de forma
+            cifrada; los autores no pueden verla. Si entras con Google, se
+            recibe tu nombre y tu correo de Google.
           </li>
           <li>
-            <strong>Finalidad:</strong> La única finalidad del tratamiento de
-            estos datos es gestionar, confirmar, modificar o cancelar la reserva
-            solicitada por el usuario, así como posibilitar la comunicación en
-            caso de cualquier incidencia.
+            <strong>Reservas de prueba:</strong> fecha, hora, número de
+            personas, observaciones y los datos de contacto de la cuenta. Solo
+            sirven para que la demo funcione; no llegan a ningún restaurante.
           </li>
           <li>
-            <strong>Decisiones automatizadas:</strong> No se elaborarán perfiles
-            comerciales ni se tomarán decisiones automatizadas basadas en los
-            datos introducidos.
+            <strong>Correos:</strong> la web envía correos automáticos
+            (bienvenida, cambios en una reserva, códigos para cambiar la
+            contraseña) desde tsinghe.fusion.demo@gmail.com.
           </li>
         </ul>
-        <br />
-
         <p>
-          <strong>3. LEGITIMACIÓN DEL TRATAMIENTO</strong>
-          <br />
-          La base legal para el tratamiento de los datos es el{" "}
-          <strong>consentimiento del interesado</strong> al cumplimentar y
-          enviar voluntariamente el formulario de reserva, así como la
-          aplicación de medidas precontractuales para la prestación del servicio
-          de restauración solicitado.
+          No se usan los datos para publicidad, no se venden ni se crean
+          perfiles comerciales.
         </p>
 
         <p>
-          <strong>4. DESTINATARIOS Y TRANSFERENCIAS INTERNACIONALES</strong>
+          <strong>3. BASE LEGAL</strong>
           <br />
-          Los datos recopilados a través del formulario se almacenan utilizando
-          la infraestructura tecnológica de{" "}
-          <strong>Firebase (Google Cloud Platform)</strong>. Google actúa como
-          encargado del tratamiento. Al utilizar los servicios de Firebase, los
-          datos pueden transferirse a servidores ubicados en los Estados Unidos
-          bajo las garantías adecuadas de las cláusulas contractuales tipo de la
-          Unión Europea y el Marco de Privacidad de Datos (Data Privacy
-          Framework). No se cederán datos a otros terceros, salvo obligación
-          legal.
+          Tu consentimiento al registrarte y usar la demo. Puedes retirarlo en
+          cualquier momento pidiendo que se borre tu cuenta.
         </p>
 
         <p>
-          <strong>5. PLAZO DE CONSERVACIÓN DE LOS DATOS</strong>
+          <strong>4. DÓNDE SE GUARDAN</strong>
           <br />
-          Los datos personales proporcionados para la gestión de las reservas se
-          conservarán durante el tiempo estrictamente necesario para cumplir con
-          la finalidad de la reserva y, posteriormente, durante los plazos
-          legalmente exigibles para atender posibles responsabilidades.
+          En los servicios de <strong>Firebase y Google Cloud</strong> (Google),
+          que actúa como encargado del tratamiento, y en Gmail para el envío de
+          correos. Google puede tratar datos fuera de la Unión Europea con las
+          garantías del Marco de Privacidad de Datos UE-EE. UU. y las cláusulas
+          contractuales tipo. No se ceden datos a nadie más.
         </p>
 
         <p>
-          <strong>6. DERECHOS DE LOS USUARIOS</strong>
+          <strong>5. CUÁNTO TIEMPO</strong>
           <br />
-          El usuario tiene derecho a acceder a sus datos personales, solicitar
-          la rectificación de los datos inexactos, solicitar su supresión
-          ("derecho al olvido"), limitar u oponerse a su tratamiento, así como
-          solicitar la portabilidad de sus datos. Para ejercer estos derechos
-          ficticios dentro de este entorno de desarrollo, el usuario puede
-          simular una comunicación al correo electrónico
-          contacto@tsinghefusion.com.
+          Mientras la demo esté activa o hasta que pidas que se borren. Los
+          autores pueden borrar los datos de prueba en cualquier momento, y se
+          borrarán todos si la demo se cierra.
         </p>
 
-        <div className={styles.academicNotice}>
-          <strong>Aviso Académico:</strong> Este sitio web es un entorno de
-          simulación para un Trabajo Fin de Grado (TFC). Los datos introducidos
-          en el formulario de reservas se procesan de forma interna con fines de
-          aprendizaje tecnológico en el uso de Firebase, garantizando que no se
-          utilizarán para ninguna actividad comercial real.
-        </div>
+        <p>
+          <strong>6. TUS DERECHOS</strong>
+          <br />
+          Puedes pedir acceso, corrección o borrado de tus datos, limitar u
+          oponerte a su uso, o pedir una copia, escribiendo a
+          tsinghe.fusion.demo@gmail.com. Si crees que no se han respetado tus
+          derechos, puedes reclamar ante la Agencia Española de Protección de
+          Datos (www.aepd.es).
+        </p>
 
         <button
           onClick={() => navigate(-1)}
