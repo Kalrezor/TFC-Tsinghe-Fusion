@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from "react";
 import useTablesByDateAndShift from "../../../hooks/useTablesByDateAndShift";
 import ReservationTableService from "../../../services/ReservationTableService";
-import { toastError, toastSuccess } from "../../../services/ToastService/ToastService";
+import {
+  toastError,
+  toastSuccess,
+} from "../../../services/ToastService/ToastService";
 
 const TableAvailabilityPanel = ({ selectedDate, selectedShift }) => {
   const {
@@ -170,7 +173,7 @@ const TableAvailabilityPanel = ({ selectedDate, selectedShift }) => {
         {/* LIBRES */}
         <div className="table-availability-section">
           <h4 className="table-availability-section-title table-availability-section-title-free">
-            ✓ Libres ({activeTables.length})
+            Libres ({activeTables.length})
           </h4>
           <div className="table-availability-table-group">
             {activeTables && activeTables.length > 0 ? (
@@ -211,7 +214,7 @@ const TableAvailabilityPanel = ({ selectedDate, selectedShift }) => {
         {/* OCUPADAS */}
         <div className="table-availability-section">
           <h4 className="table-availability-section-title table-availability-section-title-busy">
-            ⚠ Ocupadas ({reservedTables.length})
+            Ocupadas ({reservedTables.length})
           </h4>
           <div className="table-availability-table-group">
             {reservedTables && reservedTables.length > 0 ? (
@@ -272,7 +275,7 @@ const TableAvailabilityPanel = ({ selectedDate, selectedShift }) => {
         {/* INACTIVAS */}
         <div className="table-availability-section">
           <h4 className="table-availability-section-title table-availability-section-title-inactive">
-            ✗ Inactivas ({inactiveTables.length})
+            Inactivas ({inactiveTables.length})
           </h4>
           <div className="table-availability-table-group">
             {inactiveTables && inactiveTables.length > 0 ? (

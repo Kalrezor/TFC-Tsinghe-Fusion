@@ -1,5 +1,8 @@
 import React, { useState } from "react";
-import { toastSuccess, toastError } from "../../../services/ToastService/ToastService";
+import {
+  toastSuccess,
+  toastError,
+} from "../../../services/ToastService/ToastService";
 import tableService from "../../../services/TableService";
 
 const TableList = ({
@@ -154,7 +157,7 @@ const TableList = ({
                       color: table.available ? "#065f46" : "#7f1d1d",
                     }}
                   >
-                    {table.available ? "✓ Disponible" : "✗ Inactiva"}
+                    {table.available ? "Disponible" : "Inactiva"}
                   </span>
                 </td>
                 <td className="table-list-td">
@@ -164,7 +167,7 @@ const TableList = ({
                       className="table-list-edit"
                       title="Editar mesa"
                     >
-                      ✎ Editar
+                      Editar
                     </button>
                     <button
                       onClick={() => handleDeleteClick(table)}
@@ -172,7 +175,7 @@ const TableList = ({
                       disabled={deletingId === table.id}
                       title="Eliminar mesa"
                     >
-                      {deletingId === table.id ? "..." : "🗑 Eliminar"}
+                      {deletingId === table.id ? "..." : "Eliminar"}
                     </button>
                   </div>
                 </td>

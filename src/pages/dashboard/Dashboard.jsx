@@ -27,56 +27,6 @@ const SplitBillForm = lazy(
   () => import("../../components/SplitBillForm/SplitBillForm"),
 );
 
-// Pantalla de bienvenida segun rol
-const WelcomePanel = ({ role, userName }) => (
-  <div className={styles.welcomePanel}>
-    <div className={styles.welcomeEmoji}>{role === "admin" ? "🛠️" : "🍽️"}</div>
-    <h2 className={styles.welcomeTitle}>
-      {role === "admin"
-        ? `Panel de Administración`
-        : `¡Bienvenido, ${userName || "Usuario"}!`}
-    </h2>
-    {role !== "admin" && (
-      <p className={styles.welcomeSubtitle}>Tsinghe Cocina Fusión</p>
-    )}
-    <p className={styles.welcomeDescription}>
-      {role === "admin"
-        ? "Desde aquí puedes gestionar el menú del restaurante, las mesas, las ofertas y todas las reservas."
-        : "Aquí puedes crear, consultar y cancelar tus reservas en Tsinghe Cocina Fusión."}
-    </p>
-
-    {/* Tarjetas informativas para admin */}
-    {role === "admin" && (
-      <div className={styles.cardsContainer}>
-        {[
-          { emoji: "🍜", label: "Menú", desc: "Platos, precios y alérgenos" },
-          {
-            emoji: "🪑",
-            label: "Mesas",
-            desc: "Mesas reales con estado en tiempo real",
-          },
-          {
-            emoji: "🏷️",
-            label: "Ofertas",
-            desc: "Promociones y descuentos",
-          },
-          {
-            emoji: "📋",
-            label: "Reservas",
-            desc: "Todas las reservas del restaurante",
-          },
-        ].map((c) => (
-          <div key={c.label} className={styles.card}>
-            <div className={styles.cardEmoji}>{c.emoji}</div>
-            <div className={styles.cardLabel}>{c.label}</div>
-            <div className={styles.cardDesc}>{c.desc}</div>
-          </div>
-        ))}
-      </div>
-    )}
-  </div>
-);
-
 const ChatbotControlPanel = ({ settings, onToggle }) => {
   const controls = [{ key: "all", label: "Comensal y Admin" }];
 
@@ -170,18 +120,6 @@ const renderContent = (
       return <div className={styles.notFound}>Seccion no encontrada.</div>;
   }
 };
-
-// Iconos para el sidebar
-const ICONS = {
-  inicio: "🏠",
-  reservas: "📅",
-  "admin-menu": "🍜",
-  "admin-mesas": "🪑",
-  "admin-ofertas": "🏷️",
-  "admin-reservas": "📋",
-};
-
-void ICONS;
 
 const Dashboard = ({
   role,

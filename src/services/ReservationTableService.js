@@ -47,13 +47,10 @@ const sendReservationStatusNotification = async (reservationId, newStatus) => {
       { body: { reservationId } },
     );
     if (!ok) {
-      console.error(
-        "⚠️ Error enviando email de estado de reserva:",
-        data?.error,
-      );
+      console.error("Error enviando email de estado de reserva:", data?.error);
     }
   } catch (error) {
-    console.error("⚠️ Error enviando email de estado de reserva:", error);
+    console.error("Error enviando email de estado de reserva:", error);
   }
 };
 

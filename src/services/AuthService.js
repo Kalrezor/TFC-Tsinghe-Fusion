@@ -161,7 +161,7 @@ class AuthService {
 
       return { success: true, user };
     } catch (error) {
-      console.error("❌ Error en registro:", error.code, error.message);
+      console.error("Error en registro:", error.code, error.message);
 
       // Manejar errores específicos de Firebase
       if (error.code === "auth/email-already-in-use") {
@@ -379,7 +379,7 @@ class AuthService {
         message: data.message || "Contraseña actualizada exitosamente",
       };
     } catch (error) {
-      console.error("❌ Error validando token:", error.message);
+      console.error("Error validando token:", error.message);
       return { success: false, error: error.message };
     }
   }
