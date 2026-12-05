@@ -7,7 +7,7 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import useAuth from "../../../hooks/useAuth";
-import plateService from "../../../services/PlateService";
+import offerService from "../../../services/OfferService";
 import styles from "./Home.module.css";
 
 const OfferCard = ({ offer, onSelect }) => {
@@ -95,11 +95,11 @@ const Home = () => {
     const fetchOffers = async () => {
       try {
         setLoadingOffers(true);
-        const response = await plateService.getAllOffers();
+        const response = await offerService.getAllOffers();
 
-        if (response.success && response.data) {
+        if (response.success && response.offers) {
           // Filtrar únicamente las ofertas que están activas y en vigor según la fecha actual
-          const validOffers = response.data.filter(isEnVigor);
+          const validOffers = response.offers.filter(isEnVigor);
           setOffers(validOffers);
         }
       } catch (error) {

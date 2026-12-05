@@ -13,22 +13,9 @@
  *
  * - getTablesAvailabilityForTime(date, time)
  *   → Retorna estado de disponibilidad de cada mesa para una hora específica
- *
- * - getAvailableTablesForCapacity(date, time, peopleCount)
- *   → Retorna mesas que pueden alojar X personas en esa fecha/hora
- *
- * - validateTableForReservation(tableId, date, time)
- *   → Valida si una mesa puede ser asignada a una reserva
  */
 
-import {
-  collection,
-  getDocs,
-  query,
-  where,
-  doc,
-  getDoc,
-} from "firebase/firestore";
+import { collection, getDocs, query, where } from "firebase/firestore";
 import { db } from "../firebase";
 import {
   hasTimeConflict,
@@ -204,135 +191,6 @@ class TableAvailabilityService {
       };
     } catch (error) {
       console.error("Error obteniendo disponibilidad de mesas:", error);
-      return { success: false, error: error.message };
-    }
-  }
-
-  /**
-   * Obtiene SOLO las mesas disponibles que pueden alojar X personas
-   * para una fecha y hora específica.
-   *
-   * @param {string} date - Fecha (YYYY-MM-DD)
-   * @param {string} time - Hora (HH:MM)
-   * @param {number} peopleCount - Número de personas
-   * @returns {Promise} { success, tables: [], needsMerge: boolean, error }
-   */
-  async getAvailableTablesForCapacity(date, time, peopleCount) {
-    if (!date || !time) {
-      return { success: false, error: "Fecha y hora requeridas" };
-    }
-
-    if (Number(peopleCount) <= 0) {
-      return { success: false, error: "Número de personas inválido" };
-    }
-
-    try {
-      const availabilityResult = await this.getTablesAvailabilityForTime(
-        date,
-        time,
-      );
-      if (!availabilityResult.success) {
-        return availabilityResult;
-      }
-
-      // Filtrar: mesas activas y libres
-      const availableTables = availabilityResult.tables.filter(
-        (table) => table.status === "libre" && (table.capacity || 0) > 0,
-      );
-
-      // Separar por capacidad
-      const singleTableOptions = availableTables.filter(
-        (table) => Number(table.capacity || 0) >= Number(peopleCount),
-      );
-
-      // Calcular si necesita fusión
-      const totalCapacity = availableTables.reduce(
-        (sum, table) => sum + Number(table.capacity || 0),
-        0,
-      );
-
-      const needsMerge =
-        availableTables.length > 0 &&
-        singleTableOptions.length === 0 &&
-        totalCapacity >= Number(peopleCount);
-
-      return {
-        success: true,
-        tables: availableTables,
-        singleTableOptions,
-        needsMerge,
-        totalCapacity,
-      };
-    } catch (error) {
-      console.error("Error obteniendo mesas por capacidad:", error);
-      return { success: false, error: error.message };
-    }
-  }
-
-  /**
-   * Valida si una mesa específica puede ser asignada a una reserva.
-   *
-   * Verifica:
-   * - Mesa existe
-   * - Mesa está activa
-   * - Mesa tiene capacidad
-   * - No hay conflicto horario
-   *
-   * @param {string} tableId - ID de la mesa
-   * @param {string} date - Fecha (YYYY-MM-DD)
-   * @param {string} time - Hora (HH:MM)
-   * @param {number} peopleCount - Número de personas (opcional, solo validar capacidad)
-   * @returns {Promise} { success, valid: boolean, error }
-   */
-  async validateTableForReservation(tableId, date, time, peopleCount = null) {
-    if (!tableId) {
-      return { success: false, error: "ID de mesa requerido" };
-    }
-
-    if (!date || !time) {
-      return { success: false, error: "Fecha y hora requeridas" };
-    }
-
-    try {
-      // Obtener mesa
-      const tableDoc = await getDoc(doc(db, "tables", tableId));
-      if (!tableDoc.exists()) {
-        return { success: true, valid: false, error: "Mesa no encontrada" };
-      }
-
-      const table = tableDoc.data();
-
-      // Validar que esté activa
-      if (table.available === false) {
-        return { success: true, valid: false, error: "Mesa inactiva" };
-      }
-
-      // Validar capacidad si se proporciona
-      if (peopleCount && Number(table.capacity || 0) < Number(peopleCount)) {
-        return { success: true, valid: false, error: "Capacidad insuficiente" };
-      }
-
-      // Validar disponibilidad horaria
-      const availabilityResult = await this.getTablesAvailabilityForTime(
-        date,
-        time,
-      );
-      if (!availabilityResult.success) {
-        return availabilityResult;
-      }
-
-      const tableStatus = availabilityResult.tables.find(
-        (t) => t.id === tableId,
-      );
-      if (!tableStatus) {
-        return { success: true, valid: false, error: "Mesa no encontrada" };
-      }
-
-      const isAvailable = tableStatus.status === "libre";
-
-      return { success: true, valid: isAvailable };
-    } catch (error) {
-      console.error("Error validando mesa para reserva:", error);
       return { success: false, error: error.message };
     }
   }

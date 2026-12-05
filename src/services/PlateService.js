@@ -131,21 +131,6 @@ class PlateService {
       return { success: false, error: error.message };
     }
   }
-
-  /* MÉTODO DE OFERTAS */
-  async getAllOffers() {
-    try {
-      const querySnapshot = await getDocs(collection(db, "offers"));
-      const offers = [];
-      querySnapshot.forEach((doc) => {
-        offers.push({ id: doc.id, ...doc.data() });
-      });
-      return { success: true, data: offers };
-    } catch (error) {
-      console.error("Error obteniendo ofertas desde Firebase:", error);
-      return { success: false, error: error.message };
-    }
-  }
 }
 
 const plateService = new PlateService();
