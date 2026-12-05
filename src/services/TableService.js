@@ -13,6 +13,7 @@ import {
   onSnapshot,
 } from "firebase/firestore";
 import { db } from "../firebase";
+import { occupiesTable } from "./reservationConstants";
 
 class TableService {
   // Obtener todas las mesas
@@ -272,7 +273,7 @@ class TableService {
         return { success: true, canDelete: true };
       }
 
-      // Buscar reservas que usen esta mesa (no canceladas)
+      // Buscar reservas que usen esta mesa (sin canceladas ni no-shows)
       const reservationsSnapshot = await getDocs(
         collection(db, "reservations"),
       );
@@ -285,8 +286,8 @@ class TableService {
           reservation.reservationDate || reservation.date || "";
         const status = reservation.status || "";
 
-        // Si tiene reservas futuras (no canceladas)
-        if (reservationDate >= today && status !== "cancelada") {
+        // Si tiene reservas futuras que ocupan mesa
+        if (reservationDate >= today && occupiesTable(status)) {
           const tableIds = Array.isArray(reservation.tableIds)
             ? reservation.tableIds
             : reservation.tableId

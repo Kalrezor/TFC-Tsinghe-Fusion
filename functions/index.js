@@ -5,7 +5,7 @@
  * La lógica vive en:
  *   - handlers/users.js         (bienvenida y listado admin)
  *   - handlers/passwords.js     (recuperación y reseteo de contraseña)
- *   - handlers/reservations.js  (avisos de estado, contador por mesa, no-shows)
+ *   - handlers/reservations.js  (avisos de estado de la reserva)
  *   - lib/firebase.js           (admin/db/logger y setGlobalOptions)
  *   - lib/email.js              (transporter y plantillas de correo)
  *   - lib/http.js               (CORS, sesión y errores de las funciones HTTP)
@@ -34,5 +34,3 @@ exports.resetPasswordWithToken = passwords.resetPasswordWithToken;
 // Reservas
 exports.sendReservationStatusNotification =
   reservations.sendReservationStatusNotification;
-exports.onReservationWrite = reservations.onReservationWrite;
-exports.checkNoShows = reservations.checkNoShows;

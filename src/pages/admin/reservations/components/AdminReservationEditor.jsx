@@ -1,5 +1,6 @@
 import React from "react";
 import { RESERVATION_TIMES } from "../../../../services/ReservationTableService";
+import { getStatusLabel } from "../../../../services/reservationConstants";
 import styles from "../AdminReservationsView.module.css";
 
 const AdminReservationEditor = ({
@@ -219,7 +220,7 @@ const AdminReservationEditor = ({
             >
               {statusOptions.map((status) => (
                 <option key={status} value={status}>
-                  {status}
+                  {getStatusLabel(status)}
                 </option>
               ))}
             </select>

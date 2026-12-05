@@ -1,14 +1,12 @@
 // handlers/reservations.js
-// Funciones relacionadas con reservas: aviso de cambio de estado, contador de
-// reservas por mesa y verificación de No-Shows.
+// Funciones relacionadas con reservas: aviso al cliente cuando cambia el
+// estado de su reserva. Los no-shows los marca el admin a mano.
 //
 // Las funciones de correo reciben solo el id de la reserva y leen el resto de
 // Firestore, para que nadie pueda usarlas para mandar correos inventados.
 
 const { onRequest, HttpsError } = require("firebase-functions/https");
-const { onDocumentWritten } = require("firebase-functions/firestore");
-const { onSchedule } = require("firebase-functions/scheduler");
-const { auth, db, logger, Timestamp } = require("../lib/firebase");
+const { auth, db, logger } = require("../lib/firebase");
 const {
   transporter,
   buildReservationStatusEmailHtml,
@@ -163,136 +161,6 @@ const sendReservationStatusNotification = onRequest(
   },
 );
 
-// TRIGGER: cuando se escribe una reserva → actualizar campo reservationCount
-const onReservationWrite = onDocumentWritten(
-  "reservations/{reservationId}",
-  async (event) => {
-    const before = event.data?.before?.data();
-    const after = event.data?.after?.data();
-
-    // Determinar que mesa(s) afectar
-    const tableIdBefore = before?.tableId || null;
-    const tableIdAfter = after?.tableId || null;
-
-    // Funcion para recalcular el numero de reservas activas de una mesa
-    const updateTableCount = async (tableId) => {
-      if (!tableId) return;
-      try {
-        const snap = await db
-          .collection("reservations")
-          .where("tableId", "==", tableId)
-          .where("status", "!=", "cancelada")
-          .get();
-
-        await db.collection("tables").doc(tableId).update({
-          reservationCount: snap.size,
-        });
-
-        logger.info("Mesa actualizada:", {
-          tableId,
-          reservationCount: snap.size,
-        });
-      } catch (err) {
-        logger.error("Error actualizando mesa:", { tableId, err: err.message });
-      }
-    };
-
-    // Actualizar la mesa anterior (si cambio de mesa)
-    if (tableIdBefore && tableIdBefore !== tableIdAfter) {
-      await updateTableCount(tableIdBefore);
-    }
-    // Actualizar la mesa nueva/actual
-    if (tableIdAfter) {
-      await updateTableCount(tableIdAfter);
-    }
-  },
-);
-
-// SCHEDULED: verificar No-Show cada 15 minutos
-// Se ejecuta cada 15 minutos via Pub/Sub
-// Marca como "no-asistió" las reservas confirmadas cuya hora pasó
-// sin que el usuario confirmara en persona
-const checkNoShows = onSchedule(
-  {
-    schedule: "every 15 minutes",
-    region: "us-central1",
-    timeout: "60s",
-  },
-  async () => {
-    logger.info("Iniciando verificación de No-Shows...");
-
-    try {
-      const now = Timestamp.now();
-
-      // Buscar reservas confirmadas cuya hora ya pasó
-      const snapshot = await db
-        .collection("reservations")
-        .where("status", "==", "confirmada")
-        .get();
-
-      let noShowCount = 0;
-      const noShowReservations = [];
-
-      for (const doc of snapshot.docs) {
-        const reservation = doc.data();
-
-        // Convertir la fecha de la reserva a objeto Date
-        const reservationDate = reservation.date.toDate
-          ? reservation.date.toDate()
-          : new Date(reservation.date);
-
-        // Combinar fecha + hora de la reserva
-        const [hours, minutes] = (reservation.time || "20:00").split(":");
-        reservationDate.setHours(parseInt(hours), parseInt(minutes), 0, 0);
-
-        // Añadir 15 minutos de gracia
-        const graceTime = new Date(reservationDate.getTime() + 15 * 60 * 1000);
-
-        // Si pasó la hora + 15 min de gracia, marcar como no-asistió
-        if (now.toDate() > graceTime) {
-          await doc.ref.update({
-            status: "no-asistio",
-            noShowAt: Timestamp.now(),
-            noShowReason:
-              "No confirmado en persona dentro de los 15 minutos de gracia",
-          });
-
-          noShowCount++;
-          noShowReservations.push({
-            reservationId: doc.id,
-            email: reservation.email,
-            tableId: reservation.tableId,
-            date: reservation.date,
-            time: reservation.time,
-          });
-
-          logger.info("Reserva marcada como no-asistió:", {
-            reservationId: doc.id,
-            email: reservation.email,
-          });
-        }
-      }
-
-      logger.info("Verificación de No-Shows completada:", {
-        totalCheck: snapshot.size,
-        noShowsFound: noShowCount,
-      });
-
-      return {
-        success: true,
-        checked: snapshot.size,
-        noShowsMarked: noShowCount,
-        noShowReservations,
-      };
-    } catch (error) {
-      logger.error("Error en verificación de No-Shows:", error);
-      throw error;
-    }
-  },
-);
-
 module.exports = {
   sendReservationStatusNotification,
-  onReservationWrite,
-  checkNoShows,
 };

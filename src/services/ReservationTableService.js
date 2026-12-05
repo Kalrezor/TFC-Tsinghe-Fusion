@@ -19,6 +19,7 @@ import {
   isValidReservationTime,
   hasTimeConflict,
   normalizeReservation,
+  occupiesTable,
 } from "./reservationConstants";
 
 // Reexportar las constantes y utilidades para mantener la API pública del
@@ -30,6 +31,7 @@ export {
   getShiftFromTime,
   isValidReservationTime,
   hasTimeConflict,
+  occupiesTable,
 } from "./reservationConstants";
 
 // Pide a la Cloud Function que avise al cliente del nuevo estado. La función
@@ -100,10 +102,7 @@ class ReservationTableService {
       const reservations = [];
       querySnapshot.forEach((doc) => {
         const reservation = normalizeReservation(doc.data());
-        if (
-          includeCanceled ||
-          reservation.status !== RESERVATION_STATUS.CANCELED
-        ) {
+        if (includeCanceled || occupiesTable(reservation.status)) {
           reservations.push({ id: doc.id, ...reservation });
         }
       });
@@ -152,10 +151,7 @@ class ReservationTableService {
       const reservations = [];
       querySnapshot.forEach((doc) => {
         const reservation = normalizeReservation(doc.data());
-        if (
-          includeCanceled ||
-          reservation.status !== RESERVATION_STATUS.CANCELED
-        ) {
+        if (includeCanceled || occupiesTable(reservation.status)) {
           reservations.push({ id: doc.id, ...reservation });
         }
       });
@@ -169,23 +165,14 @@ class ReservationTableService {
 
   async getAllReservations(includeCanceled = false) {
     try {
-      const filters = [];
-      if (!includeCanceled) {
-        filters.push(where("status", "!=", RESERVATION_STATUS.CANCELED));
-      }
-
-      const querySnapshot = await getDocs(
-        filters.length > 0
-          ? query(collection(db, "reservations"), ...filters)
-          : collection(db, "reservations"),
-      );
+      const querySnapshot = await getDocs(collection(db, "reservations"));
 
       const reservations = [];
       querySnapshot.forEach((doc) => {
-        reservations.push({
-          id: doc.id,
-          ...normalizeReservation(doc.data()),
-        });
+        const reservation = normalizeReservation(doc.data());
+        if (includeCanceled || occupiesTable(reservation.status)) {
+          reservations.push({ id: doc.id, ...reservation });
+        }
       });
 
       return { success: true, reservations };
@@ -215,10 +202,7 @@ class ReservationTableService {
       const reservations = [];
       querySnapshot.forEach((doc) => {
         const reservation = normalizeReservation(doc.data());
-        if (
-          !includeCanceled &&
-          reservation.status === RESERVATION_STATUS.CANCELED
-        ) {
+        if (!includeCanceled && !occupiesTable(reservation.status)) {
           return;
         }
 
@@ -534,10 +518,11 @@ class ReservationTableService {
     }
 
     const reservation = normalizeReservation(reservationDoc.data());
-    if (reservation.status === RESERVATION_STATUS.CANCELED) {
+    if (!occupiesTable(reservation.status)) {
       return {
         success: false,
-        error: "No se puede asignar mesas a una reserva cancelada",
+        error:
+          "No se puede asignar mesas a una reserva cancelada o sin cliente",
       };
     }
 

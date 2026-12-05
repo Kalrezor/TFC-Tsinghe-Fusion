@@ -1,7 +1,10 @@
 import React, { useState } from "react";
 import useReservations from "../../hooks/useReservations";
 import ReservationTableService from "../../services/ReservationTableService";
-import { RESERVATION_STATUS } from "../../services/reservationConstants";
+import {
+  RESERVATION_STATUS,
+  getStatusLabel,
+} from "../../services/reservationConstants";
 
 // Solo se pueden cancelar las reservas pendientes o confirmadas que aún no
 // han pasado.
@@ -85,7 +88,7 @@ const MyReservationsView = ({ userId }) => {
                         Reserva {reservation.id.slice(-6).toUpperCase()}
                       </h3>
                       <span style={statusBadge(reservation.status)}>
-                        {reservation.status}
+                        {getStatusLabel(reservation.status)}
                       </span>
                     </div>
                     <p className="my-reservation-meta">
@@ -138,6 +141,8 @@ const BADGE_COLORS = {
   confirmada: { background: "#d4edda", color: "#155724" },
   cancelada: { background: "#f8d7da", color: "#721c24" },
   pendiente: { background: "#fff3cd", color: "#856404" },
+  asistio: { background: "#d1ecf1", color: "#0c5460" },
+  "no-asistio": { background: "#e2e3e5", color: "#383d41" },
 };
 
 const statusBadge = (status) => ({
@@ -145,7 +150,6 @@ const statusBadge = (status) => ({
   padding: "6px 10px",
   borderRadius: "999px",
   fontSize: "12px",
-  textTransform: "capitalize",
 });
 
 export default MyReservationsView;

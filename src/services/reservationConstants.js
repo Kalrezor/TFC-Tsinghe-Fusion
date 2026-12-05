@@ -41,7 +41,27 @@ export const RESERVATION_STATUS = {
   PENDING: "pendiente",
   CONFIRMED: "confirmada",
   CANCELED: "cancelada",
+  // Los marca el admin a mano cuando pasa la hora de la reserva.
+  ATTENDED: "asistio",
+  NO_SHOW: "no-asistio",
 };
+
+export const RESERVATION_STATUS_LABELS = {
+  [RESERVATION_STATUS.PENDING]: "Pendiente",
+  [RESERVATION_STATUS.CONFIRMED]: "Confirmada",
+  [RESERVATION_STATUS.CANCELED]: "Cancelada",
+  [RESERVATION_STATUS.ATTENDED]: "Asistió",
+  [RESERVATION_STATUS.NO_SHOW]: "No se presentó",
+};
+
+export const getStatusLabel = (status) =>
+  RESERVATION_STATUS_LABELS[status] || status || "Sin estado";
+
+// Una reserva cancelada o en la que el cliente no se presentó deja la mesa
+// libre; el resto la ocupa.
+export const occupiesTable = (status) =>
+  status !== RESERVATION_STATUS.CANCELED &&
+  status !== RESERVATION_STATUS.NO_SHOW;
 
 const parseTimeToMinutes = (timeString) => {
   const [hours, minutes] = timeString.split(":").map(Number);

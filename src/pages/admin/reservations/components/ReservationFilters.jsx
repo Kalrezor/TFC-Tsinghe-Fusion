@@ -1,5 +1,6 @@
 import React from "react";
 import { RESERVATION_SHIFTS } from "../../../../services/ReservationTableService";
+import { getStatusLabel } from "../../../../services/reservationConstants";
 
 const ReservationFilters = ({
   filterMode,
@@ -90,7 +91,7 @@ const ReservationFilters = ({
             <option value="">Todos</option>
             {statusOptions.map((status) => (
               <option key={status} value={status}>
-                {status}
+                {getStatusLabel(status)}
               </option>
             ))}
           </select>

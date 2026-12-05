@@ -1,5 +1,6 @@
 import React from "react";
 import { RESERVATION_SHIFTS } from "../../../../services/ReservationTableService";
+import { getStatusLabel } from "../../../../services/reservationConstants";
 
 const ReservationsTable = ({
   filterMode,
@@ -32,13 +33,9 @@ const ReservationsTable = ({
         </div>
       </div>
       {loadingReservations ? (
-        <div className="admin-reservations-info-text">
-          Cargando reservas...
-        </div>
+        <div className="admin-reservations-info-text">Cargando reservas...</div>
       ) : reservationError ? (
-        <div className="admin-reservations-error-text">
-          {reservationError}
-        </div>
+        <div className="admin-reservations-error-text">{reservationError}</div>
       ) : (
         <div className="admin-reservations-table-scroll">
           <table className="admin-reservations-table">
@@ -57,8 +54,7 @@ const ReservationsTable = ({
             </thead>
             <tbody>
               {reservations.map((reservation) => {
-                const normalized =
-                  normalizeReservationWithTables(reservation);
+                const normalized = normalizeReservationWithTables(reservation);
                 return (
                   <tr key={reservation.id}>
                     <td>{normalized.userName || "Cliente"}</td>
@@ -86,7 +82,7 @@ const ReservationsTable = ({
                       >
                         {statusOptions.map((status) => (
                           <option key={status} value={status}>
-                            {status}
+                            {getStatusLabel(status)}
                           </option>
                         ))}
                       </select>

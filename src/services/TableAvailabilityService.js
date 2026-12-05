@@ -34,7 +34,7 @@ import {
   hasTimeConflict,
   isValidReservationTime,
   getShiftFromTime,
-  RESERVATION_STATUS,
+  occupiesTable,
 } from "./ReservationTableService";
 
 class TableAvailabilityService {
@@ -67,15 +67,14 @@ class TableAvailabilityService {
           collection(db, "reservations"),
           where("reservationDate", "==", date),
           // Temporalmente se filtra el status en memoria para evitar error de índice
-          // Una vez creado el índice, añadir: where("status", "!=", RESERVATION_STATUS.CANCELED)
         ),
       );
 
       const reservations = [];
       reservationsSnapshot.forEach((doc) => {
         const data = doc.data();
-        // Filtrar en memoria: excluir reservas canceladas (hasta que se cree el índice)
-        if (data.status !== RESERVATION_STATUS.CANCELED) {
+        // Las canceladas y los no-shows no ocupan mesa
+        if (occupiesTable(data.status)) {
           reservations.push({ id: doc.id, ...data });
         }
       });
@@ -166,8 +165,8 @@ class TableAvailabilityService {
       const reservations = [];
       reservationsSnapshot.forEach((doc) => {
         const data = doc.data();
-        // Filtrar en memoria: excluir reservas canceladas
-        if (data.status !== RESERVATION_STATUS.CANCELED) {
+        // Las canceladas y los no-shows no ocupan mesa
+        if (occupiesTable(data.status)) {
           reservations.push({ id: doc.id, ...data });
         }
       });
